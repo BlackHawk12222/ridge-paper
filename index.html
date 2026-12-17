@@ -18,16 +18,38 @@ aside{width:278px;padding:12px 10px;gap:2px}main{margin-left:278px}aside>button{
 #edit>.bracket>.body>p{min-height:24px}
 #handles{background:var(--bg);border-radius:5px}
 #edit:focus>p:only-child:has(>br:only-child):before{content:"Type / for commands";position:absolute;color:var(--muted);pointer-events:none}
+body{--ink:#192d43;--paper:#ffffffa3;--rim:#ffffffdc;--blue:#2469ae;--muted:#566f86;--hover:#698eb51a;--line:#6b8fa625;--side:#f1f6fb;color:var(--ink);background:radial-gradient(ellipse at 9% 5%,#fff9 0,transparent 44%),radial-gradient(ellipse at 95% 90%,#bccfea99,transparent 55%),linear-gradient(142deg,#bcdafa,#e4f0f6 56%,#c7def0);background-attachment:fixed;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+body.dark{--paper:#14263acd;--rim:#ffffff22;--ink:#f1f6fa;--blue:#99cdfb;--bg:#152538;--side:#1e354c;--muted:#a1b8cf;--line:#ffffff19;--hover:#ffffff10;background:linear-gradient(140deg,#102137,#294662 60%,#102239) fixed;color:var(--ink)}
+#home{display:none}.atHome :is(aside,main,#handles){display:none!important}.atHome #home{display:block;max-width:1580px;margin:auto;padding:0 clamp(18px,3.3vw,60px) 32px}
+.hnav,.hnav>div,.hnav nav,.hhead,.hrow,.heroActions,.hlogo,.hfoot{display:flex;align-items:center}
+.hnav{height:92px;justify-content:space-between;position:relative;gap:10px}.hlogo{font-size:20px;font-weight:680;letter-spacing:-.8px;gap:9px}.hlogo svg,.brand #logo svg{background:#173853;color:white;padding:6px;width:34px;height:34px;border-radius:11px}
+.hnav nav{position:absolute;left:50%;transform:translateX(-50%);padding:4px;border-radius:30px;gap:3px}.hnav nav button,.hnav button,.heroActions button{border-radius:24px;font-size:14px;font-weight:550;padding:10px 16px}.hnav .selected,.heroActions button:first-child{background:#fff;color:#1c3955;box-shadow:0 2px 8px #15365817}.hnav>div{gap:6px}.hnav .round{padding:10px}.hnav #account{background:#18344e;color:white;margin-left:7px}
+.glass,.hnav nav,aside,dialog,#popup,main{background:var(--paper);backdrop-filter:blur(26px) saturate(135%);border:1px solid var(--rim);box-shadow:inset 0 1px 2px #ffffff40,0 10px 32px #2b54820c,0 2px 5px #395a7e07}
+.hgrid{display:grid;grid-template-columns:minmax(230px,1fr) minmax(340px,1.92fr) minmax(230px,1fr);gap:clamp(12px,1.45vw,25px);min-height:clamp(610px,calc(100svh - 136px),980px)}
+.hcol{display:grid;grid-template-rows:1fr 1fr;gap:inherit;min-width:0}.hcol.middle{grid-template-rows:1.45fr 1fr}
+.glass{border-radius:28px;min-width:0;overflow:hidden;display:flex;flex-direction:column;padding:clamp(15px,1.65vw,27px)}
+.hhead{gap:10px;margin-bottom:16px}.hhead h2{font-size:17px;letter-spacing:-.45px;margin:0;flex:1}.hhead>svg{color:var(--blue);width:20px;height:20px}.hhead button{border-radius:50%;padding:6px;color:var(--muted)}.hhead button:hover{color:var(--ink)}.hlist{height:0;flex:1;overflow:auto;scrollbar-width:thin}.hrow{width:100%;gap:11px;padding:13px 3px;font-size:14px;line-height:1.4;white-space:normal;border-radius:0;border-bottom:1px solid var(--line);min-width:0}.hrow:last-child{border:none}.hrow>span{min-width:0;flex:1;overflow-wrap:anywhere}.hrow small{margin:3px 0 0;font-size:12px;font-weight:400}.hrow>svg{color:var(--muted)}.hrow i{display:grid;place-items:center;width:32px;height:32px;flex:none;background:#4384cd1a;color:var(--blue);border-radius:10px}.hrow:nth-child(2) i{background:#5abb9326;color:#328673}.hrow:nth-child(3) i{background:#996ad322;color:#8662bb}.hrow:nth-child(4) i{background:#eb9a392a;color:#ad6a27}.hrow input{appearance:none;border:1.5px solid #7994ad;border-radius:50%;height:19px;width:19px;flex:none;margin:0;cursor:pointer}.hrow input:checked{background:#3e82bc;border-color:transparent;box-shadow:inset 0 0 0 3px var(--bg)}.hrow:has(:checked) span{text-decoration:line-through;color:var(--muted)}.hrow button{padding:0;white-space:normal;flex:1;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.hfoot{margin-top:12px;font-size:13px;color:var(--blue);padding:7px 2px;align-self:start}.hblank{display:grid;justify-items:center;align-content:center;gap:8px;color:var(--muted);text-align:center;height:100%;min-height:100px;font-size:13px}.hblank svg{width:32px;height:32px;opacity:.68}.hblank b{font-size:15px;color:var(--ink);font-weight:550}
+#hero{position:relative;isolation:isolate;justify-content:flex-start;align-items:center;text-align:center;color:#122f50;padding:0;background:#cde7fb}#sky{position:absolute;width:100%;height:100%;inset:0;z-index:-1}#today{margin:clamp(26px,5vh,68px) 0 13px;font-size:13px;font-weight:550;letter-spacing:.1px}
+#hero h1{font-size:clamp(32px,3.6vw,62px);letter-spacing:-.055em;line-height:1.03;margin:0 10px;font-weight:660;max-width:94%}.heroActions{position:absolute;bottom:7%;gap:9px}.heroActions button{background:#ffffff2b;border:1px solid #fff8;color:white;backdrop-filter:blur(18px);padding:12px 19px}.heroActions button:hover{transform:translateY(-2px)}.heroActions button,.hrow{transition:all .16s}
+aside{inset:14px auto 14px 14px;border-radius:23px;color:var(--ink);padding:14px;width:263px}.brand b,.active,.row:hover{color:var(--ink)}main{margin:14px 14px 14px 291px;border-radius:24px;min-height:calc(100vh - 28px);background:color-mix(in srgb,var(--bg) 88%,transparent)}.fold main{margin:14px}header{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(22px);border-radius:24px 24px 0 0;height:55px}#owners button,#owners a{border-radius:18px;padding:7px 12px}#owners button:hover{background:var(--hover)}dialog,#popup{border-radius:18px;background:color-mix(in srgb,var(--bg) 86%,transparent)}#cover{height:clamp(120px,18vh,210px)}#tree .row{margin-bottom:2px;border-radius:9px}.row.active{background:#4a94d721;color:var(--blue)}#handles{background:transparent}article{max-width:900px}#editorHome{color:var(--blue)}#home button:focus-visible{outline:2px solid var(--blue)}
+@media(max-width:970px){.hgrid{grid-template-columns:1fr 1fr}.middle{grid-column:1/-1;grid-row:1;grid-template-columns:1.4fr 1fr;grid-template-rows:330px!important}.hcol:not(.middle){grid-template-rows:285px 300px}.hnav nav{position:static;transform:none}.hnav button{padding:9px 12px}.atHome #home{padding-inline:14px}}
+@media(max-width:760px){main,.fold main{margin:6px}aside{inset:6px auto 6px 6px}.hnav{height:72px}.hnav nav{display:none}.hlogo{font-size:17px}.hnav>div{gap:1px}.hnav .round{padding:7px}.hnav #account{font-size:12px}.hgrid{display:flex;flex-direction:column}.hcol{display:contents}.glass{border-radius:22px;padding:19px;min-height:210px}.hlist{height:auto;max-height:275px}#hero{order:-1;height:315px}#hero h1{font-size:37px}#today{margin-top:32px}.heroActions button{padding:11px 15px;font-size:13px}#activity{order:1}.hblank{min-height:130px}#editorHome{padding:6px}.hhead{margin-bottom:7px}}
 </style>
-<aside><div class=brand><b id=logo></b><b>Ridge Paper</b></div><button id=find>Search <span style="margin-left:auto">⌘ K</span></button><button id=create>New page</button><button id=mine>◎　My work</button><button id=team>☷　Team assignments</button><div id=tree></div><button id=cloud>☁　Sign in</button><button id=bin>Trash</button><button id=settings>Settings & backup</button></aside>
-<main><header><button id=toggle title="Toggle sidebar"></button><div class=grow id=crumb></div><span id=status></span><button id=star title="Favorite"></button><button id=more title="Page options">•••</button></header><canvas id=cover></canvas>
+<section id=home>
+<div class=hnav><div class=hlogo id=wordmark>Ridge Paper</div><nav><button class=selected id=homeTab>Home</button><button id=bookTab>Notebook</button></nav><div><button class=round id=searchHome title=Search></button><button class=round id=prefs title=Settings></button><button id=account>Sign in</button></div></div>
+<div class=hgrid>
+<div class=hcol><section class=glass id=personal></section><section class=glass id=pagesHome></section></div>
+<div class="hcol middle"><section class=glass id=hero><canvas id=sky></canvas><div id=today></div><h1 id=greeting>Welcome back</h1><div class=heroActions><button id=resume>Open notebook</button><button id=fresh>New page</button></div></section><section class=glass id=activity></section></div>
+<div class=hcol><section class=glass id=teamHome></section><section class=glass id=templates></section></div></div></section><aside><div class=brand><b id=logo></b><b>Ridge Paper</b></div><button id=find>Search <span style="margin-left:auto">⌘ K</span></button><button id=create>New page</button><button id=mine>◎　My work</button><button id=team>☷　Team assignments</button><div id=tree></div><button id=cloud>☁　Sign in</button><button id=bin>Trash</button><button id=settings>Settings & backup</button></aside>
+<main><header><button id=editorHome title=Home></button><button id=toggle title="Toggle sidebar"></button><div class=grow id=crumb></div><span id=status></span><button id=star title="Favorite"></button><button id=more title="Page options">•••</button></header><canvas id=cover></canvas>
 <article><button id=icon title="Change page icon"></button><h1 id=title contenteditable=plaintext-only data-tip=Untitled></h1><div class=meta id=meta></div><div id=owners></div><div id=sub></div><div id=edit contenteditable=true data-tip="Type '/' for commands"></div></article></main>
 <div id=handles contenteditable=false><button id=plus title="Insert block">＋</button><button draggable=true id=grip title="Drag or click for options">⠿</button></div><div id=popup hidden></div><dialog id=modal></dialog>
 <script>
 const $=id=>document.getElementById(id),paths={logo:'M1 19L10 4l5 8 3-5 5 12H1M7 19l5-8',toggle:'M3 4h18v16H3zM9 4v16',find:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',create:'M4 12h16M12 4v16',bin:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7',settings:'M3 7h6m4 0h8M3 17h11m4 0h3M13 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',star:'M12 2l3 7 7 .5-5.5 5 1.8 7L12 18l-6.3 3.5 1.8-7-5.5-5L9 9z',page:'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6',date:'M3 5h18v16H3zM7 3v5m10-5v5M3 10h18',people:'M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 21a7 7 0 0 1 14 0M16 5q6 3 0 6m1 4q5 1 5 6',right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6'}
 function svg(k,f=false){return '<svg viewBox="0 0 24 24" fill="'+(f?'#edb43d':'none')+'" stroke="'+(f?'#edb43d':'currentColor')+'" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'}
 for(let k of ['logo','toggle','find','create','bin','settings'])$(k).insertAdjacentHTML('afterbegin',svg(k))
-function landscape(){
+function landscape(){return art($('cover'));
 let c=$('cover'),w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2,g=c.getContext('2d'),seed=42,r=()=> (seed=seed*16807%2147483647)/2147483647
 g.fillStyle='#eeeae1';g.fillRect(0,0,w,h);g.fillStyle='#e7a257';g.beginPath();g.arc(w*.692,h*.365,h*.212,0,7);g.fill()
 ;['#d6d4ca','#b4b7ae','#838d87','#485752','#233432'].forEach((col,j)=>{
@@ -62,17 +84,17 @@ let fav=db.pages.filter(p=>p.fav&&!p.trash);if(fav.length){section('Favorites');
 section('Workspace');kids('').forEach(p=>row(p))
 $('crumb').textContent=chain(cur).map(x=>(x.icon||'📄')+'  '+(x.name||'Untitled')).join('    /    ')
 $('star').innerHTML=svg('star',cur.fav);document.title=(cur.name||'Untitled')+' · Ridge Paper'}
-function openPage(p){cur=p;db.id=p.id;chain(p).forEach(q=>q.shut=false);if(mobile())document.body.classList.add('fold')
+function openPage(p){document.body.classList.remove('atHome');cur=p;db.id=p.id;chain(p).forEach(q=>q.shut=false);if(mobile())document.body.classList.add('fold')
 document.body.classList.toggle('dark',!!db.dark);heading.textContent=p.name;ed.innerHTML=clean(p.html);decorate(p);$('icon').textContent=p.icon||'📄';$('cover').style.display=p.hide?'none':'block';$('icon').style.marginTop=p.hide?'28px':'-39px'
 $('meta').innerHTML=svg('date')+'<span>'+(p.source&&!/^\d+\//.test(p.name)?'Imported Dec 17, 2026':new Date(p.date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))+'</span>'+svg('people')+'<span>Team Ridge</span>'+(p.sample?'<span>· Example entry</span>':'')
 nav();$('handles').style.display='none';save();scrollTo(0,0);pop.hidden=true;modal.close()}
-function add(parent){let p=page(crypto.randomUUID(),'','',parent?.id||'');db.pages.push(p);openPage(p);heading.focus()}
+function add(parent){let p=page(crypto.randomUUID(),'','',parent?.id||'');p.author=who;mark(p);db.pages.push(p);openPage(p);heading.focus()}
 $('toggle').onclick=()=>document.body.classList.toggle('fold')
 $('create').onclick=()=>add()
 $('star').onclick=()=>{cur.fav=!cur.fav;nav();save()}
-heading.oninput=()=>{cur.name=heading.textContent;nav();save()}
+heading.oninput=()=>{cur.name=heading.textContent;mark(cur);nav();save()}
 heading.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ed.focus()}}
-function sync(){let d=ed.cloneNode(true);serializeBlocks(d);d.querySelectorAll("img").forEach(i=>i.removeAttribute("src"));cur.html=clean(d.innerHTML);save()}
+function sync(){let d=ed.cloneNode(true);serializeBlocks(d);d.querySelectorAll("img").forEach(i=>i.removeAttribute("src"));let val=clean(d.innerHTML);if(cur.html!==val){cur.html=val;mark(cur);save()}}
 ed.oninput=e=>{if(!e.target.closest('.codebox'))sync()};ed.onchange=e=>{if(e.target.type!=='checkbox')return;e.target.toggleAttribute('checked',e.target.checked);sync()}
 ed.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
 function dialog(name){modal.replaceChildren();let h=document.createElement('b');h.textContent=name;modal.append(h);btn(modal,'×',()=>modal.close(),'close');modal.showModal()}
@@ -86,7 +108,7 @@ document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target))pop.hidde
 document.onkeydown=e=>{if(e.key==='Escape')pop.hidden=true;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('find').click()}}
 $('icon').onclick=()=>menu($('icon'),['⚙️','🛠️','📓','💻','🔩','🧪','🏆','📚','🤖','📄'].map(s=>[s,()=>{cur.icon=s;openPage(cur)}]),true)
 $('more').onclick=()=>menu($('more'),[['New subpage',()=>add(cur)],['Move to…',()=>{dialog('Move page to');for(let p of [{id:'',name:'Notebook root'},...db.pages])if(!p.trash&&!chain(p).includes(cur))btn(modal,p.name||'Untitled',()=>{cur.parent=p.id;openPage(cur)})}],['Duplicate',()=>{let copy={...cur,id:crypto.randomUUID(),name:cur.name+' (copy)',fav:false};db.pages.push(copy);openPage(copy)}],[cur.hide?'Show cover':'Hide cover',()=>{cur.hide=!cur.hide;openPage(cur)}],['Move to trash',()=>{let batch=Date.now();for(let p of db.pages)if(!p.trash&&chain(p).includes(cur))p.trash=batch;let next=db.pages.find(p=>!p.trash);next?openPage(next):add()}]])
-$('settings').onclick=()=>{dialog('Ridge Paper');btn(modal,db.dark?'Light mode':'Dark mode',()=>{db.dark=!db.dark;openPage(cur)})
+$('settings').onclick=()=>{dialog('Ridge Paper');btn(modal,db.dark?'Light mode':'Dark mode',()=>{let wasHome=document.body.classList.contains('atHome');db.dark=!db.dark;openPage(cur);if(wasHome)home()})
 btn(modal,'Export notebook backup',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Ridge-Paper.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})
 btn(modal,'Import backup as additional pages',()=>{let i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{let a=JSON.parse(await i.files[0].text()).pages,ids=new Map(a.map(p=>[p.id,crypto.randomUUID()]));if(!a.length||ids.size!==a.length)throw Error()
 let pages=a.map(p=>{if(typeof p.name!=='string'||!Number.isFinite(p.date))throw Error()
@@ -117,11 +139,11 @@ function clean(html){
  return t.innerHTML
 }
 function pick(label,options,val,fn){let s=document.createElement('select');s.setAttribute('aria-label',label);for(let v of options)s.add(new Option(v,v));s.value=val;s.onchange=()=>fn(s.value);modal.append(s);return s}
-function assign(p){dialog('Page assignment');let a=pick('Assignee',['Unassigned',...members],p.owner||'Unassigned',()=>{}),b=pick('Status',stages,p.stage||stages[0],()=>{}),i=document.createElement('input');i.placeholder='What needs to be done?';i.value=p.task||'';modal.append(i);btn(modal,'Save assignment',()=>{p.owner=a.value==='Unassigned'?'':a.value;p.stage=b.value;p.task=i.value;openPage(p)})}
+function assign(p){dialog('Page assignment');let a=pick('Assignee',['Unassigned',...members],p.owner||'Unassigned',()=>{}),b=pick('Status',stages,p.stage||stages[0],()=>{}),i=document.createElement('input');i.placeholder='What needs to be done?';i.value=p.task||'';modal.append(i);btn(modal,'Save assignment',()=>{p.owner=a.value==='Unassigned'?'':a.value;p.stage=b.value;p.task=i.value;mark(p);openPage(p)})}
 function board(all){dialog(all?'Team assignments':'My work');if(all)btn(modal,'＋ Add assignment name',()=>{let name=prompt('Team member name')?.trim();if(name&&!members.includes(name)){members.push(name);board(true)}});if(!all&&!session)pick('View as',members,who,v=>{db.who=who=v;save();board(false)})
 for(let name of all?members:[who]){let pages=db.pages.filter(p=>!p.trash&&p.owner===name);let h=document.createElement('small');h.textContent=name+' · '+pages.filter(p=>p.stage!=='Done').length+' open';modal.append(h)
 for(let p of pages)btn(modal,(p.stage||'To do')+'  ·  '+p.name+(p.task?' — '+p.task:''),()=>openPage(p))
-btn(modal,'＋ Assign a page to '+name,()=>{dialog('Assign to '+name);let pages=db.pages.filter(p=>!p.trash),s=pick('Page',pages.map((p,i)=>i+1+' · '+(p.name||'Untitled')),'',()=>{});s.selectedIndex=pages.indexOf(cur);let i=document.createElement('input');i.placeholder='Task description';modal.append(i);btn(modal,'Assign',()=>{let p=pages[s.selectedIndex];p.owner=name;p.task=i.value;p.stage=stages[0];openPage(p)})})}}
+btn(modal,'＋ Assign a page to '+name,()=>{dialog('Assign to '+name);let pages=db.pages.filter(p=>!p.trash),s=pick('Page',pages.map((p,i)=>i+1+' · '+(p.name||'Untitled')),'',()=>{});s.selectedIndex=pages.indexOf(cur);let i=document.createElement('input');i.placeholder='Task description';modal.append(i);btn(modal,'Assign',()=>{let p=pages[s.selectedIndex];p.owner=name;p.task=i.value;p.stage=stages[0];mark(p);openPage(p)})})}}
 $('mine').onclick=()=>board(false);$('team').onclick=()=>board(true)
 function decorate(p){arrange();if(!ed.querySelector('.codebox'))initBlocks();
 for(let i of ed.querySelectorAll('img[data-photo]')){i.loading='lazy';if(photos[i.dataset.photo])i.src=photos[i.dataset.photo];else if(session&&/^\d+$/.test(i.dataset.photo))loadPhoto(i)}
@@ -134,7 +156,7 @@ if(p.task)btn(o,p.task,()=>assign(p)).style.whiteSpace='normal'
 for(let x of kids(p.id).filter(x=>!x.trash))btn(s,(x.icon||'↳')+'  '+(x.name||'Untitled'),()=>openPage(x))
 }
 function comments(p){dialog('Page comments');if(!session)pick('Comment as',members,who,v=>db.who=who=v);for(let n of p.notes||[]){let l=document.createElement('p');l.textContent=n.by+' · '+new Date(n.at).toLocaleString()+' — '+n.text;modal.append(l)}
-let i=document.createElement('input');i.placeholder='Leave a note for the team';modal.append(i);btn(modal,'Add comment',()=>{if(!i.value.trim())return;(p.notes??=[]).push({by:who,text:i.value,at:Date.now()});save();decorate(p);comments(p)})}
+let i=document.createElement('input');i.placeholder='Leave a note for the team';modal.append(i);btn(modal,'Add comment',()=>{if(!i.value.trim())return;(p.notes??=[]).push({by:who,text:i.value,at:Date.now()});mark(p);save();decorate(p);comments(p)})}
 function blockOf(n){if(!n||n===ed||!ed.contains(n))return null;if(n.nodeType===3)n=n.parentElement;if(n===ed)return null;let box=n.closest('.codebox,table');if(box)return box;if(n.closest('summary'))return n.closest('details');if(n.closest('.badge'))return n.closest('.bracket');let item=n.closest('li');if(item)return item;while(n.parentNode!==ed&&!n.parentNode.matches?.('.body,details'))n=n.parentNode;return n.nodeType===1?n:null}
 function caret(n){let s=getSelection();range=document.createRange();range.selectNodeContents(n);range.collapse(false);s.removeAllRanges();s.addRange(range);ed.focus()}
 function toggleHeading(){let n=blockOf(range.startContainer);if(n&&!n.matches('p,h2,div:not(.bracket)')){let blank=document.createElement('p');n.after(blank);n=blank}let d=document.createElement('details'),h=document.createElement('summary'),p=document.createElement('p');h.textContent=n?.textContent.trim()||'Heading 2';p.innerHTML='<br>';d.append(h,p);d.open=true;if(n)n.replaceWith(d);else{range.deleteContents();range.insertNode(d)}caret(h);getSelection().selectAllChildren(h);sync()}
@@ -192,7 +214,7 @@ members.splice(0,members.length,...new Set([who,...rows.flatMap(r=>[r.body.owner
 let old=localStorage.getItem('ridge.pending.'+url+who)
 if(old){for(let x of JSON.parse(old)){if(base[x.id]===payload(x))continue;pages.push({...x,id:crypto.randomUUID(),parent:'',name:x.name+' · recovered draft',trash:null})}}
 db={pages,id:pages.find(p=>!p.parent&&!p.trash)?.id||pages[0].id,who,dark:db.dark}
-localStorage.setItem('ridge.config',JSON.stringify(config));openPage(get(db.id));$('cloud').textContent='☁  '+who+' · Supabase';$('status').textContent='Connected';startLive()
+localStorage.setItem('ridge.config',JSON.stringify(config));openPage(get(db.id));$('cloud').textContent='☁  '+who+' · Supabase';$('status').textContent='Connected';startLive();home()
 }catch(e){session=null;throw e}finally{busy=false}
 }
 let client,live=false,reconcile=false,inbox=new Map()
@@ -245,7 +267,7 @@ let row=item.body?item:(await api(route+'?id=eq.'+encodeURIComponent(item.id)))[
 if(p&&payload(p)!==base[p.id])db.pages.push({...p,id:crypto.randomUUID(),parent:'',name:p.name+' · conflict copy',trash:null})
 let next=row.body;next.html=clean(next.html);if(p){next.shut=p.shut;next.fav=p.fav;db.pages[db.pages.indexOf(p)]=next}else db.pages.push(next)
 base[row.id]=payload(next);versions[row.id]=row.revision
-if(cur.id===row.id)openPage(next.trash?db.pages.find(x=>!x.trash)||next:next);else{nav();decorate(cur)}
+if(document.body.classList.contains('atHome')){if(cur.id===row.id)cur=next;renderHome()}else if(cur.id===row.id)openPage(next.trash?db.pages.find(x=>!x.trash)||next:next);else{nav();decorate(cur)}
 }
 for(let p of pending()){
 let v=versions[p.id],value=payload(p),data={body:JSON.parse(value),editor:session.user.id,revision:(v||0)+1}
@@ -336,5 +358,68 @@ ed.addEventListener('input',()=>{if(ed.firstChild?.nodeType===3){let n=ed.firstC
 ed.addEventListener('pointerdown',e=>{if(e.target===ed&&!ed.childNodes.length){e.preventDefault();ed.focus();blankBlock();getSelection().collapse(ed.firstChild,0);handles(ed.firstChild)}})
 ed.addEventListener('pointermove',e=>{if(e.target===ed&&ed.firstElementChild)handles(ed.lastElementChild)})
 
-openPage(get(db.id));if(cur.id==='start')btn($('owners'),'Sign in to Ridge',()=>$('cloud').click())
+Object.assign(paths,{home:'M3 10L12 3l9 7v11h-7v-7h-4v7H3z',book:'M5 5q0-2 3-2h12v18H8q-3 0-3-3zM5 18q0-2 3-2h12M9 3v13',tasks:'M21 11v1a9 9 0 1 1-6-8M8 11l4 4L22 4',clock:'M3 12a9 9 0 1 0 9-9Q6 3 3 8M3 3v5h5M12 7v6l4 2',tiles:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',test:'M8 3h8m-6 0v7L4 20q0 1 2 1h12q2 0 2-1l-6-10V3M8 15h8',pen:'M4 15L16 3l5 5L9 20l-6 1zM13 6l5 5'})
+function art(c){
+let w=c.width=Math.round(c.clientWidth*2),h=c.height=Math.round(c.clientHeight*2);if(!w||!h)return
+let g=c.getContext('2d'),seed=198,r=()=> (seed=seed*16807%2147483647)/2147483647
+let sky=g.createLinearGradient(0,0,0,h);['#91c6ef','#d9eefc','#fff4dc','#c2dcef'].forEach((v,i)=>sky.addColorStop([0,.34,.62,1][i],v));g.fillStyle=sky;g.fillRect(0,0,w,h)
+let sun=g.createRadialGradient(.71*w,.49*h,0,.71*w,.49*h,h*.23);sun.addColorStop(0,'#fffbe8');sun.addColorStop(.33,'#ffffef');sun.addColorStop(.34,'#fff9cc88');sun.addColorStop(1,'#fff8d400');g.fillStyle=sun;g.fillRect(0,0,w,h)
+let bands=[[.5,.45,.54,.4,.52,.56,.51,.59,.53,.42,.47],[.48,.59,.5,.61,.54,.62,.58,.68,.56,.5,.39],[.46,.53,.63,.59,.69,.71,.68,.62,.63,.57,.6],[.54,.65,.67,.76,.8,.78,.72,.68,.75,.65,.58],[.72,.77,.84,.86,.94,.91,.85,.83,.78,.76,.7],[.77,.85,.87,.92,.98,1,.96,.9,.88,.8,.74]]
+bands.forEach((v,j)=>{
+let pts=[]
+function split(x,y,X,Y){if(X-x<3){pts.push([x,y]);return}let a=(x+X)/2,b=(y+Y)/2+(r()-.5)*(X-x)**.74*(j<3?1.25:.5);split(x,y,a,b);split(a,b,X,Y)}
+for(let i=0;i<10;i++)split(w*i/10,h*v[i],w*(i+1)/10,h*v[i+1]);pts.push([w,h*v[10]])
+g.fillStyle=['#b9d3e6','#8fb6d4','#6393b9','#3d7099','#1d4e76','#113650'][j];g.beginPath();g.moveTo(0,h);for(let [x,y] of pts)g.lineTo(x,y);g.lineTo(w,h);g.fill()
+if(j<2){g.fillStyle='#ffffff99';g.beginPath();for(let [x,y] of pts)g.lineTo(x,y);for(let [x,y] of pts.slice().reverse())g.lineTo(x+6,y+Math.max(0,h*.56-y)*r()*.6);g.fill()}
+if(j>=3)for(let [x,y] of pts){let t=(.1+r()**2)*h*[0,0,0,.04,.105,.22][j]*(.23+Math.abs(x/w-.5)*1.8);g.beginPath();g.moveTo(x,y-t);for(let side of [-1,1]){g.moveTo(x,y-t);for(let k=1;k<=7;k++){g.lineTo(x+side*k*t*.021,y-t+k*t*.145);g.lineTo(x+side*k*t*.009,y-t+k*t*.128)}g.lineTo(x,y+4);g.closePath()}g.fill()}
+})
+g.strokeStyle='#284e71';g.lineWidth=2;for(let [x,y,l] of [[.15,.34,13],[.2,.3,9],[.235,.36,7],[.84,.23,9]]){g.beginPath();g.moveTo(x*w-l,y*h);g.quadraticCurveTo(x*w-3,y*h,x*w,y*h+5);g.quadraticCurveTo(x*w+3,y*h-3,x*w+l,y*h-3);g.stroke()}
+}
+new ResizeObserver(()=>art($('sky'))).observe($('sky'))
+function mark(p){p.modified=Date.now();p.by=session?who:'You'}
+function iconBtn(b,k){b.insertAdjacentHTML('afterbegin',svg(k));return b}
+function panel(id,title,k,action,label){let el=$(id);el.innerHTML='<div class=hhead>'+svg(k)+'<h2>'+title+'</h2></div><div class=hlist></div>';if(action){let b=btn(el.firstChild,'',action);b.title=label;b.setAttribute('aria-label',label);iconBtn(b,'create')}return el.lastChild}
+function blank(list,k,t,sub){list.innerHTML='<div class=hblank>'+svg(k)+'<b>'+t+'</b>'+sub+'</div>'}
+function rowHome(list,title,k,fn,sub=''){let b=btn(list,'',fn,'hrow');b.innerHTML='<i>'+svg(k)+'</i><span></span>'+svg('right');b.children[1].textContent=title;if(sub){let sm=document.createElement('small');sm.textContent=sub;b.children[1].append(sm)}}
+function taskPage(team){
+dialog(team?'New team task':'New personal task');let input=document.createElement('input');input.placeholder='What needs to be done?';modal.append(input);let assignee=team?pick('Assigned to',['Team',...members],'Team',()=>{}):null
+let make=()=>{if(!input.value.trim())return;let p=page(crypto.randomUUID(),input.value.trim(),'');p.owner=assignee?.value||who;p.task=p.name;p.stage='To do';p.teamTask=team;mark(p);db.pages.push(p);modal.close();save();renderHome()}
+btn(modal,'Create task',make);input.onkeydown=e=>{if(e.key==='Enter')make()};input.focus()}
+function taskRow(list,name,done,tick,go){let d=document.createElement('div');d.className='hrow';let c=document.createElement('input');c.type='checkbox';c.checked=done;c.setAttribute('aria-label',name);c.onchange=()=>tick(c.checked);d.append(c);let b=btn(d,'',go);b.append(Object.assign(document.createElement('span'),{textContent:name}));list.append(d)}
+function makeTemplate(name,k,parts){let p=page(crypto.randomUUID(),name,'','',parts.map(t=>t==='Code'?'<pre data-lang="Python"></pre>':'<h2>'+t+'</h2><p><br></p>').join(''));p.author=who;mark(p);db.pages.push(p);openPage(p);heading.focus()}
+function renderHome(){
+$('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})
+$('greeting').textContent=session?'Welcome back, '+who:'Welcome back'
+$('account').textContent=session?who:'Sign in'
+let pages=db.pages.filter(p=>!p.trash),ordered=pages.slice().sort((a,b)=>(b.modified||0)-(a.modified||0))
+let personal=panel('personal','My tasks','tasks',()=>taskPage(false),'New personal task'),team=panel('teamHome','Team tasks','people',()=>taskPage(true),'New team task')
+for(let p of ordered.filter(p=>p.task||p.owner)){
+let tick=v=>{p.stage=v?'Done':'To do';mark(p);save();renderHome()},go=()=>openPage(p)
+if(p.owner===who)taskRow(personal,p.task||p.name,p.stage==='Done',tick,go)
+if(p.teamTask||p.owner!==who||session)taskRow(team,(p.owner&&p.owner!=='Team'?p.owner+' · ':'')+(p.task||p.name),p.stage==='Done',tick,go)
+}
+if(!session&&!personal.children.length){db.guide??={};['Explore the notebook','Create a practice log','Try a code block'].forEach((t,i)=>taskRow(personal,t,!!db.guide[i],v=>{db.guide[i]=v;save()},[()=>openPage(cur),()=>makeTemplate('Practice log','date',['Goals','Build','Reflection']),()=>makeTemplate('Code notes','code',['Code'])][i]))}
+if(!personal.children.length)blank(personal,'tasks','No tasks yet','Use + to add a task')
+if(!team.children.length)blank(team,'people','No team tasks yet',session?'Assign a page to get started':'Sign in to see team assignments')
+iconBtn(btn(team.parentNode,session?'Manage assignments':'Sign in to Ridge',()=>session?board(true):$('cloud').click(),'hfoot'),'right')
+let mine=panel('pagesHome','My pages','book',()=>add(),'New page')
+let own=ordered.filter(p=>!session||p.author===who||p.owner===who||p.fav)
+for(let p of own)rowHome(mine,p.name||'Untitled',p.fav?'star':'page',()=>openPage(p))
+if(!own.length)blank(mine,'book','No personal pages','Create or favorite a page')
+iconBtn(btn(mine.parentNode,'Browse notebook',()=>openPage(cur),'hfoot'),'book')
+let recent=panel('activity','Recent changes','clock')
+for(let p of ordered.filter(p=>p.modified).slice(0,20))rowHome(recent,p.name||'Untitled','page',()=>openPage(p),(p.by||'Team')+' · '+new Date(p.modified).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))
+if(!recent.children.length)blank(recent,'clock','No edits yet','Your latest page edits will appear here.')
+let tmp=panel('templates','Quick templates','tiles')
+for(let [name,k,parts] of [['Practice log','date',['Goals','Build','Test','Reflection']],['Design iteration','pen',['Problem','Brainstorm','Solution']],['Test report','test',['Objective','Test','Results','Reflection']],['Code notes','code',['Program','Code','Test']]])rowHome(tmp,name,k,()=>makeTemplate(name,k,parts))
+}
+function home(){pop.hidden=true;modal.close();document.body.classList.add('atHome');renderHome();scrollTo(0,0);document.title='Home · Ridge Paper'}
+for(let [id,k] of Object.entries({wordmark:'logo',homeTab:'home',bookTab:'book',searchHome:'find',prefs:'settings',fresh:'create',resume:'book',editorHome:'home'}))iconBtn($(id),k)
+$('homeTab').onclick=$('editorHome').onclick=home
+$('resume').onclick=$('bookTab').onclick=()=>openPage(cur)
+$('searchHome').onclick=()=>$('find').click()
+$('prefs').onclick=()=>$('settings').click()
+$('fresh').onclick=()=>add()
+$('account').onclick=()=>$('cloud').click()
+openPage(get(db.id)||db.pages[0]);home()
 </script>

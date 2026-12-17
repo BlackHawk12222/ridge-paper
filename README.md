@@ -1,6 +1,6 @@
 # Ridge Notebook
 
-Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Home dashboard, a block editor with notebook sections (Problem, Build, Brainstorm, Solution, Test, Reflection, Program), code blocks, tables, member assignments, page comments, team to-dos, search and Letter-size PDF export. Serve index.html over HTTPS or run `python3 -m http.server` locally. Test with `node test.cjs`.
+Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Home dashboard, a block editor with notebook sections (Problem, Build, Brainstorm, Solution, Test, Reflection, Program), code blocks, tables, member assignments, page comments, team to-dos, search and Letter-size PDF export. Serve index.html over HTTPS or run `python3 -m http.server` locally. Test with `node test.cjs` (Node 22.13+ also unit-checks the invite function's input and CORS rules).
 
 ## Using it
 
@@ -24,7 +24,32 @@ On localhost only, `index.html?demo=1` loads `demo/ridge-demo.json` and never wr
 
 The browser uses a Supabase publishable key. No private notebook export belongs in this repository. The schema in supabase/schema.sql has already been applied to the RIDGE project. Only run it once on a fresh database. Update the project URL and publishable key in both clients when switching projects.
 
-An administrator must create each individual account in Supabase Auth and add its UUID and approved first name to ridge_members. No shared password is needed. The approved Archer account seeds the initial content from the separate private Ridge-Team-Cloud.html file. Other members open index.html and sign in on the start screen.
+Every account must exist in Supabase Auth and have a row in ridge_members (its UUID and approved first name). Archer adds teammates from the app (see Invites below); an administrator can still create accounts by hand in the dashboard. No shared password is needed.
+
+## Passwords
+
+- Change password: R menu → Settings & backup → Account → Change password. New password + confirm, at least 8 characters. It calls the Auth `PUT /auth/v1/user` endpoint (the same call as `supabase.auth.updateUser({password, data:{temp_password:false}})`) and shows the result inline.
+- Temporary passwords: an account created with `user_metadata.temp_password = true` is sent to a full-screen "Set your password" step right after sign-in, before the notebook opens. Setting the password clears the flag.
+- Forgot password: on the sign-in screen, enter the email and click Forgot password? It sends a Supabase recovery email that links back to this page (`redirect_to` = the current page URL).
+- Email links: when the page opens from a Supabase invite or recovery link (`#access_token=…&type=invite|recovery`, `?token_hash=…&type=…`, or a PKCE `?code=`), the tokens are removed from the address bar and the "Set your password" screen appears. After saving, the app signs straight in. Expired links show a plain message.
+- Supabase dashboard → Authentication → URL Configuration: Site URL `https://blackhawk12222.github.io/ridge-paper/`, and add the same URL (plus `http://localhost:8000/**` for testing) to Redirect URLs. Optionally raise Authentication → Providers → Email → Email OTP Expiration (default 1 hour, max 24 hours) so texted invite links last longer.
+
+## Invites
+
+Archer (checked against ridge_members) gets Invite teammate in the R menu. Pick Kyle, Micah or Daniel and enter their email, then:
+
+- Copy invite link (recommended): creates a one-time sign-up link and copies it so Archer can text it. This avoids the free plan's very low Auth email limit. If that person already has an account, the link is a password-reset link instead.
+- Send invite email instead: Supabase emails the invite.
+
+Either way the teammate is added to ridge_members with that first name. The teammate opens the link, sets a password, and lands in the notebook.
+
+The app calls the `ridge-invite` Edge Function (supabase/functions/ridge-invite/index.ts) with the signed-in user's token. The function checks the caller's JWT and that their ridge_members name is Archer (otherwise 403), validates the name and email, invites (`auth.admin.inviteUserByEmail`) or creates a link (`auth.admin.generateLink`, `action: "link"`), finds the account if it already exists, refuses to reassign a name that belongs to another account, and upserts ridge_members. CORS allows https://blackhawk12222.github.io and localhost. It uses `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, which Supabase provides to Edge Functions automatically; the service key never reaches the browser or this repository.
+
+Deploy it once:
+
+- Dashboard: Edge Functions → Deploy a new function → Via editor, name it `ridge-invite`, paste index.ts, deploy. Leave Verify JWT on.
+- Or CLI: `supabase functions deploy ridge-invite --project-ref qlrbfpwucvetevtdrcki` (JWT verification is on by default; do not pass `--no-verify-jwt`).
+ The approved Archer account seeds the initial content from the separate private Ridge-Team-Cloud.html file. Other members open index.html and sign in on the start screen.
 
 ## Sync
 

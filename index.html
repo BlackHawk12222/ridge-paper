@@ -471,10 +471,9 @@ try{
 let member=(await api('/rest/v1/ridge_members?select=name'))[0];if(!member)throw Error('No approved Ridge membership for this account.')
 who=member.name
 let rows=await api(route+'?select=*')
-if(!rows.length){if(!Object.keys(photos).length)throw Error('Initialize the notebook with Ridge-Team.html first.')
-if(who!=='Archer')throw Error('Archer must initialize this project first.')
-if(!confirm('Upload this notebook and photo previews to the approved Ridge workspace at '+url+'?'))throw Error('Cancelled')
-await uploadPhotos()
+if(!rows.length){if(who!=='Archer')throw Error('Archer must initialize this project first.')
+if(!confirm('Upload this notebook ('+db.pages.filter(p=>!p.trash).length+' pages) to the team workspace?'))throw Error('Cancelled')
+if(Object.keys(photos).length)await uploadPhotos()
 db.pages.forEach((p,i)=>p.position=i);let bodies=db.pages.map(p=>({id:p.id,body:JSON.parse(payload(p))}))
 rows=await api(route,'POST',bodies)
 }else{

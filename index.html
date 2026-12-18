@@ -246,6 +246,15 @@ body,body.dark{background:#fff!important;color:#111;--ink3:#888}
 .pp img{max-width:60%;max-height:3.2in;border-radius:4px;display:block;margin:8px 0}
 .pp code{font-size:.9em}.pp blockquote{border-left:2px solid #999}
 }
+.nbdir{max-width:1050px;margin:auto;padding:clamp(16px,5vw,66px);color:var(--ink)}
+.nbdir nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--ink2)}
+.nbdir h2{font-size:clamp(26px,5vw,44px);letter-spacing:-.04em;margin:32px 0 6px;overflow-wrap:anywhere}
+.nbdir small{color:var(--ink2);font-size:13px}
+.nbdir section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:14px;margin-top:24px}
+.nbdir section button{display:grid;text-align:left;align-content:start;gap:14px;padding:20px;border:1px solid var(--line);border-radius:16px;font-size:17px;overflow-wrap:anywhere}
+.nbdir svg{color:var(--accent)}
+.nbdir button:hover{background:var(--hover)}
+.nbdir .nbnotes{display:block;margin-top:18px;background:var(--soft);padding:10px 14px;border-radius:10px}
 </style>
 <body class=signedout>
 <div id=signin><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -765,9 +774,52 @@ let d=new Date(),parent=db.pages.find(p=>vis(p)&&!p.parent&&t.home.test(p.name||
 let p=page(crypto.randomUUID(),t.name+' · '+d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),t.icon,parent?.id||'')
 p.html=t.secs.map(k=>'<div class="bracket k-'+colors[k]+'"><span class="badge" data-by="'+esc(who)+'">'+k+'</span><div class="body">'+(k==='Test'&&t.name==='Test report'?testTable:k==='Program'?'<pre data-lang="Python"></pre><p><br></p>':'<p><br></p>')+'</div></div>').join('')
 touch(p);db.pages.push(p);openPage(p);heading.focus();getSelection().selectAllChildren(heading)}
-function notebookMenu(anchor){let tops=kids('').filter(vis),count=id=>{let n=0;for(let k of kids(id).filter(vis))n+=1+count(k.id);return n}
-if(!tops.length)return menu(anchor,[['No pages yet',()=>add(),{icon:'plus',desc:'Create the first page'}]])
-menu(anchor,tops.map(p=>[p.name||'Untitled',()=>openPage(p),{icon:iconOf(p),desc:count(p.id)+' page'+(count(p.id)===1?'':'s')}]))}
+let directoryTab
+function notebookMenu(){
+ pop.hidden=true
+ if(!directoryTab||directoryTab.closed){
+  directoryTab=window.open('','_blank')
+  if(!directoryTab){dialog('Notebook');drawDirectory(modal,'');return}
+  const w=directoryTab,d=w.document
+  d.documentElement.lang='en'
+  for(const node of document.querySelectorAll('style,meta[name=viewport],link[rel=stylesheet]'))d.head.append(node.cloneNode(true))
+  d.body.classList.toggle('dark',document.body.classList.contains('dark'))
+  const main=d.createElement('main');d.body.append(main)
+  const render=()=>{if(w.closed)return;drawDirectory(main,decodeURIComponent(w.location.hash.slice(1)));w.scrollTo(0,0)}
+  w.onhashchange=render;w.onfocus=render;render()
+  window.addEventListener('pagehide',()=>w.close(),{once:true})
+  new MutationObserver(()=>{if(document.body.classList.contains('signedout'))w.close()}).observe(document.body,{attributes:true,attributeFilter:['class']})
+ }else{directoryTab.location.hash='';directoryTab.focus()}
+}
+function drawDirectory(host,id){
+ const d=host.ownerDocument,w=d.defaultView,inline=w===window
+ const tops=kids('').filter(vis),root=tops.find(p=>/^notebook$/i.test((p.name||'').trim())&&kids(p.id).some(vis))
+ let p=id&&get(id);if(!vis(p))p=null
+ let rows=p?kids(p.id).filter(vis):root?[...kids(root.id).filter(vis),...tops.filter(x=>x!==root)]:tops
+ const go=id=>{if(inline)drawDirectory(host,id);else w.location.hash=encodeURIComponent(id)}
+ const edit=q=>{if(inline)modal.close();window.focus();openPage(q)}
+ host.replaceChildren()
+ if(inline)btn(host,'Close',()=>modal.close())
+ let box=d.createElement('div');box.className='nbdir';host.append(box)
+ function node(parent,tag,label,action){let el=d.createElement(tag);el.textContent=label;if(action)el.onclick=action;parent.append(el);return el}
+ let nav=node(box,'nav','')
+ node(nav,'button','Notebook',()=>go(''))
+ if(p)for(let q of chain(p).filter(x=>x!==root&&vis(x))){node(nav,'span','›');node(nav,'button',q.name||'Untitled',()=>go(q.id))}
+ let title=p?p.name||'Untitled':'Notebook'
+ if(!inline)d.title=title+' · Ridge Paper'
+ node(box,'h2',title)
+ node(box,'small',rows.length+(p?' pages':' main sections')+' · Editing opens in your workspace tab')
+ if(p||root)node(box,'button',p?'Open section notes ↗':'Open introduction ↗',()=>edit(p||root)).className='nbnotes'
+ let grid=node(box,'section','')
+ for(let q of rows){
+  let n=kids(q.id).filter(vis).length
+  let card=node(grid,'button','',()=>n?go(q.id):edit(q))
+  card.innerHTML=ic(iconOf(q),21)
+  node(card,'strong',q.name||'Untitled')
+  node(card,'small',n?n+(n===1?' page':' pages')+' →':'Open page ↗')
+ }
+ if(!rows.length)node(box,'button','New page',()=>{window.focus();add(p||root)}).className='nbnotes'
+}
 /* home illustration: alpine day, night variant in dark mode */
 let skyObs=null
 function drawSky(){let c=$('sky');if(!c)return;skyObs?.disconnect();let last='';skyObs=new ResizeObserver(()=>{let k=c.clientWidth+'x'+c.clientHeight+document.body.classList.contains('dark');if(k!==last){last=k;art(c)}});skyObs.observe(c)}

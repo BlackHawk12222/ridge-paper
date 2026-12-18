@@ -291,7 +291,20 @@ dialog.pageChoices{position:fixed;inset:auto;margin:0;width:238px;max-height:90v
 .nbdir section button:hover{border-color:var(--accent)}.nbdir section svg{background:var(--soft);padding:7px;width:36px;height:36px;border-radius:10px}
 #title,#edit{overflow-wrap:anywhere}
 }
-</style>
+@media screen{
+#tabs{margin-right:10px;mask-image:linear-gradient(90deg,black calc(100% - 22px),transparent);padding-right:22px}
+#pagetabs .tab{overflow:hidden;max-width:clamp(128px,17vw,218px);gap:6px}
+#pagetabs .tab .nm{flex:1 1 auto;min-width:0;line-height:20px}
+#pagetabs .tab .x,#pagetabs .tab svg,#sub button svg{flex:none}
+#pagetabs .tab+.tab{border-left:1px solid var(--line)}
+#sub,#sub button,.nbtile,.nbtile>button{max-width:100%;min-width:0;overflow:hidden}
+#sub button{min-height:36px;line-height:1.45;text-align:left}
+#sub button span{display:block;overflow:hidden;white-space:nowrap;padding:3px 24px 4px 0;mask-image:linear-gradient(90deg,black calc(100% - 24px),transparent)}
+.nbdir .nbtile strong{display:block;height:2.8em;line-height:1.4;white-space:normal;overflow-wrap:anywhere;word-break:normal;padding:0;text-align:left;mask-image:linear-gradient(black 0 0),linear-gradient(90deg,black calc(100% - 28px),transparent);mask-size:100% 50%,100% 50%;mask-position:top,bottom;mask-repeat:no-repeat}
+.nbdir section .nbtile>button:first-child{padding:18px;gap:12px}
+.nbdir .nbtile .nbdots{width:38px;height:38px;place-content:center}
+.crumb .backFolder{padding-right:19px;max-width:40%}.crumb button{overflow:hidden}.crumb button span{min-width:0}
+}</style>
 <body class=signedout>
 <div id=signin><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
 <form id=signform><label for=em>Email</label><input id=em type=email autocomplete=username required><label for=pw>Password</label><input id=pw type=password autocomplete=current-password required><button class=go id=go>Sign in</button></form>
@@ -366,7 +379,7 @@ let x=document.createElement('span');x.className='x';x.innerHTML=ic('x',11,2);x.
 if(a===id)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest',inline:'nearest'}))}}
 const presence={}
 function nav(){renderTabs();if(view!=='page'||!cur){document.title=(view==='search'?'Search':view==='notebook'?'Notebook':'Home')+' · Ridge Paper';return}
-let c=$('crumb');c.replaceChildren();if(tabs.active==='notebook')btn(c,'← '+(get(folderId)?.name||'Notebook'),()=>show('notebook'),'backFolder');chain(cur).forEach((x,i,a)=>{if(i){let s=document.createElement('span');s.className='sl';s.textContent='/';c.append(s)}let b=btn(c,'',()=>{if(tabs.active==='notebook'&&kids(x.id).some(vis)){folderId=x.name==='Notebook'?'':x.id;show('notebook')}else openPage(x,tabs.active==='notebook')});b.title=x.name||'Untitled';let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t);if(i===a.length-1)b.style.color='var(--ink)'})
+let c=$('crumb');c.replaceChildren();if(tabs.active==='notebook')btn(c,'← '+(get(folderId)?.name||'Notebook'),()=>show('notebook'),'backFolder');(tabs.active==='notebook'?[cur]:chain(cur)).forEach((x,i,a)=>{if(i){let s=document.createElement('span');s.className='sl';s.textContent='/';c.append(s)}let b=btn(c,'',()=>{if(tabs.active==='notebook'&&kids(x.id).some(vis)){folderId=x.name==='Notebook'?'':x.id;show('notebook')}else openPage(x,tabs.active==='notebook')});b.title=x.name||'Untitled';let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t);if(i===a.length-1)b.style.color='var(--ink)'})
 $('star').innerHTML=ic('star',16);$('star').classList.toggle('fav',!!cur.fav);$('star').title=cur.fav?'Remove from favorites':'Add to favorites';edited();document.title=(cur.name||'Untitled')+' · Ridge Paper'}
 function edited(){if(cur)$('edited').textContent='Edited '+rel(stamp(cur))+(cur.by?' by '+(cur.by===who?'you':cur.by):'')}
 function openPage(p,inBook=false){cur=p;db.id=p.id;view='page';if(!inBook&&!tabs.open.includes(p.id))tabs.open.push(p.id);tabs.active=inBook?'notebook':p.id;document.body.dataset.view='page'
@@ -455,7 +468,7 @@ $('avs').onclick=()=>board(true)
 function decorate(p){arrange();if(!ed.querySelector('.codebox'))initBlocks();
 for(let i of ed.querySelectorAll('img[data-photo]')){i.loading='lazy';if(photos[i.dataset.photo])i.src=photos[i.dataset.photo];else if(session&&/^\d+$/.test(i.dataset.photo))loadPhoto(i)}
 renderProps(p);let s=$('sub');s.replaceChildren()
-for(let x of kids(p.id).filter(vis)){let b=btn(s,'',()=>openPage(x));b.innerHTML=ic(iconOf(x),17);let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t)}
+for(let x of kids(p.id).filter(vis)){let b=btn(s,'',()=>{let book=tabs.active==='notebook';if(book)folderId=p.id;openPage(x,book)});b.title=x.name||'Untitled';b.innerHTML=ic(iconOf(x),17);let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t)}
 }
 /* page properties */
 function renderProps(p){let el=$('props'),pr=p.props||{};el.replaceChildren()

@@ -40,7 +40,7 @@ a{color:inherit}
 #cloud{color:var(--ink2);font-size:13.5px}
 .nb{padding:5px 10px;background:var(--ink);color:var(--bg);font-weight:500;font-size:13px;gap:6px}.nb:hover{background:var(--ink);opacity:.88}
 .view{display:none}
-body[data-view=home] #home,body[data-view=search] #search,body[data-view=page] #pageview{display:block}
+body[data-view=notebook] #directory,body[data-view=home] #home,body[data-view=search] #search,body[data-view=page] #pageview{display:block}
 body.signedout>*:not(#signin):not(dialog){display:none!important}body:not(.signedout) #signin{display:none}
 /* home */
 #home{padding:30px 40px 32px}
@@ -274,7 +274,7 @@ dialog.pageChoices{position:fixed;inset:auto;margin:0;width:238px;max-height:90v
 <div class=tabs id=tabs><button class=tab id=hometab title=Home></button><button class=tab id=nbtab title="Notebook sections"></button><button class="tab search" id=find></button><div id=pagetabs></div><button class="tab add" id=create title="New page"></button></div>
 <div class=r><span id=status></span><span class=avs id=avs title="Team assignments"></span><button id=cloud>Sign in</button><button class=nb id=practice></button></div>
 </div>
-<main id=home class=view></main>
+<main id=directory class=view></main><main id=home class=view></main>
 <main id=search class=view><div class=sbox><label class=sin><span id=qi></span><input id=q placeholder="Search notebook" autocomplete=off spellcheck=false aria-label="Search notebook"></label><div class=filters id=filters></div><div id=results></div></div></main>
 <main id=pageview class=view><div class=sub><div class=crumb id=crumb></div><div class=r><span id=edited></span><button class=ib id=star title=Favorite></button><button class=ib id=more title="Page options"></button></div></div>
 <article class=page><button id=icon title="Change page icon"></button><h1 id=title contenteditable=plaintext-only data-tip=Untitled></h1><div class=props id=props></div><hr><div id=sub></div><div id=edit contenteditable=true data-tip="Type '/' for commands"></div></article></main>
@@ -322,12 +322,12 @@ const isPractice=p=>p.kind==='practice'||(/practice/i.test(p.name||'')&&!!p.pare
 const stamp=p=>p.updated||p.date||0
 /* tabs and views */
 const tabKey=()=>'ridge.tabs.'+(session?config.url+'.'+who:'local')
-function loadTabs(){if(!demo)try{tabs=JSON.parse(localStorage.getItem(tabKey()))||{open:[],active:'home'}}catch{tabs={open:[],active:'home'}};tabs.open=(tabs.open||[]).filter(id=>vis(get(id)));if(!['home','search'].includes(tabs.active)&&!tabs.open.includes(tabs.active))tabs.active='home'}
+function loadTabs(){if(!demo)try{tabs=JSON.parse(localStorage.getItem(tabKey()))||{open:[],active:'home'}}catch{tabs={open:[],active:'home'}};tabs.open=(tabs.open||[]).filter(id=>vis(get(id)));if(!['home','search','notebook'].includes(tabs.active)&&!tabs.open.includes(tabs.active))tabs.active='home'}
 function storeTabs(){if(!demo)try{localStorage.setItem(tabKey(),JSON.stringify(tabs))}catch{}}
-function show(v){pop.hidden=true;$('handles').style.display='none';if(v!=='home'&&v!=='search'){let p=get(v);if(vis(p))return openPage(p);v='home'}
-view=tabs.active=v;document.body.dataset.view=v;theme();if(v==='home')renderHome();else renderSearch();nav();storeTabs();scrollTo(0,0);if(v==='search')$('q').focus()}
+function show(v){pop.hidden=true;$('handles').style.display='none';if(v!=='home'&&v!=='search'&&v!=='notebook'){let p=get(v);if(vis(p))return openPage(p);v='home'}
+view=tabs.active=v;document.body.dataset.view=v;theme();if(v==='home')renderHome();else if(v==='notebook')drawDirectory($('directory'),folderId);else renderSearch();nav();storeTabs();scrollTo(0,0);if(v==='search')$('q').focus()}
 function closeTab(id){let i=tabs.open.indexOf(id);if(i<0)return;tabs.open.splice(i,1);if(tabs.active===id)show(tabs.open[Math.min(i,tabs.open.length-1)]||'home');else{nav();storeTabs()}}
-function renderTabs(){let a=tabs.active;$('hometab').classList.toggle('on',a==='home');$('hometab').querySelector('span').hidden=a!=='home';$('find').classList.toggle('on',a==='search')
+function renderTabs(){let a=tabs.active;$('nbtab').classList.toggle('on',a==='notebook');$('hometab').classList.toggle('on',a==='home');$('hometab').querySelector('span').hidden=a!=='home';$('find').classList.toggle('on',a==='search')
 let box=$('pagetabs');box.replaceChildren()
 for(let id of tabs.open){let p=get(id);if(!vis(p))continue
 let b=document.createElement('button');b.dataset.pagechoice=id;b.className='tab'+(a===id?' on':'');b.innerHTML=ic(iconOf(p),15);let n=document.createElement('span');n.className='nm';n.textContent=p.name||'Untitled';b.append(n);b.title=p.name||'Untitled'
@@ -335,7 +335,7 @@ if(presence[id]?.some(x=>x!==who)){let d=document.createElement('span');d.classN
 let x=document.createElement('span');x.className='x';x.innerHTML=ic('x',11,2);x.title='Close tab';x.onclick=e=>{e.stopPropagation();closeTab(id)};b.append(x);b.onclick=()=>show(id);box.append(b)
 if(a===id)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest',inline:'nearest'}))}}
 const presence={}
-function nav(){renderTabs();if(view!=='page'||!cur){document.title=(view==='search'?'Search':'Home')+' · Ridge Paper';return}
+function nav(){renderTabs();if(view!=='page'||!cur){document.title=(view==='search'?'Search':view==='notebook'?'Notebook':'Home')+' · Ridge Paper';return}
 let c=$('crumb');c.replaceChildren();chain(cur).forEach((x,i,a)=>{if(i){let s=document.createElement('span');s.className='sl';s.textContent='/';c.append(s)}let b=btn(c,'',()=>openPage(x));let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t);if(i===a.length-1)b.style.color='var(--ink)'})
 $('star').innerHTML=ic('star',16);$('star').classList.toggle('fav',!!cur.fav);$('star').title=cur.fav?'Remove from favorites':'Add to favorites';edited();document.title=(cur.name||'Untitled')+' · Ridge Paper'}
 function edited(){if(cur)$('edited').textContent='Edited '+rel(stamp(cur))+(cur.by?' by '+(cur.by===who?'you':cur.by):'')}
@@ -568,7 +568,7 @@ const keyLocal=key
 const CFG={url:'https://qlrbfpwucvetevtdrcki.supabase.co',key:'sb_publishable_dVDYISTq3V4jGTWz-TsgkQ_cnGBmukZ'}
 function refreshRemote(id,next){if(cur?.id===id){cur=next;if(view==='page'){if(next.trash){tabs.open=tabs.open.filter(x=>x!==id);show('home')}else openPage(next);return}}
 if(next.trash&&tabs.open.includes(id))tabs.open=tabs.open.filter(x=>x!==id)
-nav();if(view==='page')decorate(cur);else if(view==='home')renderHome();else if(view==='search')renderResults()}
+nav();if(view==='page')decorate(cur);else if(view==='home')renderHome();else if(view==='search')renderResults();else if(view==='notebook')drawDirectory($('directory'),folderId)}
 $('cloud').onclick=()=>{
 dialog('Ridge · Supabase')
 if(demo){modal.append(Object.assign(document.createElement('p'),{textContent:'Demo mode shows sample data and never writes to Supabase or this browser.'}));return}
@@ -780,23 +780,8 @@ let d=new Date(),parent=db.pages.find(p=>vis(p)&&!p.parent&&t.home.test(p.name||
 let p=page(crypto.randomUUID(),t.name+' · '+d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),t.icon,parent?.id||'')
 p.html=t.secs.map(k=>'<div class="bracket k-'+colors[k]+'"><span class="badge" data-by="'+esc(who)+'">'+k+'</span><div class="body">'+(k==='Test'&&t.name==='Test report'?testTable:k==='Program'?'<pre data-lang="Python"></pre><p><br></p>':'<p><br></p>')+'</div></div>').join('')
 touch(p);db.pages.push(p);openPage(p);heading.focus();getSelection().selectAllChildren(heading)}
-let directoryTab
-function notebookMenu(){
- pop.hidden=true
- if(!directoryTab||directoryTab.closed){
-  directoryTab=window.open('','_blank')
-  if(!directoryTab){dialog('Notebook');drawDirectory(modal,'');return}
-  const w=directoryTab,d=w.document
-  d.documentElement.lang='en'
-  for(const node of document.querySelectorAll('style,meta[name=viewport],link[rel=stylesheet]'))d.head.append(node.cloneNode(true))
-  d.body.classList.toggle('dark',document.body.classList.contains('dark'))
-  const main=d.createElement('main');d.body.append(main)
-  const render=()=>{if(w.closed)return;drawDirectory(main,decodeURIComponent(w.location.hash.slice(1)));w.scrollTo(0,0)}
-  w.onhashchange=render;render()
-  window.addEventListener('pagehide',()=>w.close(),{once:true})
-  new MutationObserver(()=>{if(document.body.classList.contains('signedout'))w.close()}).observe(document.body,{attributes:true,attributeFilter:['class']})
- }else{directoryTab.location.hash='';directoryTab.focus()}
-}
+let folderId=''
+function notebookMenu(){folderId='';show('notebook')}
 function pageChoices(e,item,refresh,edit){
  const d=e.currentTarget.ownerDocument,w=d.defaultView,q=get(item.id)
  if(!vis(q))return
@@ -830,24 +815,24 @@ document.addEventListener('contextmenu',e=>{
  e.preventDefault();pageChoices(e,q,()=>{if(view==='home')renderHome();if(view==='search')renderSearch()},openPage)
 })
 function drawDirectory(host,id){
- const d=host.ownerDocument,w=d.defaultView,inline=w===window
+ const d=host.ownerDocument
  const tops=kids('').filter(vis),root=tops.find(p=>/^notebook$/i.test((p.name||'').trim())&&kids(p.id).some(vis))
  let p=id&&get(id);if(!vis(p))p=null
  let rows=p?kids(p.id).filter(vis):root?[...kids(root.id).filter(vis),...tops.filter(x=>x!==root)]:tops
- const go=id=>{if(inline)drawDirectory(host,id);else w.location.hash=encodeURIComponent(id)}
- const edit=q=>{if(inline)modal.close();openPage(get(q.id)||q);if(!inline)w.close();window.focus()}
+ const go=id=>{folderId=id;drawDirectory(host,id);scrollTo(0,0)}
+ const edit=q=>{let target=get(q.id);if(vis(target))openPage(target)}
  host.replaceChildren()
- if(inline)btn(host,'Close',()=>modal.close())
+
  let box=d.createElement('div');box.className='nbdir';host.append(box)
  function node(parent,tag,label,action){let el=d.createElement(tag);el.textContent=label;if(action)el.onclick=action;parent.append(el);return el}
  let nav=node(box,'nav','')
  node(nav,'button','Notebook',()=>go(''))
  if(p)for(let q of chain(p).filter(x=>x!==root&&vis(x))){node(nav,'span','›');node(nav,'button',q.name||'Untitled',()=>go(q.id))}
  let title=p?p.name||'Untitled':'Notebook'
- if(!inline)d.title=title+' · Ridge Paper'
+ d.title=title+' · Ridge Paper'
  node(box,'h2',title)
- node(box,'small',rows.length+(p?' pages':' main sections')+' · Editing opens in your workspace tab')
- if(p||root)node(box,'button',p?'Open section notes ↗':'Open introduction ↗',()=>edit(p||root)).className='nbnotes'
+ node(box,'small',rows.length+(p?(rows.length===1?' page':' pages'):(rows.length===1?' main section':' main sections')))
+ if(p||root)node(box,'button',p?'Open section notes →':'Open introduction →',()=>edit(p||root)).className='nbnotes'
  let grid=node(box,'section','')
  for(let q of rows){
   let n=kids(q.id).filter(vis).length
@@ -857,9 +842,9 @@ function drawDirectory(host,id){
   tile.oncontextmenu=options
   let dots=node(tile,'button','•••',options);dots.className='nbdots';dots.title='Options for '+(q.name||'Untitled')
   node(card,'strong',q.name||'Untitled')
-  node(card,'small',n?n+(n===1?' page':' pages')+' →':'Open page ↗')
+  node(card,'small',n?n+(n===1?' page':' pages')+' →':'Open page →')
  }
- if(!rows.length)node(box,'button','New page',()=>{add(p||root);if(!inline)w.close();window.focus()}).className='nbnotes'
+ if(!rows.length)node(box,'button','New page',()=>{add(p||root)}).className='nbnotes'
 }
 /* home illustration: alpine day, night variant in dark mode */
 let skyObs=null

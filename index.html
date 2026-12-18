@@ -261,6 +261,36 @@ dialog.pageChoices{position:fixed;inset:auto;margin:0;width:238px;max-height:90v
 .pageChoices::backdrop{background:#0001}
 .pageChoices strong,.pageChoices button{display:block;text-align:left;width:100%;padding:10px;border-radius:7px;overflow-wrap:anywhere}
 .pageChoices button:hover{background:var(--hover)}
+@media screen{
+#home{height:calc(100vh - 46px);height:calc(100dvh - 46px);padding:clamp(8px,2vh,30px) clamp(8px,2.5vw,40px)}
+#home .grid{height:100%;min-height:0;gap:clamp(7px,1.5vh,16px);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
+.grid>*{min-width:0}.grid .box,.grid .hero{min-height:0}.box>*{flex-shrink:0}.box{overscroll-behavior:contain;scrollbar-width:thin}
+.switcher{display:none}
+.hero{container-type:size}
+.hero .d{margin:clamp(6px,7cqh,44px) 0 2cqh}
+.hero h1{font-size:clamp(19px,min(8cqw,12cqh),50px)}
+.hacts{gap:5px;padding:0 4px;bottom:5%}
+@container (max-width:460px){.hacts button{padding:7px 9px;font-size:12px}.hacts svg{display:none}}
+@container (max-height:235px){.hero .d{display:none}.hero h1{margin-top:6cqh}.evchip{margin-top:6px}}
+@container (max-height:155px){.evchip{display:none}}
+@media(max-width:900px),(max-height:520px){
+#home .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,39fr) 38px minmax(0,61fr);grid-template-areas:"c" "switch" "panel"}
+.grid .box{display:none}.grid .box.chosen{display:flex;grid-area:panel!important}
+.switcher{display:flex;grid-area:switch;overflow:auto;background:var(--soft);border-radius:10px;padding:3px;scrollbar-width:thin}
+.switcher button{flex:1 0 auto;justify-content:center;padding:4px 6px;font-size:12px;white-space:nowrap}
+.switcher button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px #0002}
+}
+@media(max-height:520px) and (min-width:610px){
+#home .grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:38px minmax(0,1fr);grid-template-areas:"c switch" "c panel"}}
+#pagetabs{flex:none}.tab .nm{max-width:min(170px,24vw)}
+.nbdir section .nbtile>button:first-child{grid-template-columns:minmax(0,1fr);min-width:0}
+.nbtile{min-width:0}.nbdir section{grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr))}
+.nbdir strong,.nbdir nav button,.nbdir h2,.tab .nm,.crumb button span,.backFolder,.box .pg .n,.box .rc .w,.res .n{display:block;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip;mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent);padding-right:18px}
+#pagetabs .nm{max-width:min(170px,24vw)}.crumb .backFolder{flex:none;max-width:33%;color:var(--accent);background:var(--soft)}
+.nbdir input{display:block;margin:20px 0 0;width:min(100%,360px);padding:11px 14px;border-radius:10px;color:var(--ink);border:1px solid var(--line);background:var(--soft);font:inherit}
+.nbdir section button:hover{border-color:var(--accent)}.nbdir section svg{background:var(--soft);padding:7px;width:36px;height:36px;border-radius:10px}
+#title,#edit{overflow-wrap:anywhere}
+}
 </style>
 <body class=signedout>
 <div id=signin><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -336,10 +366,10 @@ let x=document.createElement('span');x.className='x';x.innerHTML=ic('x',11,2);x.
 if(a===id)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest',inline:'nearest'}))}}
 const presence={}
 function nav(){renderTabs();if(view!=='page'||!cur){document.title=(view==='search'?'Search':view==='notebook'?'Notebook':'Home')+' · Ridge Paper';return}
-let c=$('crumb');c.replaceChildren();chain(cur).forEach((x,i,a)=>{if(i){let s=document.createElement('span');s.className='sl';s.textContent='/';c.append(s)}let b=btn(c,'',()=>openPage(x));let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t);if(i===a.length-1)b.style.color='var(--ink)'})
+let c=$('crumb');c.replaceChildren();if(tabs.active==='notebook')btn(c,'← '+(get(folderId)?.name||'Notebook'),()=>show('notebook'),'backFolder');chain(cur).forEach((x,i,a)=>{if(i){let s=document.createElement('span');s.className='sl';s.textContent='/';c.append(s)}let b=btn(c,'',()=>{if(tabs.active==='notebook'&&kids(x.id).some(vis)){folderId=x.name==='Notebook'?'':x.id;show('notebook')}else openPage(x,tabs.active==='notebook')});b.title=x.name||'Untitled';let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t);if(i===a.length-1)b.style.color='var(--ink)'})
 $('star').innerHTML=ic('star',16);$('star').classList.toggle('fav',!!cur.fav);$('star').title=cur.fav?'Remove from favorites':'Add to favorites';edited();document.title=(cur.name||'Untitled')+' · Ridge Paper'}
 function edited(){if(cur)$('edited').textContent='Edited '+rel(stamp(cur))+(cur.by?' by '+(cur.by===who?'you':cur.by):'')}
-function openPage(p){cur=p;db.id=p.id;view='page';if(!tabs.open.includes(p.id))tabs.open.push(p.id);tabs.active=p.id;document.body.dataset.view='page'
+function openPage(p,inBook=false){cur=p;db.id=p.id;view='page';if(!inBook&&!tabs.open.includes(p.id))tabs.open.push(p.id);tabs.active=inBook?'notebook':p.id;document.body.dataset.view='page'
 theme();heading.textContent=p.name;ed.innerHTML=clean(p.html);decorate(p);$('icon').innerHTML=ic(iconOf(p),24,1.5)
 nav();storeTabs();$('handles').style.display='none';save();scrollTo(0,0);pop.hidden=true;modal.close();lastHtml=serial()}
 function add(parent){let p=page(crypto.randomUUID(),'','file',parent?.id||'');touch(p);db.pages.push(p);openPage(p);heading.focus()}
@@ -753,7 +783,7 @@ function toggleTodo(t){if(t.page){t.page.stage=t.done?stages[0]:'Done';touch(t.p
 function removeTodo(t){if(t.page||!t.store)return;t.store.todos=t.store.todos.filter(y=>y.id!==t.id);touch(t.store);save();renderHome()}
 function todoRow(t,showOwner){return '<div class="td'+(t.done?' fin':'')+'"><button class="cb'+(t.done?' y':'')+'" data-todo="'+esc(t.id)+'" aria-label="'+(t.done?'Mark not done':'Mark done')+'"></button><span class=t'+(t.page?' data-open="'+esc(t.page.id)+'"':'')+'>'+esc(t.text)+'</span>'+(showOwner&&t.owner?av(t.owner):t.page&&!t.done?'<span class=w>'+esc(t.stage)+'</span>':'')+(t.page?'':'<button class=del data-del="'+esc(t.id)+'" title="Remove">'+ic('x',12)+'</button>')+'</div>'}
 function renderAvatars(){$('avs').innerHTML=members.map(av).join('')}
-function renderHome(){if(view!=='home')return;let now=new Date(),pages=db.pages.filter(vis),todos=allTodos()
+let homePanel=0;function renderHome(){if(view!=='home')return;let now=new Date(),pages=db.pages.filter(vis),todos=allTodos()
 let mine=todos.filter(t=>t.owner===who),myOpen=mine.filter(t=>!t.done),myDone=mine.filter(t=>t.done).sort((a,b)=>(b.doneAt||b.at||0)-(a.doneAt||a.at||0)).slice(0,3)
 let teamOpen=todos.filter(t=>!t.done)
 checkList=checks();let flagged=new Set(checkList.flatMap(c=>c.pages.map(p=>p.id))).size
@@ -773,7 +803,11 @@ $('home').innerHTML='<div class=grid>'
 +'<section class=box style="grid-area:d"><h3>'+ic('hist',15)+'Recent changes <span>Everyone</span></h3>'+check+(recent.map(p=>{let by=p.by===who?'You':p.by;return '<button class=rc data-open="'+esc(p.id)+'">'+av(p.by||'·')+'<span class=w>'+(by?'<b>'+esc(by)+'</b> edited ':'')+'<b>'+esc(p.name||'Untitled')+'</b>'+(by?'':' was added')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>'}).join('')||'<div class=empty>No changes yet.</div>')+'</section>'
 +'<section class=box style="grid-area:e"><h3 data-act=team>'+ic('users',15)+'Team to-dos <span>'+teamOpen.length+' open</span></h3>'+(teamOpen.map(t=>todoRow(t,true)).join('')||'<div class=empty>No open team to-dos.</div>')+'<div class=addwrap>'+ic('plus',14)+'<input class=addtodo data-owner=team placeholder="Add a to-do, @name to assign" aria-label="Add a team to-do"></div></section>'
 +'<section class=box style="grid-area:f"><h3>'+ic('copy',15)+'Quick templates</h3>'+TEMPLATES.map((t,i)=>'<button class=tp data-tpl="'+i+'"><i>'+ic(t.icon,15)+'</i><span><b>'+esc(t.name)+'</b><small>'+esc(t.secs.join(' · '))+'</small></span>'+ic('right',14)+'</button>').join('')+'</section></div>'
-drawSky()}
+let grid=$('home').querySelector('.grid'),boxes=[...grid.querySelectorAll('.box')],switcher=document.createElement('div')
+switcher.className='switcher';grid.append(switcher)
+function choose(i){homePanel=i;boxes.forEach((b,j)=>{b.classList.toggle('chosen',i===j);switcher.children[j].setAttribute('aria-pressed',String(i===j))})}
+;['My tasks','Pages','Recent','Team','Templates'].forEach((name,i)=>btn(switcher,name,()=>choose(i)))
+choose(homePanel);drawSky()}
 const TEMPLATES=[{name:'Practice log',icon:'cal',secs:['Problem','Build','Test','Reflection']},{name:'Design iteration',icon:'bulb',secs:['Problem','Brainstorm','Solution'],home:/ideation|design|brainstorm/i},{name:'Test report',icon:'chart',secs:['Problem','Test','Reflection'],home:/test|optimi/i},{name:'Code notes',icon:'code',secs:['Program','Test','Reflection'],home:/program|code/i}]
 function makeTemplate(t){if(t.name==='Practice log')return newPractice()
 let d=new Date(),parent=db.pages.find(p=>vis(p)&&!p.parent&&t.home.test(p.name||''))
@@ -820,7 +854,7 @@ function drawDirectory(host,id){
  let p=id&&get(id);if(!vis(p))p=null
  let rows=p?kids(p.id).filter(vis):root?[...kids(root.id).filter(vis),...tops.filter(x=>x!==root)]:tops
  const go=id=>{folderId=id;drawDirectory(host,id);scrollTo(0,0)}
- const edit=q=>{let target=get(q.id);if(vis(target))openPage(target)}
+ const edit=q=>{let target=get(q.id);if(vis(target))openPage(target,true)}
  host.replaceChildren()
 
  let box=d.createElement('div');box.className='nbdir';host.append(box)
@@ -833,7 +867,10 @@ function drawDirectory(host,id){
  node(box,'h2',title)
  node(box,'small',rows.length+(p?(rows.length===1?' page':' pages'):(rows.length===1?' main section':' main sections')))
  if(p||root)node(box,'button',p?'Open section notes →':'Open introduction →',()=>edit(p||root)).className='nbnotes'
+ let filter=node(box,'input','');filter.type='search';filter.placeholder='Filter by title';filter.setAttribute('aria-label',filter.placeholder)
+ let empty=node(box,'p','No matching titles');empty.hidden=true
  let grid=node(box,'section','')
+ filter.oninput=()=>{let hits=0;for(let tile of grid.children){tile.hidden=!tile.querySelector('strong').textContent.toLowerCase().includes(filter.value.trim().toLowerCase());if(!tile.hidden)hits++}empty.hidden=!!hits}
  for(let q of rows){
   let n=kids(q.id).filter(vis).length
   let tile=node(grid,'div','');tile.className='nbtile';let card=node(tile,'button','',()=>n?go(q.id):edit(q))
@@ -841,7 +878,7 @@ function drawDirectory(host,id){
   const options=e=>{e.preventDefault();pageChoices(e,q,()=>drawDirectory(host,id),edit)}
   tile.oncontextmenu=options
   let dots=node(tile,'button','•••',options);dots.className='nbdots';dots.title='Options for '+(q.name||'Untitled')
-  node(card,'strong',q.name||'Untitled')
+  card.title=q.name||'Untitled';node(card,'strong',card.title)
   node(card,'small',n?n+(n===1?' page':' pages')+' →':'Open page →')
  }
  if(!rows.length)node(box,'button','New page',()=>{add(p||root)}).className='nbnotes'

@@ -304,6 +304,7 @@ dialog.pageChoices{position:fixed;inset:auto;margin:0;width:238px;max-height:90v
 .nbdir section .nbtile>button:first-child{padding:18px;gap:12px}
 .nbdir .nbtile .nbdots{width:38px;height:38px;place-content:center}
 .crumb .backFolder{padding-right:19px;max-width:40%}.crumb button{overflow:hidden}.crumb button span{min-width:0}
+.crumb button span:not(.of){padding-right:0;mask-image:none}
 }</style>
 <body class=signedout>
 <div id=signin><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -367,6 +368,8 @@ const stamp=p=>p.updated||p.date||0
 const tabKey=()=>'ridge.tabs.'+(session?config.url+'.'+who:'local')
 function loadTabs(){if(!demo)try{tabs=JSON.parse(localStorage.getItem(tabKey()))||{open:[],active:'home'}}catch{tabs={open:[],active:'home'}};tabs.open=(tabs.open||[]).filter(id=>vis(get(id)));if(!['home','search','notebook'].includes(tabs.active)&&!tabs.open.includes(tabs.active))tabs.active='home'}
 function storeTabs(){if(!demo)try{localStorage.setItem(tabKey(),JSON.stringify(tabs))}catch{}}
+function fadeCrumbs(){requestAnimationFrame(()=>{for(let t of $('crumb').querySelectorAll('button span')){t.classList.remove('of');if(t.scrollWidth>t.clientWidth+1)t.classList.add('of')}})}
+addEventListener('resize',fadeCrumbs)
 function show(v){pop.hidden=true;$('handles').style.display='none';if(v!=='home'&&v!=='search'&&v!=='notebook'){let p=get(v);if(vis(p))return openPage(p);v='home'}
 view=tabs.active=v;document.body.dataset.view=v;theme();if(v==='home')renderHome();else if(v==='notebook')drawDirectory($('directory'),folderId);else renderSearch();nav();storeTabs();scrollTo(0,0);if(v==='search')$('q').focus()}
 function closeTab(id){let i=tabs.open.indexOf(id);if(i<0)return;tabs.open.splice(i,1);if(tabs.active===id)show(tabs.open[Math.min(i,tabs.open.length-1)]||'home');else{nav();storeTabs()}}
@@ -379,7 +382,7 @@ let x=document.createElement('span');x.className='x';x.innerHTML=ic('x',11,2);x.
 if(a===id)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest',inline:'nearest'}))}}
 const presence={}
 function nav(){renderTabs();if(view!=='page'||!cur){document.title=(view==='search'?'Search':view==='notebook'?'Notebook':'Home')+' · Ridge Paper';return}
-let c=$('crumb');c.replaceChildren();if(tabs.active==='notebook')btn(c,'← '+(get(folderId)?.name||'Notebook'),()=>show('notebook'),'backFolder');(tabs.active==='notebook'?[cur]:chain(cur)).forEach((x,i,a)=>{if(i){let s=document.createElement('span');s.className='sl';s.textContent='/';c.append(s)}let b=btn(c,'',()=>{if(tabs.active==='notebook'&&kids(x.id).some(vis)){folderId=x.name==='Notebook'?'':x.id;show('notebook')}else openPage(x,tabs.active==='notebook')});b.title=x.name||'Untitled';let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t);if(i===a.length-1)b.style.color='var(--ink)'})
+let c=$('crumb');c.replaceChildren();if(tabs.active==='notebook')btn(c,'← '+(get(folderId)?.name||'Notebook'),()=>show('notebook'),'backFolder');(tabs.active==='notebook'?[cur]:chain(cur)).forEach((x,i,a)=>{if(i){let s=document.createElement('span');s.className='sl';s.textContent='/';c.append(s)}let b=btn(c,'',()=>{if(tabs.active==='notebook'&&kids(x.id).some(vis)){folderId=x.name==='Notebook'?'':x.id;show('notebook')}else openPage(x,tabs.active==='notebook')});b.title=x.name||'Untitled';let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t);if(i===a.length-1)b.style.color='var(--ink)'});fadeCrumbs()
 $('star').innerHTML=ic('star',16);$('star').classList.toggle('fav',!!cur.fav);$('star').title=cur.fav?'Remove from favorites':'Add to favorites';edited();document.title=(cur.name||'Untitled')+' · Ridge Paper'}
 function edited(){if(cur)$('edited').textContent='Edited '+rel(stamp(cur))+(cur.by?' by '+(cur.by===who?'you':cur.by):'')}
 function openPage(p,inBook=false){cur=p;db.id=p.id;view='page';if(!inBook&&!tabs.open.includes(p.id))tabs.open.push(p.id);tabs.active=inBook?'notebook':p.id;document.body.dataset.view='page'

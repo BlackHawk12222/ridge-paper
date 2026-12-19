@@ -36,6 +36,13 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 - **Team:** R menu → Team shows who has joined, who is invited but hasn't signed in yet, and who hasn't been invited, with Invite or New link buttons for Archer. Archer also sees a reminder on Home until everyone has joined. It reads `ridge_team()` from supabase/phase4.sql (names and sign-in times only, members only; already applied).
 - **Competition check:** tap the event chip on Home, "See all" in the Notebook check, or R menu → Competition check. It lists missing Reflections, Test sections with no data, pages with no photos, untitled entries and practices without Duration or Attending; tap any line to see the pages. It adds up practice hours per person from Duration and Attending and prints an attendance and hours sheet.
 
+## Calmer and simpler (Phase 5)
+
+- **Top bar:** just the notebook name, search, one **+ New** button (today's practice, add photo, blank page, templates), a small sync dot (green synced, amber saving, grey offline) and your avatar. Everything else lives in the **R menu**, now grouped into Notebook, Team and You.
+- **Home:** one main button (Start or Continue today's practice) plus Add photo, "Pick up where you left off", messages from Archer (hidden when there are none), jobs with a Mine / Team switch, a readiness ring for the next competition, and recent pages.
+- **Pages:** empty properties stay tucked away behind "+ Add a property". Under each page an **Add section** row offers Problem, Build, Test and Reflection, with the rest under More. On phones, a back button replaces the breadcrumb.
+- **Motion:** pages fade in, ticked jobs and read messages fold away, photos pulse while they upload, and dialogs slide up as a sheet on phones. All of it switches off when the device is set to reduce motion.
+
 ## Data
 
 Everything lives in `ridge_pages.body` (no schema changes). Page bodies may carry `props`, `kind: "practice"`, `updated`, and `by` (member name of the last editor). Free-form team to-dos live in a hidden system page with id `ridge-todos` (`system: "todos"`, `todos: [...]`, each with an optional `due` date). Archer's messages live in `ridge-news` (`posts: [...]`), and each member's read receipts in `ridge-seen-<Name>`. Locks are `locked`, `lockedBy` and `lockedAt` on a page body. Page assignments also appear as to-dos.

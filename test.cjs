@@ -125,3 +125,22 @@ assert(/security definer set search_path = ''/.test(sql)&&/auth\.uid\(\)/.test(s
 assert(/function openTeam\(/.test(src)&&/function openComp\(/.test(src)&&/function printAttendance\(/.test(src))
 console.log('Phase 4: stay signed in, offline cache, photo queue, team status, competition check')
 }
+
+// Phase 5: calmer top bar and Home, easier pages, motion that respects reduced-motion
+{
+const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
+// one New button and an account button replace the crowded top bar
+assert(/id=newbtn/.test(html)&&/id=me/.test(html)&&/function newMenu\(/.test(src)&&/function updateTop\(/.test(src))
+// R menu is grouped so people can find things
+for(const g of ["group:'Notebook'","group:'Team'","group:'You'"])assert(src.includes(g),g)
+// Home: one main action, Mine/Team jobs switch, readiness card
+assert(/id=\\?["']?jobsbox|'jobsbox'|id=jobsbox/.test(src)&&/data-jt/.test(src)&&/readybox/.test(src)&&/hacts/.test(src))
+// pages: empty properties tuck away, quick Add section row
+assert(/function renderAddSec\(/.test(src)&&/MAIN_SECS=\['Problem','Build','Test','Reflection'\]/.test(src)&&/function propsTail\(/.test(src))
+// motion is skipped for people who ask for less of it
+assert(/const calm=\(\)=>matchMedia/.test(src)&&/prefers-reduced-motion/.test(src)&&/@media ?\(prefers-reduced-motion: ?reduce\)/.test(html))
+assert(/function enterView\(\)\{if\(calm\(\)\)return/.test(src))
+// a menu stays open while a page settles; only a real scroll closes it
+assert(/Math\.abs\(scrollY-\(pop\.y0\|\|0\)\)>40/.test(src)&&/pop\.y0=scrollY/.test(src))
+console.log('Phase 5: calmer top bar, grouped menu, focused Home, easier pages, gentle motion')
+}

@@ -1,0 +1,203 @@
+/* Ridge Paper tokens. Custom properties only.
+   Light on body, dark on body.dark. .rp-light / .rp-dark scope a theme to one element (docs and mockups only).
+   Every colour pair used for text is checked in design/spec.md (Contrast). No raw hex outside this file. */
+
+body, .rp-light {
+  color-scheme: light;
+  /* surfaces and text */
+  --bg: #ffffff;
+  --soft: #f7f7f5;
+  --hover: #f1f1ef;
+  --pop: #ffffff;
+  --line: #e9e9e7;
+  --line-strong: var(--ink3);
+  --ink: #37352f;
+  --ink2: #6b6a66;
+  --ink3: #8b8a85;
+  /* accent */
+  --accent: #1a71c7;
+  --accent-soft: #eef5fc;
+  --accent-bg: #1a71c7;
+  --on-accent: #ffffff;
+  --accent-bg-hover: #155ea6;
+  --focus: var(--accent);
+  /* states */
+  --red: #da2323;
+  --danger-soft: #fef4f4;
+  --success: #0f7b6c;
+  --success-soft: #ecf6f3;
+  --warning: #946200;
+  --warning-soft: #fbf3db;
+  --on-label: #ffffff;
+  /* section labels (screen) */
+  --s-problem: #da2323;
+  --s-build: #0b6e99;
+  --s-brainstorm: #64473a;
+  --s-solution: #ad1a72;
+  --s-test: #ab5b0a;
+  --s-reflection: #71706d;
+  --s-program: #0f7b6c;
+  --s-cad: #6940a5;
+  --s-research: #8f6809;
+  --s-prototyping: #0b6e99;
+  --s-drive: #706f6c;
+  --s-strategy: #6940a5;
+  /* toast and scrim */
+  --inverse-bg: #2f2f2d;
+  --inverse-ink: #ffffff;
+  --inverse-accent: #9cc9ff;
+  --scrim: rgba(15,15,15,0.45);
+  /* ridge art (hero, sign-in) */
+  --art-sky-1: #91c6ef;
+  --art-sky-2: #d9eefc;
+  --art-sky-3: #fff4dc;
+  --art-sky-4: #c2dcef;
+  --art-sun: #fffbe8;
+  --art-band-1: #b9d3e6;
+  --art-band-2: #8fb6d4;
+  --art-band-3: #6393b9;
+  --art-band-4: #3d7099;
+  --art-band-5: #1d4e76;
+  --art-band-6: #113650;
+  --hero-ink: #122f50;
+  --hero-chip-bg: rgba(255,255,255,0.78);
+  --hero-chip-ink: #1d3a57;
+  --hero-btn-bg: #ffffff;
+  --hero-btn-ink: #16324d;
+  --hero-ghost-bg: rgba(9,21,38,0.35);
+  /* shadows */
+  --sh-1: 0 1px 2px rgba(15,15,15,0.08);
+  --sh-2: 0 0 0 1px rgba(15,15,15,0.05), 0 4px 8px rgba(15,15,15,0.08), 0 12px 32px rgba(15,15,15,0.16);
+  /* print (theme-independent) */
+  --p-paper: #ffffff;
+  --p-ink: #111111;
+  --p-meta: #666666;
+  --p-line: #bbbbbb;
+  --p-problem: #c8102e;
+  --p-build: #0b57d0;
+  --p-brainstorm: #6b4a3a;
+  --p-solution: #b0186f;
+  --p-test: #b35000;
+  --p-reflection: #555555;
+  --p-program: #0f7a3d;
+  --p-cad: #5b2fa0;
+  --p-research: #8a6500;
+  --p-prototyping: #0b57d0;
+  --p-drive: #444444;
+  --p-strategy: #5b2fa0;
+  /* spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  /* radii */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+  /* type */
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-base: 14px;
+  --t-md: 16px;
+  --t-lg: 20px;
+  --t-xl: 24px;
+  --t-2xl: 28px;
+  --t-3xl: 40px;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --w-bold: 700;
+  /* controls */
+  --c-sm: 28px;
+  --c-md: 32px;
+  --c-lg: 40px;
+  --c-tap: 44px;
+  /* motion */
+  --dur-fast: 150ms;
+  --dur: 200ms;
+  --dur-slow: 250ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  /* legacy alias kept for old code */
+  --gray: var(--s-reflection);
+}
+
+body.dark, .rp-dark {
+  color-scheme: dark;
+  /* surfaces and text */
+  --bg: #191919;
+  --soft: #202020;
+  --hover: rgba(255,255,255,0.055);
+  --pop: #252525;
+  --line: rgba(255,255,255,0.09);
+  --line-strong: var(--ink3);
+  --ink: rgba(255,255,255,0.86);
+  --ink2: rgba(255,255,255,0.5);
+  --ink3: rgba(255,255,255,0.4);
+  /* accent */
+  --accent: #3c91e5;
+  --accent-soft: #1b2733;
+  --accent-bg: #1a71c7;
+  --on-accent: #ffffff;
+  --accent-bg-hover: #155ea6;
+  --focus: var(--accent);
+  /* states */
+  --red: #ff7369;
+  --danger-soft: #3b1d1d;
+  --success: #4dab9a;
+  --success-soft: #1b2e2a;
+  --warning: #f0c75e;
+  --warning-soft: #3a2f12;
+  --on-label: #191919;
+  /* section labels (screen) */
+  --s-problem: #ff7369;
+  --s-build: #529cca;
+  --s-brainstorm: #b9917a;
+  --s-solution: #e35ca5;
+  --s-test: #ffa344;
+  --s-reflection: #979a9b;
+  --s-program: #4dab9a;
+  --s-cad: #a47bdb;
+  --s-research: #e0b84a;
+  --s-prototyping: #529cca;
+  --s-drive: #9b9a97;
+  --s-strategy: #a47bdb;
+  /* toast and scrim */
+  --inverse-bg: #ebebea;
+  --inverse-ink: #191919;
+  --inverse-accent: #0f5fb0;
+  --scrim: rgba(0,0,0,0.6);
+  /* ridge art (hero, sign-in) */
+  --art-sky-1: #0b1628;
+  --art-sky-2: #16294a;
+  --art-sky-3: #2a3f66;
+  --art-sky-4: #1c2f4d;
+  --art-sun: #f3f1e4;
+  --art-band-1: #3b5175;
+  --art-band-2: #2e4466;
+  --art-band-3: #223755;
+  --art-band-4: #172a44;
+  --art-band-5: #0f1f34;
+  --art-band-6: #091526;
+  --hero-ink: #eef3fa;
+  --hero-chip-bg: rgba(15,31,51,0.8);
+  --hero-chip-ink: #dfe8f3;
+  --hero-btn-bg: #eef3fa;
+  --hero-btn-ink: #0d1a2b;
+  --hero-ghost-bg: rgba(9,21,38,0.5);
+  /* shadows */
+  --sh-1: 0 1px 2px rgba(0,0,0,0.4);
+  --sh-2: 0 0 0 1px rgba(255,255,255,0.08), 0 4px 8px rgba(0,0,0,0.3), 0 12px 32px rgba(0,0,0,0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .rp-light, .rp-dark { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}

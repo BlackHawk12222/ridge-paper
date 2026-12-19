@@ -39,6 +39,7 @@ body, .rp-light {
   --s-program: #0f7b6c;
   --s-cad: #6940a5;
   --s-research: #8f6809;
+  --s-design: #4e7a12;
   --s-prototyping: #0b6e99;
   --s-drive: #706f6c;
   --s-strategy: #6940a5;
@@ -82,6 +83,7 @@ body, .rp-light {
   --p-program: #0f7a3d;
   --p-cad: #5b2fa0;
   --p-research: #8a6500;
+  --p-design: #4a6e10;
   --p-prototyping: #0b57d0;
   --p-drive: #444444;
   --p-strategy: #5b2fa0;
@@ -167,6 +169,7 @@ body.dark, .rp-dark {
   --s-program: #4dab9a;
   --s-cad: #a47bdb;
   --s-research: #e0b84a;
+  --s-design: #9ccf5a;
   --s-prototyping: #529cca;
   --s-drive: #9b9a97;
   --s-strategy: #a47bdb;

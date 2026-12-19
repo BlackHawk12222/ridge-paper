@@ -38,7 +38,7 @@ Use X for Y, never Z. These are the rules the app follows everywhere.
 - **Locks** use the `lock` icon and the word "Locked" in one place per surface: a banner on the page, a 14px icon on the tab, an `rp-lock` badge on cards. Locked pages hide editing controls; they do not show disabled ones.
 - **Empty** uses `rp-empty`: what would be here and the next step. Cards with nothing to show for this person (a teammate with no messages) are hidden instead.
 - **Confirmation** of something done uses a toast with at most one action (Undo, Open). Errors that need a decision use a banner or a dialog.
-- **Section labels** use only the 12 label colours, as pills and brackets. Never use a label colour for anything else.
+- **Section labels** use only the 13 label colours, as pills and brackets. Never use a label colour for anything else.
 
 ## Audit
 
@@ -303,6 +303,7 @@ The 12 notebook section labels keep fixed hues so pages are recognisable on scre
 | Program | `s-program` #0f7b6c | #4dab9a | #0f7a3d | filled |
 | CAD | `s-cad` #6940a5 | #a47bdb | #5b2fa0 | filled |
 | Research | `s-research` #8f6809 | #e0b84a | #8a6500 | filled |
+| Design | `s-design` #4e7a12 | #9ccf5a | #4a6e10 | filled |
 | Prototyping | `s-prototyping` #0b6e99 | #529cca | #0b57d0 | outlined |
 | Drive | `s-drive` #706f6c | #9b9a97 | #444444 | outlined |
 | Strategy | `s-strategy` #6940a5 | #a47bdb | #5b2fa0 | outlined |
@@ -495,6 +496,8 @@ Every text and mark pair the components use, measured with the WCAG 2 formula (s
 | cad bracket line | `s-cad` on `bg` | 3:1 | 7.30 | 5.39 | pass |
 | research pill | `on-label` on `s-research` | 4.5:1 | 5.06 | 9.31 | pass |
 | research bracket line | `s-research` on `bg` | 3:1 | 5.06 | 9.31 | pass |
+| design pill | `on-label` on `s-design` | 4.5:1 | 5.10 | 9.62 | pass |
+| design bracket line | `s-design` on `bg` | 3:1 | 5.10 | 9.62 | pass |
 | prototyping outlined pill text | `s-prototyping` on `bg` | 4.5:1 | 5.67 | 5.83 | pass |
 | drive outlined pill text | `s-drive` on `bg` | 4.5:1 | 5.02 | 6.25 | pass |
 | strategy outlined pill text | `s-strategy` on `bg` | 4.5:1 | 7.30 | 5.39 | pass |
@@ -514,6 +517,7 @@ Print is black (`p-ink`) on white (`p-paper`) with coloured badges carrying whit
 | program | `p-program` #0f7a3d | white on it 5.42 |
 | cad | `p-cad` #5b2fa0 | white on it 8.90 |
 | research | `p-research` #8a6500 | white on it 5.33 |
+| design | `p-design` #4a6e10 | white on it 5.95 |
 | prototyping | `p-prototyping` #0b57d0 | white on it 6.39 |
 | drive | `p-drive` #444444 | white on it 9.74 |
 | strategy | `p-strategy` #5b2fa0 | white on it 8.90 |

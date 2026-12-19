@@ -77,14 +77,14 @@ assert(/i\.setAttribute\('capture','environment'\)/.test(src)&&/image\/jpeg/.tes
 console.log('Phase 1: locks inherit to subpages, Archer-only, due dates, server guard')
 }
 
-// Phase 2: twelve labels with colors, tour steps, checklist and help present
+// Phase 2: thirteen labels with colors, tour steps, checklist and help present
 {
 const labels=src.match(/const colors=\{([^}]*)\}/)[1].split(',').map(x=>x.split(':')[0])
-assert.deepEqual(labels,['Problem','Build','Brainstorm','Solution','Test','Reflection','Program','CAD','Research','Prototyping','Drive','Strategy'])
+assert.deepEqual(labels,['Problem','Design','Build','Brainstorm','Solution','Test','Reflection','Program','CAD','Research','Prototyping','Drive','Strategy'])
 const html=require('node:fs').readFileSync('index.html','utf8')
-for(const k of ['cad','research','prototyping','drive','strategy'])assert(html.includes('.k-'+k+'{--c:var(--s-'+k+')}')&&html.includes('.pp .k-'+k+'{'))
+for(const k of ['design','cad','research','prototyping','drive','strategy'])assert(html.includes('.k-'+k+'{--c:var(--s-'+k+')}')&&html.includes('.pp .k-'+k+'{'))
 assert(/function finishChecks\(/.test(src)&&/function openHelp\(/.test(src)&&/const TOUR=\[/.test(src)&&/<h1><br><\/h1>/.test(src))
-console.log('Phase 2: 12 labels styled for screen and print, checklist, help, tour')
+console.log('Phase 2: 13 labels styled for screen and print, checklist, help, tour')
 }
 
 // Phase 3: installable app, bottom bar, print dialog, print CSS outside screen-only blocks
@@ -136,7 +136,7 @@ for(const g of ["group:'Notebook'","group:'Team'","group:'You'"])assert(src.incl
 // Home: one main action, Mine/Team jobs switch, readiness card
 assert(/id=\\?["']?jobsbox|'jobsbox'|id=jobsbox/.test(src)&&/data-jt/.test(src)&&/readybox/.test(src)&&/hacts/.test(src))
 // pages: empty properties tuck away, quick Add section row
-assert(/function renderAddSec\(/.test(src)&&/MAIN_SECS=\['Problem','Build','Test','Reflection'\]/.test(src)&&/function propsTail\(/.test(src))
+assert(/function renderAddSec\(/.test(src)&&/MAIN_SECS=\['Problem','Design','Build','Test','Reflection'\]/.test(src)&&/function propsTail\(/.test(src))
 // motion is skipped for people who ask for less of it
 assert(/const calm=\(\)=>matchMedia/.test(src)&&/prefers-reduced-motion/.test(src)&&/@media ?\(prefers-reduced-motion: ?reduce\)/.test(html))
 assert(/function enterView\(\)\{if\(calm\(\)\)return/.test(src))
@@ -150,13 +150,13 @@ console.log('Phase 5: calmer top bar, grouped menu, focused Home, easier pages, 
 assert(/function backBtn\(/.test(src)&&!/mback/.test(src)&&!/node\(nav,'span','›'\)/.test(src))
 assert(/\$\('hometab'\)\.innerHTML=ic\('home',15\);/.test(src)&&!/hometab'\)\.querySelector\('span'\)/.test(src))
 assert(/function dialog\(name\)\{modal\.replaceChildren\(\);modal\.className='';/.test(src)&&!/modal\.classList\.remove/.test(src))
-assert(/contains\('rich'\)\?640:380/.test(src)&&/dialog\('Settings & backup'\)/.test(src))
+assert(/Math.min\(bar\?380:640,/.test(src)&&/dialog\('Settings & backup'\)/.test(src))
 console.log('Phase 5 consistency: one back button, icon Home tab, clean dialogs, full menus')
 }
 
 // Practice-day refinements: one New section chip in the photo sheet, "Add" on empty properties, tidy page tabs
 {
-assert(/if\(secs\.length&&where\.i>=0\)\{let m=btn\(chips,'',\(\)=>\{m\.remove\(\);addNew\(\);mark\(\)\},'add'\)/.test(src)&&/\['Problem','Build','Test','Solution'\]/.test(src))
+assert(/if\(secs\.length&&where\.i>=0\)\{let m=btn\(chips,'',\(\)=>\{m\.remove\(\);addNew\(\);mark\(\)\},'add'\)/.test(src)&&/\['Problem','Design','Build','Test','Solution'\]/.test(src))
 assert(/v\.textContent=canEdit\(p\)\?'Add':'—'/.test(src)&&!/'Empty'/.test(src))
 console.log('Practice refinements: simpler photo sheet, clear empty properties')
 }
@@ -167,4 +167,15 @@ assert(/function setBlock\(tag\)\{tidyEditor\(\)/.test(src)&&/function tidyEdito
 assert(/\['Goal',\(\)=>setBlock\('h1'\)/.test(src)&&/\['Subheading',\(\)=>setBlock\('h2'\)/.test(src)&&!/Heading 2|Task heading/.test(src))
 assert(!/formatBlock','h2'/.test(src)&&/function changeBlock\(n,tag\)\{range=document\.createRange\(\)/.test(src))
 console.log('Editing: Goal and Subheading convert in place, stray blank lines tidied')
+}
+
+// Blocks behave like Notion: shortcuts, Enter/Backspace rules, select + delete, columns
+{
+assert(/const SHORT=\{'#':'h1','##':'h2'/.test(src)&&/function blockKeys\(e\)/.test(src)&&/function setList\(tag\)/.test(src)&&/function setTodo\(\)/.test(src))
+assert(/function deleteBlocks\(list\)/.test(src)&&/e\.key==='Escape'&&pop\.hidden&&!sel\.length/.test(src))
+assert(/function sideBySide\(target,x,side\)/.test(src)&&/function fixCols\(/.test(src)&&/\['2 columns',\(\)=>insertCols\(2\)/.test(src))
+assert(/'\.body,details,\.col'/.test(src)&&/div:not\(\.bracket,\.codebox,\.cols,\.col\)/.test(src)&&!/div:not\(\.bracket,\.codebox\)/.test(src))
+// placeholder hint and drop markers never get saved
+assert(/<!--\[\\s\\S\]\*\?-->/.test(src)&&/'dropl','dropr','born','ticking'\)\);d\.querySelectorAll\('\[class=""\]'\)/.test(src))
+console.log('Blocks: shortcuts, Enter/Backspace, select + delete, columns')
 }

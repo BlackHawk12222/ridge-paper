@@ -17,7 +17,7 @@
 .k-brainstorm { --c: var(--s-brainstorm); --pc: var(--p-brainstorm); } .k-solution { --c: var(--s-solution); --pc: var(--p-solution); }
 .k-test { --c: var(--s-test); --pc: var(--p-test); } .k-reflection { --c: var(--s-reflection); --pc: var(--p-reflection); }
 .k-program { --c: var(--s-program); --pc: var(--p-program); } .k-cad { --c: var(--s-cad); --pc: var(--p-cad); }
-.k-research { --c: var(--s-research); --pc: var(--p-research); } .k-prototyping { --c: var(--s-prototyping); --pc: var(--p-prototyping); }
+.k-research { --c: var(--s-research); --pc: var(--p-research); } .k-design { --c: var(--s-design); --pc: var(--p-design); } .k-prototyping { --c: var(--s-prototyping); --pc: var(--p-prototyping); }
 .k-drive { --c: var(--s-drive); --pc: var(--p-drive); } .k-strategy { --c: var(--s-strategy); --pc: var(--p-strategy); }
 
 /* ---------- Button ---------- */

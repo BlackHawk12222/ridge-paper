@@ -29,7 +29,7 @@ Use X for Y, never Z. These are the rules the app follows everywhere.
 - **Locks** use the `lock` icon and the word "Locked" in one place per surface: a banner on the page, a 14px icon on the tab, an `rp-lock` badge on cards. Locked pages hide editing controls; they do not show disabled ones.
 - **Empty** uses `rp-empty`: what would be here and the next step. Cards with nothing to show for this person (a teammate with no messages) are hidden instead.
 - **Confirmation** of something done uses a toast with at most one action (Undo, Open). Errors that need a decision use a banner or a dialog.
-- **Section labels** use only the 12 label colours, as pills and brackets. Never use a label colour for anything else.
+- **Section labels** use only the 13 label colours, as pills and brackets. Never use a label colour for anything else.
 
 ## Content and wording
 

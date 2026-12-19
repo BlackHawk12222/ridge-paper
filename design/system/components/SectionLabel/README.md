@@ -13,6 +13,7 @@ The 12 notebook section labels keep fixed hues so pages are recognisable on scre
 | Program | `s-program` #0f7b6c | #4dab9a | #0f7a3d | filled |
 | CAD | `s-cad` #6940a5 | #a47bdb | #5b2fa0 | filled |
 | Research | `s-research` #8f6809 | #e0b84a | #8a6500 | filled |
+| Design | `s-design` #4e7a12 | #9ccf5a | #4a6e10 | filled |
 | Prototyping | `s-prototyping` #0b6e99 | #529cca | #0b57d0 | outlined |
 | Drive | `s-drive` #706f6c | #9b9a97 | #444444 | outlined |
 | Strategy | `s-strategy` #6940a5 | #a47bdb | #5b2fa0 | outlined |

@@ -57,6 +57,8 @@ Every text and mark pair the components use, measured with the WCAG 2 formula (s
 | cad bracket line | `s-cad` on `bg` | 3:1 | 7.30 | 5.39 | pass |
 | research pill | `on-label` on `s-research` | 4.5:1 | 5.06 | 9.31 | pass |
 | research bracket line | `s-research` on `bg` | 3:1 | 5.06 | 9.31 | pass |
+| design pill | `on-label` on `s-design` | 4.5:1 | 5.10 | 9.62 | pass |
+| design bracket line | `s-design` on `bg` | 3:1 | 5.10 | 9.62 | pass |
 | prototyping outlined pill text | `s-prototyping` on `bg` | 4.5:1 | 5.67 | 5.83 | pass |
 | drive outlined pill text | `s-drive` on `bg` | 4.5:1 | 5.02 | 6.25 | pass |
 | strategy outlined pill text | `s-strategy` on `bg` | 4.5:1 | 7.30 | 5.39 | pass |
@@ -76,6 +78,7 @@ Print is black (`p-ink`) on white (`p-paper`) with coloured badges carrying whit
 | program | `p-program` #0f7a3d | white on it 5.42 |
 | cad | `p-cad` #5b2fa0 | white on it 8.90 |
 | research | `p-research` #8a6500 | white on it 5.33 |
+| design | `p-design` #4a6e10 | white on it 5.95 |
 | prototyping | `p-prototyping` #0b57d0 | white on it 6.39 |
 | drive | `p-drive` #444444 | white on it 9.74 |
 | strategy | `p-strategy` #5b2fa0 | white on it 8.90 |

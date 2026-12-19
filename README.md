@@ -29,6 +29,13 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 - Every printed page shows its entry number and section at the top, and the contents list those numbers, so judges can find things.
 - **Internal pages:** in a page's menu choose "Don't print (internal page)". That page and its subpages are left out of every printout, and the page shows "Not printed". Choose "Include in print" to undo.
 
+## Team, offline and competition prep (Phase 4)
+
+- **Stay signed in:** the sign-in screen has "Keep me signed in on this device", ticked by default. The app then opens straight into the notebook next time. Untick it on shared computers. R menu → Sync & account → Sign out of this device forgets the sign-in and the offline copy on that device only.
+- **Offline:** once signed in with that box ticked, the app opens without internet (the service worker in `sw.js` keeps the app files; the notebook copy lives in the browser). Edits and photos stay on the device and sync when the connection is back, with the usual conflict copies if someone else changed the same page. Supabase data is never put in the service worker cache.
+- **Team:** R menu → Team shows who has joined, who is invited but hasn't signed in yet, and who hasn't been invited, with Invite or New link buttons for Archer. Archer also sees a reminder on Home until everyone has joined. It reads `ridge_team()` from supabase/phase4.sql (names and sign-in times only, members only; already applied).
+- **Competition check:** tap the event chip on Home, "See all" in the Notebook check, or R menu → Competition check. It lists missing Reflections, Test sections with no data, pages with no photos, untitled entries and practices without Duration or Attending; tap any line to see the pages. It adds up practice hours per person from Duration and Attending and prints an attendance and hours sheet.
+
 ## Data
 
 Everything lives in `ridge_pages.body` (no schema changes). Page bodies may carry `props`, `kind: "practice"`, `updated`, and `by` (member name of the last editor). Free-form team to-dos live in a hidden system page with id `ridge-todos` (`system: "todos"`, `todos: [...]`, each with an optional `due` date). Archer's messages live in `ridge-news` (`posts: [...]`), and each member's read receipts in `ridge-seen-<Name>`. Locks are `locked`, `lockedBy` and `lockedAt` on a page body. Page assignments also appear as to-dos.
@@ -39,7 +46,7 @@ On localhost only, `index.html?demo=1` loads `demo/ridge-demo.json` and never wr
 
 ## Team access
 
-The browser uses a Supabase publishable key. No private notebook export belongs in this repository. The schema in supabase/schema.sql and the Phase 1 rules in supabase/phase1.sql have already been applied to the RIDGE project. On a fresh database run schema.sql once, then phase1.sql. Update the project URL and publishable key in both clients when switching projects.
+The browser uses a Supabase publishable key. No private notebook export belongs in this repository. The schema in supabase/schema.sql, the Phase 1 rules in supabase/phase1.sql and the Phase 4 team function in supabase/phase4.sql have already been applied to the RIDGE project. On a fresh database run schema.sql once, then phase1.sql, then phase4.sql. Update the project URL and publishable key in both clients when switching projects.
 
 Every account must exist in Supabase Auth and have a row in ridge_members (its UUID and approved first name). Archer adds teammates from the app (see Invites below); an administrator can still create accounts by hand in the dashboard. No shared password is needed.
 
@@ -72,4 +79,4 @@ Deploy it once:
 
 Photos use the private ridge-photos bucket. Each page uses a separate revision. Writes wait for 1.8 seconds of inactivity. Realtime sends changed rows. Reconnects check page versions and fetch missing updates. If the SDK cannot connect, a visible client checks versions every five minutes. The editor preserves conflicting drafts as separate pages. This is page-level sync, not simultaneous character-level editing.
 
-All approved team members can edit all pages. Assignments organize work. They do not restrict access. Local drafts remain in the browser. Use trusted devices only. The first sign-in reads the notebook. Usage depends on active clients and editing frequency.
+All approved team members can edit all pages. Assignments organize work. They do not restrict access. Local drafts and, with "Keep me signed in", a sign-in token and an offline copy of the notebook remain in the browser. Use trusted devices only, or untick the box. The first sign-in reads the notebook. Usage depends on active clients and editing frequency.

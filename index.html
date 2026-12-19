@@ -391,7 +391,37 @@ dialog.help .secs b{color:var(--ink);font-weight:500}
 #print .pp.toc .note{font-size:9.5px;color:#888;margin-top:14px}
 #print .pp .k-prototyping>.badge,#print .pp .k-drive>.badge,#print .pp .k-strategy>.badge{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
 #print .pp .content h1{font-size:18px;margin:18px 0 6px}
+#print .pp.att table{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0 18px}#print .pp.att th,#print .pp.att td{border:1px solid #ccc;padding:4px 7px;text-align:left}#print .pp.att th{background:#f3f3f1;-webkit-print-color-adjust:exact;print-color-adjust:exact}#print .pp.att h2{font-size:15px;margin:18px 0 4px}#print .pp.att .gen{font-size:9px;color:#999}
 }
+
+/* phase 4 */
+#signin label.keep{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin:12px 0 2px;font-weight:400;cursor:pointer}
+#signin label.keep input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+#signcard.opening form,#signcard.opening #forgot,#signcard.opening #local{opacity:.35;pointer-events:none}
+button.evchip{cursor:pointer;font:inherit;font-size:12.5px}button.evchip:hover{background:#fff}body.dark button.evchip:not(.newmsg):hover{background:#0f1f33}
+.evchip.invite{margin-left:6px}
+.nbc .lbl .seeall{margin-left:auto;font-size:12px;color:var(--accent);padding:0 4px;font-weight:500}
+dialog.team,dialog.comp{max-width:560px;width:calc(100vw - 24px)}
+.tlist{display:grid;gap:2px;margin:10px 0 4px}
+.trow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.trow .av{width:30px;height:30px;font-size:13px;flex:none}
+.trow .tn{display:flex;flex-direction:column;min-width:0;flex:1}.trow .tnm{font-weight:600;font-size:14.5px;color:var(--ink)}.trow .you{font-weight:400;color:var(--ink3)}.trow .trl{color:var(--ink3);font-size:12.5px}
+.tst{font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.tst.joined{background:rgba(15,123,108,.12);color:#0f7b6c}.tst.invited{background:#fbf3db;color:#946200}.tst.none{background:#fdebec;color:var(--red)}
+body.dark .tst.joined{color:#5fd0be}body.dark .tst.invited{background:#3a2f12;color:#f0c75e}body.dark .tst.none{background:#3b1d1d;color:#ff8a80}
+dialog .trow button.tinv{width:auto;flex:none;margin:0;gap:6px;font-size:13px;padding:6px 11px;border:1px solid var(--line);border-radius:7px}
+dialog .trow button.tinv.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tfoot{font-size:12.5px;color:var(--ink3);margin:10px 2px 0}
+.cev{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:9px;padding:10px 12px;margin:12px 0 4px;font-size:13.5px;color:var(--ink2)}.cev b{color:var(--ink)}.cev .cdays{margin-left:auto;font-weight:600;color:var(--ink);white-space:nowrap}
+dialog.comp h4{font-size:14px;margin:18px 0 6px;display:flex;align-items:baseline;gap:8px}dialog.comp h4 small{font-weight:400;color:var(--ink3);font-size:12.5px}
+.clist details{border-bottom:1px solid var(--line)}.clist summary{display:flex;align-items:center;gap:9px;padding:8px 2px;margin:0;cursor:pointer;list-style:none;font-size:13.5px;font-weight:400;letter-spacing:0;line-height:1.4;color:var(--ink)}.clist summary .ic{flex:none}.clist summary::-webkit-details-marker{display:none}
+.clist summary span{flex:1}.clist summary b{font-weight:500;font-size:12px;color:var(--ink3);background:var(--soft);border-radius:999px;padding:1px 8px}.clist summary .ic{color:var(--ink3)}
+.clist .crow{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 2px;color:var(--ink2)}.clist .crow.ok .ic{color:#0f7b6c}
+.cpages{display:flex;flex-direction:column;padding:0 0 8px 26px}dialog .cpages button{width:auto;justify-content:flex-start;text-align:left;font-size:13px;color:var(--ink2);padding:4px 6px;margin:0;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}dialog .cpages button:hover{background:var(--hover);color:var(--ink)}
+.htable{width:100%;border-collapse:collapse;font-size:13.5px}.htable th{text-align:left;font-weight:500;color:var(--ink3);font-size:12px;padding:4px 6px;border-bottom:1px solid var(--line)}.htable td{padding:6px;border-bottom:1px solid var(--line)}.htable td .av{width:20px;height:20px;font-size:10px;margin-right:7px;vertical-align:-5px}
+.htable td:not(:first-child),.htable th:not(:first-child){text-align:right}
+.cnote{font-size:12.5px;color:var(--ink3);margin:8px 2px 0}
+.cbtns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}dialog .cbtns button{flex:1;margin:0;justify-content:center;padding:10px;border:1px solid var(--line);border-radius:9px;font-weight:500}dialog .cbtns button.primary{border-color:var(--ink)}
 /* phase 1: locks, photos, messages, jobs */
 #lockbar{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:0 0 18px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
 #lockbar[hidden]{display:none}#lockbar span{flex:1;min-width:0}#lockbar .ic{flex:none;color:var(--ink)}
@@ -440,7 +470,7 @@ dialog .snapnote{font-size:12.5px;color:var(--ink3);margin:10px 2px 0}
 </style>
 <body class=signedout>
 <div id=signin><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
-<form id=signform><label for=em>Email</label><input id=em type=email autocomplete=username required><label for=pw>Password</label><input id=pw type=password autocomplete=current-password required><button class=go id=go>Sign in</button></form>
+<form id=signform><label for=em>Email</label><input id=em type=email autocomplete=username required><label for=pw>Password</label><input id=pw type=password autocomplete=current-password required><label class=keep><input type=checkbox id=keep checked><span>Keep me signed in on this device</span></label><button class=go id=go>Sign in</button></form>
 <button type=button class=link id=forgot>Forgot password?</button><div class=err id=signerr role=alert></div><button class=alt id=local>Use the local notebook on this device</button></div>
 <div class=card id=setpw hidden><div class=mark id=setmark>R</div><h1 id=settitle>Set your password</h1><p id=setlead>Choose a password for your Ridge Paper account.</p>
 <form id=setform><label for=np1>New password</label><input id=np1 type=password autocomplete=new-password minlength=8 required><div class=hint>At least 8 characters.</div><label for=np2>Confirm password</label><input id=np2 type=password autocomplete=new-password minlength=8 required><button class=go id=setgo>Set password and continue</button></form>
@@ -579,7 +609,7 @@ return {...p,id:ids.get(p.id),parent:ids.get(p.parent)||'',html:t.innerHTML}})
 let first=pages.find(p=>!p.trash&&!p.parent&&!p.system);if(!first)throw Error();db.pages.push(...pages);openPage(first)}catch{alert('Could not read this notebook backup.')}};i.click()})
 if(session||demo){modal.append(Object.assign(document.createElement('small'),{textContent:'Account'}));let x=btn(modal,'',openChangePassword);x.innerHTML=ic('pkey',15);x.append('Change password')}
 let note=document.createElement('p');note.textContent=session?'Signed in as '+who+'. Team pages sync to Supabase.':'The local notebook is saved in this browser only. Export before clearing browser data.';modal.append(note)}
-$('ws').onclick=()=>menu($('ws'),[['My work',()=>board(false),{icon:'check',desc:'Your assignments'}],['Team assignments',()=>board(true),{icon:'users',desc:'Everyone\'s work'}],['Trash',openBin,{icon:'trash',desc:'Restore pages'}],['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password'}],...((session||demo)&&who==='Archer'?[['Invite teammate',openInvite,{icon:'uplus',desc:'Send or copy a sign-up link'}]]:[]),[session?'Sync & account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?who+' · Supabase':'Team notebook'}]])
+$('ws').onclick=()=>menu($('ws'),[['My work',()=>board(false),{icon:'check',desc:'Your assignments'}],['Team assignments',()=>board(true),{icon:'users',desc:'Everyone\'s work'}],['Trash',openBin,{icon:'trash',desc:'Restore pages'}],['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password'}],['Competition check',openComp,{icon:'trophy',desc:'What’s missing, hours, attendance'}],...(session||demo?[['Team',openTeam,{icon:'users',desc:isAdmin()?'Who has joined · invite teammates':'Who is on the team'}]]:[]),[session?'Sync & account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?who+' · Supabase':'Team notebook'}]])
 function command(cmd,value){ed.focus();let s=getSelection();s.removeAllRanges();s.addRange(range);document.execCommand(cmd,false,value);sync()}
 pop.onmousedown=e=>e.preventDefault()
 ed.onmouseup=()=>{if(!canEdit(cur))return;let s=getSelection();if(s.isCollapsed||!s.rangeCount)return;range=s.getRangeAt(0).cloneRange();menu(range,[['B',()=>command('bold')],['I',()=>command('italic')],['U',()=>command('underline')],['H2',()=>command('formatBlock','h2')],['List',()=>command('insertUnorderedList')],['Clear',()=>command('removeFormat')]],true);let [b,i,u]=pop.children;b.style.fontWeight=700;i.style.fontStyle='italic';u.style.textDecoration='underline'}
@@ -668,7 +698,7 @@ async function api(path,method='GET',body){
 let r=await fetch(config.url+path,{method,headers:{apikey:config.key,...(session?{Authorization:'Bearer '+session.access_token}:{}),'Content-Type':'application/json',Prefer:'return=representation'},body:body?JSON.stringify(body):undefined})
 if(!r.ok)throw Error(r.status===401?'Sign in again':'Supabase error '+(r.status===400&&/42501|locked/i.test(await r.clone().text().catch(()=>''))?403:r.status));return r.json()}
 const route='/rest/v1/ridge_pages'
-async function connect(url,key,email,password,existing){
+async function connect(url,key,email,password,existing,quiet){
 if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url)||!key.startsWith('sb_publishable_'))throw Error('Use a project URL and publishable key.')
 config={url,key};session=null
 let login=existing||await api('/auth/v1/token?grant_type=password','POST',{email,password})
@@ -683,14 +713,17 @@ if(Object.keys(photos).length)await uploadPhotos()
 db.pages.forEach((p,i)=>p.position=i);let bodies=db.pages.map(p=>({id:p.id,body:JSON.parse(payload(p))}))
 rows=await api(route,'POST',bodies)
 }else{
-if(!confirm('Open the team notebook? Your separate local notebook stays on this device.'))throw Error('Cancelled')
-localStorage.setItem(keyLocal,JSON.stringify(db))
+let hasLocal=false;try{hasLocal=!!localStorage.getItem(keyLocal)}catch{}
+if(hasLocal&&!quiet){if(!confirm('Open the team notebook? Your separate local notebook stays on this device.'))throw Error('Cancelled');localStorage.setItem(keyLocal,JSON.stringify(db))}
 }
 versions={};base={};rows.sort((a,b)=>(a.body.position??999)-(b.body.position??999));let pages=rows.map(r=>{let p=r.body;p.html=clean(p.html);versions[r.id]=r.revision;base[r.id]=payload(p);p.shut=true;return p})
-let old=localStorage.getItem('ridge.pending.'+url+who)
-if(old){for(let x of JSON.parse(old)){if(base[x.id]===payload(x))continue;pages.push({...x,id:crypto.randomUUID(),parent:'',name:x.name+' · recovered draft',trash:null})}}
+let old=localStorage.getItem('ridge.pending.'+url+who),snap=readSnap(session.user?.id)
+if(old){for(let x of JSON.parse(old)){if(base[x.id]===payload(x))continue;let i=pages.findIndex(p=>p.id===x.id),sv=snap?.versions?.[x.id]
+if(i>=0&&sv&&sv===versions[x.id]){x.shut=pages[i].shut;pages[i]=x;continue}
+if(i<0&&snap&&!sv&&!versions[x.id]){pages.push(x);continue}
+pages.push({...x,id:crypto.randomUUID(),parent:'',name:x.name+' · recovered draft',trash:null})}}
 db={pages,id:pages.find(p=>!p.parent&&!p.trash&&!p.system)?.id||pages[0].id,who,dark:db.dark}
-localStorage.setItem('ridge.config',JSON.stringify(config));cur=get(db.id);loadTabs();document.body.classList.remove('signedout');renderAvatars();show(tabs.active);$('cloud').textContent=who+' · Supabase';$('status').textContent='Connected';startLive()
+localStorage.setItem('ridge.config',JSON.stringify(config));cur=get(db.id);loadTabs();document.body.classList.remove('signedout');renderAvatars();show(tabs.active);$('cloud').textContent=who+' · Supabase';$('status').textContent='Connected';offlineMode=false;rememberSession();cacheCloud();startLive();loadTeam();restorePhotoQueue();if(pending().length)queueCloud()
 }catch(e){session=null;throw e}finally{busy=false}
 }
 let client,live=false,reconcile=false,inbox=new Map()
@@ -729,11 +762,11 @@ async function startLive(){
  }catch{$('cloud').textContent=who+' · Periodic sync'}
 }
 function pending(){return db.pages.filter(p=>payload(p)!==base[p.id])}
-function cacheCloud(){let edits=pending();localStorage.setItem('ridge.pending.'+config.url+who,JSON.stringify(edits));$('status').textContent=edits.length?'Pending sync':'Saved';if(edits.length)queueCloud()}
+function cacheCloud(){let edits=pending();localStorage.setItem('ridge.pending.'+config.url+who,JSON.stringify(edits));$('status').textContent=edits.length?(offlineMode||navigator.onLine===false?'Offline · saved on this device':'Pending sync'):'Saved';if(edits.length)queueCloud();snapshot()}
 async function runCloud(){
 if(!session||busy)return;busy=true
 try{
-if(session.expires_at*1000<Date.now()+60000)session=await api('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token})
+await freshSession(true)
 if(client)await client.realtime.setAuth(session.access_token);let remote=[]
 if(reconcile){reconcile=false;try{remote=await api(route+'?select=id,revision')}catch(e){reconcile=true;throw e}}
 let events=new Map(inbox);inbox.clear()
@@ -750,7 +783,7 @@ let v=versions[p.id],value=payload(p),data={body:JSON.parse(value),editor:sessio
 let row;try{row=(v?await api(route+'?id=eq.'+encodeURIComponent(p.id)+'&revision=eq.'+v,'PATCH',data):await api(route,'POST',{...data,id:p.id}))[0]}catch(e){if(!/ 403$/.test(e.message))throw e;lockedOut(p,v);continue}
 if(!row){reconcile=true;throw Error('Change detected · retrying')};versions[p.id]=row.revision;base[p.id]=value
 }cacheCloud()
-}catch(e){reconcile=true;$('status').textContent='Sync paused · retrying';$('status').title=e.message}
+}catch(e){reconcile=true;$('status').textContent=offlineMode||navigator.onLine===false||e instanceof TypeError?'Offline · saved on this device':'Sync paused · retrying';$('status').title=e.message}
 finally{busy=false;if(inbox.size)queueCloud()}}
 setInterval(()=>{if(session&&!document.hidden&&(reconcile||pending().length||session.expires_at*1000<Date.now()+60000))runCloud()},30000)
 setInterval(()=>{if(session&&!live&&!document.hidden){reconcile=true;runCloud()}},300000)
@@ -763,7 +796,7 @@ nav();if(view==='page')decorate(cur);else if(view==='home')renderHome();else if(
 $('cloud').onclick=()=>{
 dialog('Ridge · Supabase')
 if(demo){modal.append(Object.assign(document.createElement('p'),{textContent:'Demo mode shows sample data and never writes to Supabase or this browser.'}));return}
-if(session){let p=document.createElement('p');p.textContent='Signed in as '+who+'. Changes sync by page. Simultaneous edits create a conflict copy.';modal.append(p);btn(modal,'Sync now',()=>{modal.close();reconcile=true;runCloud()});btn(modal,'Disconnect and return to local notebook',async()=>{if(busy||pending().length)return alert('Sync pending. Export a backup before disconnecting.');await api('/auth/v1/logout','POST').catch(()=>{});location.reload()});return}
+if(session){let p=document.createElement('p');p.textContent='Signed in as '+who+'. Changes sync by page. Simultaneous edits create a conflict copy.';modal.append(p);btn(modal,'Sync now',()=>{modal.close();reconcile=true;runCloud()});btn(modal,'Sign out of this device',async()=>{if(busy||pending().length)return alert('Sync pending. Export a backup before disconnecting.');await api('/auth/v1/logout?scope=local','POST').catch(()=>{});forgetDevice();location.reload()});return}
 let info=document.createElement('p');info.textContent='Sign in with your approved Ridge email and password.';modal.append(info)
 function field(title,type='text',val=''){let n=document.createElement('input');n.placeholder=title;n.type=type;n.value=val;modal.append(n);return n}
 let email=field('Team email','email'),pw=field('Password','password')
@@ -792,8 +825,8 @@ if(status===401||status===403)return 'Your sign-in expired. Sign in again.'
 return m||'Supabase error '+status}
 async function authCall(path,method,body,token){let r=await fetch(CFG.url+path,{method,headers:{apikey:CFG.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});let j=await r.json().catch(()=>({}));if(!r.ok)throw Error(authError(j,r.status));return j}
 function isTemp(s){return s?.user?.user_metadata?.temp_password===true}
-async function freshSession(){if(session&&!busy&&session.expires_at*1000<Date.now()+60000){let next=await authCall('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token});session=next;if(client)await client.realtime.setAuth(session.access_token)}return session}
-async function signIn(email,password){let s=await authCall('/auth/v1/token?grant_type=password','POST',{email,password});if(isTemp(s)){if(modal.open)modal.close();showSetPassword(s,'temp');return}await connect(CFG.url,CFG.key,null,null,s)}
+async function freshSession(force){if(session&&(force||!busy)&&session.expires_at*1000<Date.now()+60000){adoptStoredToken();let next=await authCall('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token});session=next;rememberSession();if(client)await client.realtime.setAuth(session.access_token)}return session}
+async function signIn(email,password){keepSigned=$('keep')?.checked!==false;let s=await authCall('/auth/v1/token?grant_type=password','POST',{email,password});if(isTemp(s)){if(modal.open)modal.close();showSetPassword(s,'temp');return}await connect(CFG.url,CFG.key,null,null,s)}
 let pendingAuth=null
 function showSetPassword(s,mode){pendingAuth=s;document.body.classList.add('signedout');$('signcard').hidden=true;$('setpw').hidden=false;$('setmark').innerHTML=ic('pkey',20,1.8)
 let t={invite:['Welcome to Ridge Paper','Your invite worked. Choose a password to finish setting up your account.'],recovery:['Reset your password','Choose a new password for your Ridge Paper account.'],temp:['Set your password','You signed in with a temporary password. Choose your own before you continue.']}[mode]||['Set your password','Choose a password for your Ridge Paper account.']
@@ -833,11 +866,12 @@ go.disabled=true;go.textContent='Saving…'
 try{await freshSession();session.user=await authCall('/auth/v1/user','PUT',{password:a.value,data:{temp_password:false}},session.access_token);a.value=b.value='';say('Password updated. Use it next time you sign in.','good')}
 catch(x){say(x.message,'bad')}finally{go.disabled=false;go.textContent='Update password'}},'primary')
 say=msgLine();b.onkeydown=e=>{if(e.key==='Enter')go.click()};setTimeout(()=>a.focus())}
-async function openInvite(){if(who!=='Archer')return;dialog('Invite teammate')
+async function openInvite(pre){if(who!=='Archer')return;dialog('Invite teammate')
 let lead=document.createElement('div');lead.className='lead';lead.innerHTML=ic('msg',16)+'<span></span>';lead.lastChild.textContent='Copy an invite link and text it to your teammate. Supabase’s free plan only sends a few emails an hour, so the link is the reliable way.';modal.append(lead)
 let names=TEAMMATES.slice()
 if(session)try{let taken=(await api('/rest/v1/ridge_members?select=name')).map(r=>r.name),left=names.filter(n=>!taken.includes(n));if(left.length)names=left}catch{}
-modal.append(Object.assign(document.createElement('small'),{textContent:'Teammate'}));let sel=pick('Teammate',names,names[0],()=>{})
+if(pre&&TEAMMATES.includes(pre)&&!names.includes(pre))names.unshift(pre)
+modal.append(Object.assign(document.createElement('small'),{textContent:'Teammate'}));let sel=pick('Teammate',names,pre&&names.includes(pre)?pre:names[0],()=>{})
 modal.append(Object.assign(document.createElement('small'),{textContent:'Email'}));let em=document.createElement('input');em.type='email';em.placeholder='name@example.com';em.autocomplete='off';modal.append(em)
 let copy=btn(modal,'',()=>send('link'),'primary');copy.innerHTML=ic('copy',15)+'<span>Copy invite link</span>';copy.style.gap='7px'
 let mail=btn(modal,'',()=>send('email'),'secondary');mail.innerHTML=ic('mail',15)+'<span>Send invite email instead</span>';mail.style.gap='7px'
@@ -849,6 +883,7 @@ if(!session)return say('Sign in first.','bad')
 copy.disabled=mail.disabled=true;say(action==='link'?'Creating link…':'Sending invite…')
 try{await freshSession();let r=await fetch(CFG.url+'/functions/v1/ridge-invite',{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({name,email,action})}).catch(()=>{throw Error('Could not reach the invite service. Make sure ridge-invite is deployed.')})
 let j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw Error(j.error||j.msg||(r.status===404?'The ridge-invite function is not deployed yet.':'Invite failed ('+r.status+').'))
+loadTeam()
 if(action==='link'&&j.link){li.value=j.link;box.hidden=false;let ok=true;try{await navigator.clipboard.writeText(j.link)}catch{ok=false}say((ok?'Link copied. ':'Copy the link below. ')+'Text it to '+name+(j.existing?' — they already had an account, so this link resets their password.':'.'),'good')}
 else say(j.existing?name+' already has an account and is on the team. Use Copy invite link to send a password link.':'Invite emailed to '+email+'. If it doesn’t show up in a few minutes, use Copy invite link.','good')}
 catch(x){say(x.message,'bad')}finally{copy.disabled=mail.disabled=false}}}
@@ -956,11 +991,11 @@ let tops=kids('').filter(vis),count=id=>{let n=0;for(let k of kids(id).filter(vi
 let days=Math.round((new Date(EVENT.start+'T00:00')-day0(now))/864e5),endDays=Math.round((new Date(EVENT.end+'T00:00')-day0(now))/864e5)
 let evWhen=days>1?days+' days':days===1?'Tomorrow':endDays>=0?'Happening now':'Completed',pct=Math.max(0,Math.min(100,Math.round(100*(1-days/EVENT.leadDays))))
 let evChip=ic('flag',13)+'<b>'+esc(EVENT.name)+'</b><span>'+esc(EVENT.when)+'<span class=pl> · '+esc(EVENT.place)+'</span> · '+esc(evWhen)+'</span>'
-let check='<div class=nbc><div class=lbl>'+ic('alert',13)+'Notebook check</div>'+(checkList.map((c,i)=>'<button class=chk data-check="'+i+'">'+ic(c.icon,14)+'<span class=grow>'+esc(c.pages.length===1?c.one(c.pages[0]):c.many(c.pages.length))+'</span><small>'+ic('arrow',13)+'</small></button>').join('')||'<div class=chk>'+ic('check',14)+'Every entry looks complete</div>')+'</div>'
+let check='<div class=nbc><div class=lbl>'+ic('alert',13)+'Notebook check<button class=seeall data-act=comp>See all</button></div>'+(checkList.map((c,i)=>'<button class=chk data-check="'+i+'">'+ic(c.icon,14)+'<span class=grow>'+esc(c.pages.length===1?c.one(c.pages[0]):c.many(c.pages.length))+'</span><small>'+ic('arrow',13)+'</small></button>').join('')||'<div class=chk>'+ic('check',14)+'Every entry looks complete</div>')+'</div>'
 $('home').innerHTML='<div class=grid>'
 +'<section class=box style="grid-area:a" id=msgbox><h3>'+ic('msg',15)+(isAdmin()?'Messages to the team':'From '+ADMIN)+' <span>'+(isAdmin()?ps.length+' sent':un.length?un.length+' new':ps.length?'All read':'')+'</span></h3>'+(ps.slice(0,6).map(m=>msgRow(m,seen)).join('')||'<div class=empty>'+(isAdmin()?'Post a note for the whole team, or pick one teammate.':'No messages from '+ADMIN+' yet.')+'</div>')+(isAdmin()?'<div class=compose><textarea class=msgin rows=2 placeholder="Message the team… (Enter to send)" aria-label="Message"></textarea><div class=crow><select class=msgto aria-label="Send to"><option value=all>To everyone</option>'+members.filter(n=>n!==ADMIN).map(n=>'<option value="'+n+'">To '+n+' only</option>').join('')+'</select><button class=sendmsg data-act=send>'+ic('send',13)+'Send</button></div></div>':un.length>1?'<button class=morel data-act=seenall>'+ic('check',14)+'Mark all as read</button>':'')+'</section>'
 +'<section class=box style="grid-area:b"><h3 data-act=mine>'+ic('check',15)+'My jobs <span>'+myOpen.length+' open</span></h3>'+([...myOpen,...myDone].map(t=>todoRow(t,false)).join('')||'<div class=empty>Nothing assigned to you yet.</div>')+'<div class=addwrap>'+ic('plus',14)+'<input class=addtodo data-owner=me placeholder="Add a job for yourself" aria-label="Add a job for yourself"><input type=date class=duein required aria-label="Due date (optional)" title="Due date (optional)"></div></section>'
-+'<section class=hero aria-label="Welcome"><canvas id=sky aria-hidden=true></canvas><div class=d>'+esc(now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Welcome back, '+esc(who)+'</h1><div class=evchip title="Next event">'+evChip+'</div>'+(un.length?'<button class="evchip newmsg" data-act=msgs>'+ic('msg',13)+un.length+' new message'+(un.length>1?'s':'')+' from '+ADMIN+'</button>':'')
++'<section class=hero aria-label="Welcome"><canvas id=sky aria-hidden=true></canvas><div class=d>'+esc(now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Welcome back, '+esc(who)+'</h1><button class=evchip data-act=comp title="Competition check">'+evChip+'</button>'+(isAdmin()&&team?(m=>m.length?'<button class="evchip newmsg invite" data-act=teamdlg>'+ic('uplus',13)+(m.length===TEAMMATES.length?'Invite your team':m.join(' and ')+(m.length>1?' haven’t':' hasn’t')+' joined yet')+'</button>':'')(TEAMMATES.filter(n=>teamState(n).k!=='joined')):'')+(un.length?'<button class="evchip newmsg" data-act=msgs>'+ic('msg',13)+un.length+' new message'+(un.length>1?'s':'')+' from '+ADMIN+'</button>':'')
 +'<div class=hacts><button class=pri data-act=practice>'+ic('cal',14)+(todayPractice()?'Today’s practice':'New practice')+'</button><button data-act=snap>'+ic('camera',14)+'Add photo</button><button data-act=page>'+ic('plus',14)+'New page</button><button data-act=pdf>'+ic('print',14)+'Export PDF</button></div></section>'
 +'<section class=box style="grid-area:d"><h3>'+ic('hist',15)+'Recent changes <span>Everyone</span></h3>'+check+(recent.map(p=>{let by=p.by===who?'You':p.by;return '<button class=rc data-open="'+esc(p.id)+'">'+av(p.by||'·')+'<span class=w>'+(by?'<b>'+esc(by)+'</b> edited ':'')+'<b>'+esc(p.name||'Untitled')+'</b>'+(by?'':' was added')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>'}).join('')||'<div class=empty>No changes yet.</div>')+'</section>'
 +'<section class=box style="grid-area:e"><h3 data-act=team>'+ic('users',15)+'Team jobs <span>'+teamOpen.length+' open</span></h3>'+(teamOpen.map(t=>todoRow(t,true)).join('')||'<div class=empty>No open team jobs.</div>')+'<div class=addwrap>'+ic('plus',14)+'<input class=addtodo data-owner=team placeholder="'+(isAdmin()?'Assign: @Kyle wire the intake':'Add a team job, @name to assign')+'" aria-label="Add a team job"><input type=date class=duein required aria-label="Due date (optional)" title="Due date (optional)"></div></section>'
@@ -1084,7 +1119,7 @@ if(t.dataset.del){let x=todoIndex.get(t.dataset.del);if(x)removeTodo(x);return}
 if(t.dataset.open){openPage(get(t.dataset.open));return}
 if(t.dataset.tpl){let x=TEMPLATES[+t.dataset.tpl];if(x)makeTemplate(x);return}
 if(t.dataset.check){let c=checkList[+t.dataset.check];if(!c)return;if(c.pages.length===1)return openPage(c.pages[0]);dialog(c.many(c.pages.length));for(let p of c.pages)btn(modal,p.name||'Untitled',()=>openPage(p));return}
-let a=t.dataset.act;if(a==='practice')newPractice();if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t)}
+let a=t.dataset.act;if(a==='practice')newPractice();if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t);if(a==='comp')openComp();if(a==='teamdlg')openTeam()}
 $('home').onkeydown=e=>{let i=e.target;if(i.matches('.msgin')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFromHome();return}if(!i.matches('.addtodo')||e.key!=='Enter'||!i.value.trim())return;let text=i.value.trim(),owner=who,which=i.dataset.owner,due=i.parentNode.querySelector('.duein')?.value||''
 if(which==='team'){let m=/@(\w+)/.exec(text),n=m&&members.find(x=>x.toLowerCase()===m[1].toLowerCase());owner=n||'';if(n)text=text.replace(m[0],'').replace(/\s+/g,' ').trim()}
 addTodo(text||i.value.trim(),owner,due);$('home').querySelector('.addtodo[data-owner='+which+']')?.focus()}
@@ -1116,6 +1151,94 @@ toast('That page is locked by '+ADMIN+', so your change was kept as a separate c
 function toast(msg,label,fn){let t=$('toast');t.replaceChildren();let s=document.createElement('span');s.textContent=msg;t.append(s);if(label)btn(t,label,()=>{t.hidden=true;fn()});t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,label?8000:4500)}
 
 /* photos: resized on the device, uploaded in the background */
+/* phase 4: stay signed in, offline, team, competition check */
+const SESS_KEY='ridge.session'
+let keepSigned=true,offlineMode=false,team=null
+function readJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
+function readSnap(uid){let s=readJSON('ridge.snap.'+CFG.url);return s&&(!uid||s.uid===uid)?s:null}
+function rememberSession(){if(demo||!session?.refresh_token)return;try{if(keepSigned)localStorage.setItem(SESS_KEY,JSON.stringify({refresh_token:session.refresh_token,uid:session.user?.id,email:session.user?.email,url:CFG.url}));else localStorage.removeItem(SESS_KEY)}catch{}}
+function adoptStoredToken(){let s=readJSON(SESS_KEY);if(s?.refresh_token&&s.uid&&s.uid===session?.user?.id)session.refresh_token=s.refresh_token}
+function forgetDevice(){try{localStorage.removeItem(SESS_KEY);for(let k of Object.keys(localStorage))if(k.startsWith('ridge.snap.'))localStorage.removeItem(k)}catch{}}
+function snapshot(){if(demo||!session)return;clearTimeout(snapshot.t);snapshot.t=setTimeout(()=>{let k='ridge.snap.'+CFG.url;if(!keepSigned){try{localStorage.removeItem(k)}catch{}return}
+let pend=pending().map(p=>[p.id,base[p.id]??null])
+try{localStorage.setItem(k,JSON.stringify({uid:session.user?.id,who,t:Date.now(),pages:db.pages,versions,pend}))}catch{try{localStorage.removeItem(k)}catch{}}},1200)}
+async function resume(){let s=readJSON(SESS_KEY);if(!s?.refresh_token||s.url!==CFG.url)return false
+let card=$('signcard');card.classList.add('opening');$('signerr').className='err';$('signerr').textContent='Opening the notebook…'
+try{let fresh=await authCall('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:s.refresh_token});if(isTemp(fresh)){showSetPassword(fresh,'temp');return true}keepSigned=true;await connect(CFG.url,CFG.key,null,null,fresh,true);return true}
+catch(e){if(e instanceof TypeError||navigator.onLine===false){if(openOffline(s))return true;$('signerr').textContent='You’re offline. Connect to the internet once to open the notebook.';return false}
+try{localStorage.removeItem(SESS_KEY)}catch{}$('signerr').textContent='Please sign in again.';return false}
+finally{card.classList.remove('opening');if(!document.body.classList.contains('signedout'))$('signerr').textContent=''}}
+function openOffline(s){let snap=readSnap(s.uid);if(!snap?.pages?.length)return false
+config={url:CFG.url,key:CFG.key};session={access_token:'',refresh_token:s.refresh_token,expires_at:0,user:{id:s.uid,email:s.email}};who=snap.who;keepSigned=true;offlineMode=true
+let pages=snap.pages,pb=new Map(snap.pend||[]);versions=snap.versions||{};base={}
+for(let p of pages)if(!pb.has(p.id))base[p.id]=payload(p);else if(pb.get(p.id)!==null)base[p.id]=pb.get(p.id)
+for(let x of readJSON('ridge.pending.'+CFG.url+who)||[]){let i=pages.findIndex(p=>p.id===x.id);if(i>=0)pages[i]=x;else pages.push(x)}
+db={pages,id:pages.find(p=>!p.parent&&!p.trash&&!p.system)?.id||pages[0].id,who,dark:db.dark};cur=get(db.id);loadTabs();document.body.classList.remove('signedout');renderAvatars();show(tabs.active)
+$('cloud').textContent=who+' · Offline';$('status').textContent='Offline · saved on this device';restorePhotoQueue();toast('You’re offline. Keep working: changes stay on this device and sync when you’re back.');return true}
+addEventListener('offline',()=>{if(session&&!demo){$('status').textContent='Offline · saved on this device';toast('You’re offline. Keep working: changes stay on this device and sync when you’re back.')}})
+addEventListener('online',()=>{if(!session||demo)return;toast('Back online · syncing');offlineMode=false;if(!client)startLive();reconcile=true;runCloud();flushPhotos();loadTeam()})
+if('serviceWorker' in navigator&&!demo&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
+const pq={ok:false,open(){return this.db||=new Promise((ok,no)=>{if(!self.indexedDB)return no(Error('none'));let r=indexedDB.open('ridge-paper',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+async run(mode,fn){let d=await this.open();return new Promise((ok,no)=>{let t=d.transaction('photos',mode);fn(t.objectStore('photos'));t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})},
+put(id,b){return this.run('readwrite',s=>s.put(b,id)).then(()=>{this.ok=true}).catch(()=>{this.ok=false})},del(id){return this.run('readwrite',s=>s.delete(id)).catch(()=>{})},
+async all(){try{let d=await this.open();return await new Promise((ok,no)=>{let out=[],t=d.transaction('photos'),c=t.objectStore('photos').openCursor();c.onsuccess=()=>{let x=c.result;if(x){out.push([x.key,x.value]);x.continue()}};t.oncomplete=()=>ok(out);t.onerror=()=>no(t.error)})}catch{return []}}}
+async function restorePhotoQueue(){if(demo)return;let items=await pq.all();if(!items.length)return;pq.ok=true
+for(let [id,b] of items){if(!photoQueue.has(id))photoQueue.set(id,b);if(!photos[id])photos[id]=URL.createObjectURL(b)}
+if(view==='page'&&cur)for(let i of ed.querySelectorAll('img[data-photo]'))if(photos[i.dataset.photo])i.src=photos[i.dataset.photo]
+if(!offlineMode)flushPhotos()}
+/* team */
+const ROLE_NAME={lead:'Team lead',build:'Builder and driver',code:'Coder'}
+async function loadTeam(){if(demo){let h=36e5;team=[{name:'Archer',joined:true,last_seen:new Date().toISOString()},{name:'Kyle',joined:true,last_seen:new Date(Date.now()-20*h).toISOString()},{name:'Micah',joined:false,invited_at:new Date(Date.now()-30*h).toISOString()}];return}
+if(!session||offlineMode)return;try{team=await api('/rest/v1/rpc/ridge_team','POST',{});if(view==='home')renderHome()}catch{}}
+const ago=t=>{let r=rel(t);return r==='just now'?r:/min|hr/.test(r)?r+' ago':r==='Yesterday'?'yesterday':'on '+r}
+function teamState(n){let r=team?.find(x=>x.name===n),edits=db.pages.filter(p=>p.by===n&&p.updated).map(p=>p.updated),last=Math.max(0,r?.last_seen?Date.parse(r.last_seen):0,...edits)
+if(n===who||r?.joined)return {k:'joined',text:last?'Active '+ago(last):'Joined'}
+if(!team)return {k:'unknown',text:'Status unavailable'}
+if(r)return {k:'invited',text:'Invited'+(r.invited_at?' '+ago(Date.parse(r.invited_at)):'')+' · hasn’t joined'}
+return {k:'none',text:'Not invited yet'}}
+function openTeam(){dialog('Team');modal.classList.add('team');modal.addEventListener('close',()=>modal.classList.remove('team'),{once:true})
+let list=document.createElement('div');list.className='tlist';modal.append(list)
+let foot=document.createElement('p');foot.className='tfoot';modal.append(foot)
+function draw(){list.replaceChildren();for(let n of members){let st=teamState(n),row=document.createElement('div');row.className='trow';row.innerHTML=av(n)+'<div class=tn><span class=tnm>'+esc(n)+(n===who?' <span class=you>(you)</span>':'')+'</span><span class=trl>'+esc(ROLE_NAME[ROLES[n]]||'')+'</span></div><span class="tst '+st.k+'">'+esc(st.text)+'</span>'
+if(isAdmin()&&TEAMMATES.includes(n)&&(st.k==='none'||st.k==='invited'||st.k==='unknown')){let b=btn(row,st.k==='invited'?'New link':'Invite',()=>openInvite(n),st.k==='none'?'tinv pri':'tinv');b.prepend(document.createRange().createContextualFragment(ic(st.k==='invited'?'link':'uplus',14)))}
+list.append(row)}
+let waiting=TEAMMATES.filter(n=>teamState(n).k!=='joined')
+foot.textContent=isAdmin()?(waiting.length?'Invite links work once and expire after an hour. Text the link: your teammate sets a password, then lands on Home with a short tour.':'Everyone has joined.'):'Ask '+ADMIN+' if a teammate is missing.'}
+draw();loadTeam().then(()=>{if(modal.open&&modal.classList.contains('team'))draw()})}
+/* competition check */
+function parseHours(v){let s=String(v||'').toLowerCase().trim();if(!s)return 0;let m=/^(\d+):(\d{2})$/.exec(s);if(m)return +m[1]+m[2]/60
+let h=0,found=false;for(let x of s.matchAll(/(\d+(?:\.\d+)?)\s*(hours|hour|hrs|hr|h|minutes|mins|min|m)(?![a-z])/g)){h+=x[2][0]==='h'?+x[1]:+x[1]/60;found=true}
+if(found)return h;let n=parseFloat(s);return isNaN(n)?0:n>12?n/60:n}
+const fmtH=h=>(Math.round(h*10)/10)+' hr'
+function practiceList(){return db.pages.filter(p=>vis(p)&&isPractice(p)&&printable(p)).map(p=>({p,d:pageDate(p),h:parseHours(p.props?.duration),who:(p.props?.attending||[]).filter(n=>members.includes(n))})).sort((a,b)=>(a.d||0)-(b.d||0))}
+function hoursData(){let ps=practiceList(),per=members.map(n=>{let mine=ps.filter(x=>x.who.includes(n));return {n,count:mine.length,hours:mine.reduce((a,x)=>a+x.h,0)}})
+return {ps,per,total:ps.reduce((a,x)=>a+x.h,0),noDur:ps.filter(x=>!x.h).map(x=>x.p),noAtt:ps.filter(x=>!x.who.length).map(x=>x.p)}}
+function openComp(){dialog('Competition check');modal.classList.add('comp');modal.addEventListener('close',()=>modal.classList.remove('comp'),{once:true})
+let now=new Date(),days=Math.round((new Date(EVENT.start+'T00:00')-day0(now))/864e5),hd=hoursData()
+let add=(tag,html,cls)=>{let e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;modal.append(e);return e}
+add('div',ic('flag',15)+'<span><b>'+esc(EVENT.name)+'</b> · '+esc(EVENT.when)+' · '+esc(EVENT.place)+'</span><span class=cdays>'+(days>1?days+' days to go':days===1?'Tomorrow':days===0?'Today':'Done')+'</span>','cev')
+let items=checks().map(c=>({icon:c.icon,pages:c.pages,text:c.pages.length===1?c.one(c.pages[0]):c.many(c.pages.length)}))
+let untitled=db.pages.filter(p=>vis(p)&&(!(p.name||'').trim()||/\s-\s*$/.test(p.name||'')))
+items.push({icon:'text',pages:untitled,text:untitled.length===1?(untitled[0].name||'A page')+' needs a title':untitled.length+' pages need a title'})
+items.push({icon:'clock',pages:hd.noDur,text:hd.noDur.length===1?'1 practice has no Duration':hd.noDur.length+' practices have no Duration'})
+items.push({icon:'users',pages:hd.noAtt,text:hd.noAtt.length===1?'1 practice has no one marked attending':hd.noAtt.length+' practices have no one marked attending'})
+let open=items.filter(x=>x.pages.length)
+add('h4','Notebook <small>'+(open.length?open.length+' thing'+(open.length>1?'s':'')+' to fix':'all good')+'</small>')
+let box=add('div','','clist')
+if(!open.length)box.innerHTML='<div class="crow ok">'+ic('check',15)+'Every entry looks complete.</div>'
+for(let x of open){let d=document.createElement('details');d.innerHTML='<summary>'+ic(x.icon,15)+'<span>'+esc(x.text)+'</span><b>'+x.pages.length+'</b></summary>';let ul=document.createElement('div');ul.className='cpages'
+for(let p of x.pages.slice(0,60))btn(ul,p.name||'Untitled',()=>{modal.close();openPage(p)});if(x.pages.length>60)ul.append(Object.assign(document.createElement('small'),{textContent:'and '+(x.pages.length-60)+' more'}));d.append(ul);box.append(d)}
+add('h4','Practice hours <small>'+hd.ps.length+' practice'+(hd.ps.length===1?'':'s')+' · '+fmtH(hd.total)+'</small>')
+add('table','<thead><tr><th>Name</th><th>Practices</th><th>Hours</th></tr></thead><tbody>'+hd.per.map(r=>'<tr><td>'+av(r.n)+esc(r.n)+'</td><td>'+r.count+'</td><td>'+fmtH(r.hours)+'</td></tr>').join('')+'</tbody>','htable')
+if(hd.noDur.length||hd.noAtt.length)add('p','Hours come from each practice’s <b>Duration</b> and <b>Attending</b>. Fill those in at the top of a practice page and the totals add up here.','cnote')
+let row=add('div','','cbtns');btn(row,'Print attendance and hours',printAttendance,'primary');btn(row,'Print the notebook…',()=>printDialog('all'))}
+function printAttendance(){let hd=hoursData(),root=$('print');root.replaceChildren();let ds=hd.ps.map(x=>x.d).filter(Boolean),f=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+let s=document.createElement('section');s.className='pp att'
+s.innerHTML='<div class=pk>Team Ridge · Engineering Notebook</div><h1>Attendance and hours</h1><div class=meta>'+(ds.length?esc(f(ds[0]))+' – '+esc(f(ds.at(-1)))+' · ':'')+hd.ps.length+' practice'+(hd.ps.length===1?'':'s')+' · '+fmtH(hd.total)+' total</div>'
++'<div class=content><table><thead><tr><th>Name</th><th>Practices attended</th><th>Hours</th></tr></thead><tbody>'+hd.per.map(r=>'<tr><td>'+esc(r.n)+'</td><td>'+r.count+'</td><td>'+fmtH(r.hours)+'</td></tr>').join('')+'</tbody></table>'
++'<h2>Practice log</h2><table><thead><tr><th>Date</th><th>Entry</th><th>Hours</th><th>Attending</th></tr></thead><tbody>'+hd.ps.map(x=>'<tr><td>'+(x.d?esc(f(x.d)):'')+'</td><td>'+esc(x.p.name||'Untitled')+'</td><td>'+(x.h?fmtH(x.h):'–')+'</td><td>'+esc(x.who.join(', ')||'–')+'</td></tr>').join('')+'</tbody></table>'
++'<p class=gen>Printed '+esc(f(new Date()))+' from Ridge Paper.</p></div>';root.append(s);printing=true;print();printing=false}
+
 const photoQueue=new Map()
 const newPhotoId=()=>String(Date.now())+String(Math.floor(Math.random()*1e4)).padStart(4,'0')
 async function shrink(file){let src=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>null)
@@ -1126,14 +1249,14 @@ let b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<=1000000)ret
 throw Error('That photo is too large to add.')}
 async function flushPhotos(){if(!session||demo||flushPhotos.busy||!photoQueue.size)return;flushPhotos.busy=true
 try{for(let [id,blob] of [...photoQueue]){let r=await storageRequest(id,blob).catch(()=>null),txt=r&&!r.ok?await r.text().catch(()=>''):''
-if(r?.ok||/duplicate|already exists/i.test(txt)){photoQueue.delete(id);continue}
+if(r?.ok||/duplicate|already exists/i.test(txt)){photoQueue.delete(id);pq.del(id);continue}
 $('status').textContent=r&&(r.status===403||/row-level|policy|unauthorized/i.test(txt))?'Photo upload blocked · tell '+ADMIN:'Photos waiting to upload';$('status').title=txt;return}
 $('status').textContent=pending().length?'Pending sync':'Saved'}
 finally{flushPhotos.busy=false;if(photoQueue.size){clearTimeout(flushPhotos.t);flushPhotos.t=setTimeout(flushPhotos,20000)}}}
-addEventListener('beforeunload',e=>{if(photoQueue.size){e.preventDefault();e.returnValue=''}})
+addEventListener('beforeunload',e=>{if(photoQueue.size&&!pq.ok){e.preventDefault();e.returnValue=''}})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)flushPhotos()})
 function pickFiles(camera){return new Promise(ok=>{let i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=!camera;if(camera)i.setAttribute('capture','environment');i.onchange=()=>ok([...i.files]);i.addEventListener('cancel',()=>ok([]));i.click()})}
-async function photosToHtml(files,cap){let out='',n=0;for(let f of files){let b=await shrink(f),id=newPhotoId();photos[id]=URL.createObjectURL(b);if(session&&!demo)photoQueue.set(id,b);out+='<img data-photo="'+id+'" alt="'+esc(cap||'Photo')+'">';n++}
+async function photosToHtml(files,cap){let out='',n=0;for(let f of files){let b=await shrink(f),id=newPhotoId();photos[id]=URL.createObjectURL(b);if(session&&!demo){photoQueue.set(id,b);pq.put(id,b)}out+='<img data-photo="'+id+'" alt="'+esc(cap||'Photo')+'">';n++}
 if(cap&&n)out+='<p class="cap">'+esc(cap)+'</p>';return out}
 function putInPage(p,where,html){let t=document.createElement('div');t.innerHTML=clean(p.html||'');arrange(t);let all=[...t.querySelectorAll('.bracket')],w=where.i>=0?all[where.i]:null
 if(!w){w=wrap(where.kind||'Build');t.append(w)}
@@ -1220,7 +1343,7 @@ return out}
 function renderFinish(p){let f=$('finish');if(!f)return;if(!p||view!=='page'||!isPractice(p)||!canEdit(p)){f.hidden=true;return}
 let c=finishChecks(p),n=c.filter(x=>x[0]).length,open=f.dataset.init?f.open:n<c.length;f.dataset.init=1
 f.innerHTML='<summary>'+ic('check',15)+'Before you finish <span'+(n===c.length?' class=done':'')+'>'+(n===c.length?'All done':n+' of '+c.length)+'</span></summary><ul>'+c.map(([ok,label,hint])=>'<li class="'+(ok?'ok':'')+'">'+ic(ok?'check':'alert',15)+'<span><b>'+esc(label)+'</b>'+(ok?'':'<br>'+esc(hint))+'</span></li>').join('')+'</ul>';f.open=open;f.hidden=false}
-function openHelp(){dialog('How the notebook works');modal.classList.add('help');modal.addEventListener('close',()=>modal.classList.remove('help'),{once:true})
+function openHelp(){dialog('How the notebook works');setTimeout(()=>{let x=document.createElement('h4');x.textContent='Offline and the team';let y=document.createElement('p');y.textContent='On your own phone, keep “Keep me signed in” ticked. The app then opens without internet: write and take photos as normal and they sync when you are back online. Sign out from the R menu → Sync & account. R menu → Team shows who has joined. R menu → Competition check lists what is missing before an event, adds up practice hours from Duration and Attending, and prints an attendance sheet.';modal.append(x,y)});modal.classList.add('help');modal.addEventListener('close',()=>modal.classList.remove('help'),{once:true})
 let h=(tag,html)=>{let e=document.createElement(tag);e.innerHTML=html;modal.append(e);return e}
 h('p','Ridge Paper is the team’s engineering notebook. Everyone can read every page. Write what actually happened, in your own words.')
 h('h4','Where things go')
@@ -1354,7 +1477,7 @@ theme();renderAvatars()
 $('hometab').innerHTML=ic('home',15)+'<span>Home</span>';$('nbtab').innerHTML=ic('book',15)+'<span>Notebook</span>';$('find').innerHTML=ic('search',15)+'<span>Search notebook</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K')+'</kbd>';$('create').innerHTML=ic('plus',15);$('practice').innerHTML=ic('cal',14)+'<span>New practice</span>';$('snap').innerHTML=ic('camera',15)+'<span>Add photo</span>';$('snap').onclick=()=>snap(view==='page'&&cur?cur:null);$('pagesnap').innerHTML=ic('camera',15)+'<span>Photo</span>';$('pagesnap').onclick=()=>snap(cur);$('more').innerHTML=ic('more',16)
 cur=get(db.id)||db.pages.find(vis)||db.pages[0]
 async function boot(){if(demo){try{let d=await (await fetch('demo/ridge-demo.json',{cache:'no-store'})).json();let now=Date.now(),pages=d.pages.map(({updatedAgoMin:u,createdAgoDays:c,...p})=>({...p,html:clean(p.html),date:now-(c??30)*864e5,...(u!=null?{updated:now-u*6e4}:{})}));db={pages,id:pages.find(vis).id,who:d.who||'Archer'};who=db.who;cur=get(db.id);tabs=d.tabs||tabs;tabs.open=tabs.open.filter(id=>vis(get(id)));$('cloud').textContent='Demo';document.body.classList.remove('signedout');show(tabs.active||'home');save()}catch(e){$('signerr').textContent='Demo data could not load.'}return}
-loadTabs();if(await handleAuthLink())return;$('em').focus()}
+loadTabs();if(await handleAuthLink())return;if(await resume())return;$('em').focus()}
 boot()
 setInterval(()=>{if(view==='page')edited();else if(view==='home'&&!document.activeElement?.matches('.addtodo'))renderHome()},60000)
 </script>

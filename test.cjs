@@ -3,7 +3,7 @@ const src=require('node:fs').readFileSync('index.html','utf8').split('<script>')
 new Function(src)
 assert(!/data:image\/jpeg;base64,|sb_secret_|notion-file-block|service_role/.test(src))
 const code=src.slice(src.indexOf('function pending()'),src.indexOf('setInterval('))
-let versions={a:1},base={a:'old'},payload=JSON.stringify,db={pages:[{id:'a',name:'new'}]},session={expires_at:1e12,user:{id:'u'}},busy=false,reconcile=false,inbox=new Map(),client=null,config={},route='pages',who='Test',localStorage={setItem(){}},queueCloud=()=>{},status={},$=()=>status,calls=[]
+let versions={a:1},base={a:'old'},payload=JSON.stringify,db={pages:[{id:'a',name:'new'}]},session={expires_at:1e12,user:{id:'u'}},busy=false,reconcile=false,inbox=new Map(),client=null,config={},route='pages',who='Test',localStorage={setItem(){}},queueCloud=()=>{},status={},$=()=>status,calls=[],offlineMode=false,snapshot=()=>{},freshSession=async()=>session
 let api=async(path,method,data)=>{calls.push(method);assert(path.includes('revision=eq.1'));return [data]}
 eval(code+`
 ;(async()=>{
@@ -101,4 +101,27 @@ const css=html.slice(html.indexOf('<style>'),html.indexOf('</style>'));let st=[]
 for(let k=0;k<css.length;k++){if(css[k]==='{'){let j=Math.max(css.lastIndexOf('}',k-1),css.lastIndexOf(';',k-1),css.lastIndexOf('\n',k-1));st.push(css.slice(j+1,k).trim())}else if(css[k]==='}'){let sel=st.pop();if(/#print \.pp|\.pp\.cover|\.pp\.toc/.test(sel)&&st.includes('@media screen'))bad.push(sel)}}
 assert.deepEqual(bad,[],'print rules inside @media screen')
 console.log('Phase 3: manifest and icons, bottom bar, print dialog, print CSS reachable')
+}
+
+// Phase 4: stay signed in, offline cache, team status, competition check
+{
+const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),sql=fs.readFileSync('supabase/phase4.sql','utf8')
+const ph=src.slice(src.indexOf('function parseHours('),src.indexOf('const fmtH='))
+const parseHours=new Function(ph+';return parseHours')()
+assert.deepEqual(['2h','1.5 hours','90m','2h 30m','1:45','3','120','','soon'].map(parseHours),[2,1.5,1.5,2.5,1.75,3,2,0,0])
+// the saved sign-in is a refresh token, never a password, and signing out forgets it
+assert(/localStorage\.setItem\(SESS_KEY,JSON\.stringify\(\{refresh_token:session\.refresh_token,uid:/.test(src)&&!/SESS_KEY[^;]*password/.test(src))
+assert(/logout\?scope=local','POST'\)\.catch\(\(\)=>\{\}\);forgetDevice\(\)/.test(src))
+assert(/id=keep checked/.test(html)&&/if\(await resume\(\)\)return/.test(src))
+// every token refresh goes through freshSession, which stores the rotated token
+assert.equal((src.match(/grant_type=refresh_token/g)||[]).length,2)
+assert(/session=next;rememberSession\(\)/.test(src))
+// offline cache: app files only, never Supabase data
+assert(/serviceWorker\.register\('sw\.js'\)/.test(src)&&!/supabase/.test(sw.replace(/\/\/.*$/gm,''))&&/req\.method !== 'GET'/.test(sw))
+// photo queue survives reloads
+assert(/photoQueue\.set\(id,b\);pq\.put\(id,b\)/.test(src)&&/photoQueue\.delete\(id\);pq\.del\(id\)/.test(src))
+// team status function: members only, no emails
+assert(/security definer set search_path = ''/.test(sql)&&/auth\.uid\(\)/.test(sql)&&/revoke execute on function public\.ridge_team\(\) from public, anon/.test(sql)&&!/email/.test(sql.replace(/--.*$/gm,'')))
+assert(/function openTeam\(/.test(src)&&/function openComp\(/.test(src)&&/function printAttendance\(/.test(src))
+console.log('Phase 4: stay signed in, offline cache, photo queue, team status, competition check')
 }

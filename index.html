@@ -489,7 +489,6 @@ body.dark .hcont{background:#0f1f33a8;color:#dfe8f3}
 #addsec .as.more{color:var(--ink3);gap:5px}
 body.ro #addsec{display:none}
 #edit .bracket.born{animation:born .5s cubic-bezier(.2,.8,.2,1)}@keyframes born{from{opacity:0;transform:translateY(8px)}}
-.mback{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--ink2);padding:4px 6px 4px 2px;border-radius:6px;min-width:0;max-width:62vw}.mback .ic{transform:rotate(180deg);flex:none}.mback span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nbstar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 4px}.nbstar .lb{font-size:12px;color:var(--ink3);margin-right:4px}
 .nbstar button{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;max-width:240px;color:var(--ink)}.nbstar button .ic{color:#d9a400;flex:none}.nbstar button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){
@@ -551,6 +550,16 @@ dialog button.primary,dialog button.secondary{min-height:40px;border-radius:9px}
 #bnav button.on span{font-weight:600}
 @media(hover:hover){.v5 .rc:hover,.v5 .td:hover{background:var(--hover);border-radius:6px}}
 
+/* phase 5: consistency fixes */
+.res .path{display:block;margin:1px 0 0}.res .path:empty{display:none}
+/* phase 5: one back button */
+.crumb .backFolder,.nbdir nav .backFolder{display:inline-flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0;max-width:min(55%,320px);padding:4px 10px 4px 6px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--accent);background:var(--soft);mask-image:none;-webkit-mask-image:none;transition:background .15s}
+.nbdir nav .backFolder{max-width:100%}
+.crumb .backFolder:hover,.nbdir nav .backFolder:hover{background:color-mix(in srgb,var(--accent) 12%,var(--soft))}
+.crumb .backFolder .ic,.nbdir nav .backFolder .ic{transform:rotate(180deg);flex:none}
+.crumb .backFolder span,.nbdir nav .backFolder span{display:block;min-width:0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;mask-image:none;-webkit-mask-image:none}
+.crumb .here{min-width:0;padding:2px 8px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.crumb .here{display:none}.crumb .backFolder{max-width:70vw}}
 /* phase 1: locks, photos, messages, jobs */
 #lockbar{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:0 0 18px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
 #lockbar[hidden]{display:none}#lockbar span{flex:1;min-width:0}#lockbar .ic{flex:none;color:var(--ink)}
@@ -659,12 +668,16 @@ const stamp=p=>p.updated||p.date||0
 const tabKey=()=>'ridge.tabs.'+(session?config.url+'.'+who:'local')
 function loadTabs(){if(!demo)try{tabs=JSON.parse(localStorage.getItem(tabKey()))||{open:[],active:'home'}}catch{tabs={open:[],active:'home'}};tabs.open=(tabs.open||[]).filter(id=>vis(get(id)));if(!['home','search','notebook'].includes(tabs.active)&&!tabs.open.includes(tabs.active))tabs.active='home'}
 function storeTabs(){if(!demo)try{localStorage.setItem(tabKey(),JSON.stringify(tabs))}catch{}}
+/* phase 5: one back button style for pages and notebook folders */
+function backBtn(c,page,book){let ch=chain(page).filter(vis),par=ch.length>1?ch[ch.length-2]:null,label=par?(par.name||'Untitled'):book?'Notebook':'Home'
+let b=btn(c,'',()=>{if(!par)return show(book?'notebook':'home');if(book&&kids(par.id).some(vis)){folderId=/^notebook$/i.test((par.name||'').trim())?'':par.id;show('notebook')}else openPage(par,book)},'backFolder')
+b.innerHTML=ic('right',15,2)+'<span></span>';b.lastChild.textContent=label;b.title='Back to '+label;return b}
 function fadeCrumbs(){requestAnimationFrame(()=>{for(let t of $('crumb').querySelectorAll('button span')){t.classList.remove('of');if(t.scrollWidth>t.clientWidth+1)t.classList.add('of')}})}
 addEventListener('resize',fadeCrumbs)
 function show(v){pop.hidden=true;$('handles').style.display='none';if(v!=='home'&&v!=='search'&&v!=='notebook'){let p=get(v);if(vis(p))return openPage(p);v='home'}
 view=tabs.active=v;document.body.dataset.view=v;theme();if(v==='home')renderHome();else if(v==='notebook')drawDirectory($('directory'),folderId);else renderSearch();nav();storeTabs();scrollTo(0,0);enterView();if(v==='search')$('q').focus()}
 function closeTab(id){let i=tabs.open.indexOf(id);if(i<0)return;tabs.open.splice(i,1);if(tabs.active===id)show(tabs.open[Math.min(i,tabs.open.length-1)]||'home');else{nav();storeTabs()}}
-function renderTabs(){let a=tabs.active;$('nbtab').classList.toggle('on',a==='notebook');$('hometab').classList.toggle('on',a==='home');$('hometab').querySelector('span').hidden=a!=='home';$('find').classList.toggle('on',a==='search')
+function renderTabs(){let a=tabs.active;$('nbtab').classList.toggle('on',a==='notebook');$('hometab').classList.toggle('on',a==='home');$('find').classList.toggle('on',a==='search')
 renderBnav();let box=$('pagetabs');box.replaceChildren()
 for(let id of tabs.open){let p=get(id);if(!vis(p))continue
 let b=document.createElement('button');b.dataset.pagechoice=id;b.className='tab'+(a===id?' on':'');b.innerHTML=ic(iconOf(p),15);let n=document.createElement('span');n.className='nm';n.textContent=p.name||'Untitled';b.append(n);b.title=(p.name||'Untitled')+(lockOf(p)?' · locked':'');if(lockOf(p)){let k=document.createElement('span');k.className='lk';k.innerHTML=ic('lock',12);b.append(k)}
@@ -673,7 +686,7 @@ let x=document.createElement('span');x.className='x';x.innerHTML=ic('x',11,2);x.
 if(a===id)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest',inline:'nearest'}))}}
 const presence={}
 function nav(){renderTabs();if(view!=='page'||!cur){document.title=(view==='search'?'Search':view==='notebook'?'Notebook':'Home')+' · Ridge Paper';return}
-let c=$('crumb');c.replaceChildren();if(tabs.active==='notebook')btn(c,'← '+(get(folderId)?.name||'Notebook'),()=>show('notebook'),'backFolder');(tabs.active==='notebook'?[cur]:chain(cur)).forEach((x,i,a)=>{if(i){let s=document.createElement('span');s.className='sl';s.textContent='/';c.append(s)}let b=btn(c,'',()=>{if(tabs.active==='notebook'&&kids(x.id).some(vis)){folderId=x.name==='Notebook'?'':x.id;show('notebook')}else openPage(x,tabs.active==='notebook')});b.title=x.name||'Untitled';let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t);if(i===a.length-1)b.style.color='var(--ink)'});if(mobile()){let ch=chain(cur),par=ch.length>1?ch[ch.length-2]:null,book=tabs.active==='notebook';c.replaceChildren();let bk=btn(c,'',()=>par&&vis(par)?(book&&kids(par.id).some(vis)?(folderId=par.id,show('notebook')):openPage(par,book)):show(book?'notebook':'home'),'mback');bk.innerHTML=ic('right',16,2)+'<span></span>';bk.lastChild.textContent=par&&vis(par)?(par.name||'Untitled'):book?'Notebook':'Home'}fadeCrumbs()
+let c=$('crumb');c.replaceChildren();backBtn(c,cur,tabs.active==='notebook');let here=document.createElement('span');here.className='here';here.textContent=cur.name||'Untitled';c.append(here);fadeCrumbs()
 $('star').innerHTML=ic('star',16);$('star').classList.toggle('fav',!!cur.fav);$('star').title=cur.fav?'Remove from favorites':'Add to favorites';edited();document.title=(cur.name||'Untitled')+' · Ridge Paper'}
 function edited(){if(cur)$('edited').textContent=(cur&&!printable(cur)?'Not printed · ':'')+'Edited '+rel(stamp(cur))+(cur.by?' by '+(cur.by===who?'you':cur.by):'')}
 function openPage(p,inBook=false){cur=p;db.id=p.id;view='page';if(!inBook&&!tabs.open.includes(p.id))tabs.open.push(p.id);tabs.active=inBook?'notebook':p.id;document.body.dataset.view='page'
@@ -701,10 +714,10 @@ function serial(){let d=ed.cloneNode(true);serializeBlocks(d);d.querySelectorAll
 function sync(){if(!canEdit(cur))return;let h=serial();if(h!==lastHtml){lastHtml=h;touch(cur);edited()}cur.html=h;save();clearTimeout(sync.f);sync.f=setTimeout(()=>renderFinish(cur),400)}
 ed.oninput=e=>{if(!e.target.closest('.codebox'))sync()};ed.onchange=e=>{if(e.target.type!=='checkbox')return;e.target.toggleAttribute('checked',e.target.checked);sync()}
 ed.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
-function dialog(name){modal.replaceChildren();let h=document.createElement('b');h.textContent=name;modal.append(h);btn(modal,'',()=>modal.close(),'close').innerHTML=ic('x',14);if(!modal.open)modal.showModal()}
+function dialog(name){modal.replaceChildren();modal.className='';let h=document.createElement('b');h.textContent=name;modal.append(h);btn(modal,'',()=>modal.close(),'close').innerHTML=ic('x',14);if(!modal.open)modal.showModal()}
 modal.onclick=e=>{if(e.target===modal&&(e.clientX<modal.getBoundingClientRect().left||e.clientX>modal.getBoundingClientRect().right||e.clientY<modal.getBoundingClientRect().top||e.clientY>modal.getBoundingClientRect().bottom))modal.close()}
 $('find').onclick=()=>show('search')
-function openBin(){dialog('Trash');let a=db.pages.filter(p=>p.trash&&!p.system);if(!a.length)modal.append('Trash is empty');for(let p of a)btn(modal,'Restore  ·  '+(p.name||'Untitled'),()=>{let batch=p.trash;db.pages.filter(x=>x.trash===batch).forEach(x=>delete x.trash);chain(p).forEach(x=>delete x.trash);touch(p);openPage(p)})}
+function openBin(){dialog('Trash');let a=db.pages.filter(p=>p.trash&&!p.system);if(!a.length)modal.append(Object.assign(document.createElement('p'),{textContent:'Nothing in the trash. Pages you delete wait here so you can restore them.'}));for(let p of a)btn(modal,'Restore  ·  '+(p.name||'Untitled'),()=>{let batch=p.trash;db.pages.filter(x=>x.trash===batch).forEach(x=>delete x.trash);chain(p).forEach(x=>delete x.trash);touch(p);openPage(p)})}
 function menu(anchor,items,bar=false){pop.replaceChildren();pop.hidden=false;pop.y0=scrollY;pop.dataset.q='';let rich=items.some(i=>i[2]&&!i[2].iconOnly&&!i[2].plain);pop.className=bar?'bar':rich?'rich':'';let grp
 if(rich){let q=document.createElement('div');q.className='q';q.hidden=true;pop.append(q)}
 for(let [s,fn,m] of items){if(m?.group&&m.group!==grp){grp=m.group;let g=document.createElement('div');g.className='g';g.textContent=grp;pop.append(g)}
@@ -714,7 +727,7 @@ if(m.plain){b.innerHTML=ic(m.icon,16);b.append(s);continue}
 b.dataset.k=(s+' '+(m.desc||'')+' '+(m.alias||'')).toLowerCase();b.innerHTML='<span class=s>'+(m.dot?'<i class="dot k-'+m.dot+'"></i>':ic(m.icon,18))+'</span><span><b></b><small></small></span>';b.querySelector('b').textContent=s;b.querySelector('small').textContent=m.desc||''}
 let b=anchor.getBoundingClientRect();if(anchor instanceof Range){let a=ed.getBoundingClientRect();if(!b.height||b.left<a.left-1||b.top<a.top-2){let n=blockOf(anchor.startContainer)||ed,r=n.getBoundingClientRect();b={left:a.left,top:r.top,bottom:r.top+25}}}
 pop._b={left:b.left,top:b.top,bottom:b.bottom,bar};place()}
-function place(){let b=pop._b;if(!b)return;let bar=b.bar;pop.style.maxHeight=Math.max(110,Math.min(380,Math.max(b.top-56,innerHeight-b.bottom-12)))+'px';pop.style.left=Math.max(5,Math.min(innerWidth-pop.offsetWidth-8,b.left))+'px';pop.style.top=Math.max(5,(bar&&b.top>pop.offsetHeight+50)||b.bottom+pop.offsetHeight>innerHeight?b.top-pop.offsetHeight-6:b.bottom+5)+'px'}
+function place(){let b=pop._b;if(!b)return;let bar=b.bar;pop.style.maxHeight=Math.max(110,Math.min(pop.classList.contains('rich')?640:380,Math.max(b.top-56,innerHeight-b.bottom-12)))+'px';pop.style.left=Math.max(5,Math.min(innerWidth-pop.offsetWidth-8,b.left))+'px';pop.style.top=Math.max(5,(bar&&b.top>pop.offsetHeight+50)||b.bottom+pop.offsetHeight>innerHeight?b.top-pop.offsetHeight-6:b.bottom+5)+'px'}
 function clearSel(){ed.querySelectorAll('.sel').forEach(n=>n.classList.remove('sel'))}
 document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)){if(!pop.hidden&&!$('grip').contains(e.target))clearSel();pop.hidden=true}})
 document.onkeydown=e=>{if(e.key==='Escape'){pop.hidden=true;clearSel()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.body.classList.contains('signedout')){e.preventDefault();show('search')}}
@@ -726,7 +739,7 @@ if(ok)items.push([cur.noprint?'Include in print':'Don’t print (internal page)'
 if(isAdmin()){let l=lockOf(cur);if(!l||l===cur)items.push([cur.locked?'Unlock page':'Lock page',()=>setLock(cur,!cur.locked)])}
 if(ok)items.push(['Move to trash',()=>{if(!isAdmin()&&db.pages.some(p=>!p.trash&&p.locked&&chain(p).includes(cur)))return toast('A page inside this one is locked. Ask '+ADMIN+' to move it.');let batch=Date.now(),gone=[];for(let p of db.pages)if(!p.trash&&chain(p).includes(cur)){p.trash=batch;gone.push(p.id)}save();tabs.open=tabs.open.filter(id=>!gone.includes(id));show(tabs.open.at(-1)||'home')}])
 menu($('more'),items)}
-function openSettings(){dialog('Ridge Paper');let t=themeChoice();modal.append(Object.assign(document.createElement('small'),{textContent:'Appearance'}))
+function openSettings(){dialog('Settings & backup');let t=themeChoice();modal.append(Object.assign(document.createElement('small'),{textContent:'Appearance'}))
 for(let [v,l] of [['system','Match system'],['light','Light'],['dark','Dark']]){let x=btn(modal,'',()=>{setTheme(v);openSettings()});x.innerHTML=t===v?ic('check',15):'<span style="width:15px"></span>';x.append(l)}
 modal.append(Object.assign(document.createElement('small'),{textContent:'Backup'}))
 btn(modal,'Export notebook backup',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Ridge-Paper.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})
@@ -1191,9 +1204,7 @@ function drawDirectory(host,id){
 
  let box=d.createElement('div');box.className='nbdir';host.append(box)
  function node(parent,tag,label,action){let el=d.createElement(tag);el.textContent=label;if(action)el.onclick=action;parent.append(el);return el}
- let nav=node(box,'nav','')
- node(nav,'button','Notebook',()=>go(''))
- if(p)for(let q of chain(p).filter(x=>x!==root&&vis(x))){node(nav,'span','›');node(nav,'button',q.name||'Untitled',()=>go(q.id))}
+ if(p){let up=chain(p).filter(x=>x!==root&&vis(x)),par=up.length>1?up[up.length-2]:null,nav=node(box,'nav',''),b=node(nav,'button','',()=>go(par?par.id:''));b.className='backFolder';b.innerHTML=ic('right',15,2)+'<span></span>';b.lastChild.textContent=par?(par.name||'Untitled'):'Notebook';b.title='Back to '+b.lastChild.textContent}
  let title=p?p.name||'Untitled':'Notebook'
  d.title=title+' · Ridge Paper'
  node(box,'h2',title)
@@ -1330,7 +1341,7 @@ if(n===who||r?.joined)return {k:'joined',text:last?'Active '+ago(last):'Joined'}
 if(!team)return {k:'unknown',text:'Status unavailable'}
 if(r)return {k:'invited',text:'Invited'+(r.invited_at?' '+ago(Date.parse(r.invited_at)):'')+' · hasn’t joined'}
 return {k:'none',text:'Not invited yet'}}
-function openTeam(){dialog('Team');modal.classList.add('team');modal.addEventListener('close',()=>modal.classList.remove('team'),{once:true})
+function openTeam(){dialog('Team');modal.classList.add('team')
 let list=document.createElement('div');list.className='tlist';modal.append(list)
 let foot=document.createElement('p');foot.className='tfoot';modal.append(foot)
 function draw(){list.replaceChildren();for(let n of members){let st=teamState(n),row=document.createElement('div');row.className='trow';row.innerHTML=av(n)+'<div class=tn><span class=tnm>'+esc(n)+(n===who?' <span class=you>(you)</span>':'')+'</span><span class=trl>'+esc(ROLE_NAME[ROLES[n]]||'')+'</span></div><span class="tst '+st.k+'">'+esc(st.text)+'</span>'
@@ -1347,7 +1358,7 @@ const fmtH=h=>(Math.round(h*10)/10)+' hr'
 function practiceList(){return db.pages.filter(p=>vis(p)&&isPractice(p)&&printable(p)).map(p=>({p,d:pageDate(p),h:parseHours(p.props?.duration),who:(p.props?.attending||[]).filter(n=>members.includes(n))})).sort((a,b)=>(a.d||0)-(b.d||0))}
 function hoursData(){let ps=practiceList(),per=members.map(n=>{let mine=ps.filter(x=>x.who.includes(n));return {n,count:mine.length,hours:mine.reduce((a,x)=>a+x.h,0)}})
 return {ps,per,total:ps.reduce((a,x)=>a+x.h,0),noDur:ps.filter(x=>!x.h).map(x=>x.p),noAtt:ps.filter(x=>!x.who.length).map(x=>x.p)}}
-function openComp(){dialog('Competition check');modal.classList.add('comp');modal.addEventListener('close',()=>modal.classList.remove('comp'),{once:true})
+function openComp(){dialog('Competition check');modal.classList.add('comp')
 let now=new Date(),days=Math.round((new Date(EVENT.start+'T00:00')-day0(now))/864e5),hd=hoursData()
 let add=(tag,html,cls)=>{let e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;modal.append(e);return e}
 add('div',ic('flag',15)+'<span><b>'+esc(EVENT.name)+'</b> · '+esc(EVENT.when)+' · '+esc(EVENT.place)+'</span><span class=cdays>'+(days>1?days+' days to go':days===1?'Tomorrow':days===0?'Today':'Done')+'</span>','cev')
@@ -1487,13 +1498,13 @@ function propsTail(p){let el=$('props');el.classList.remove('all');let n=el.quer
 function renderFinish(p){let f=$('finish');if(!f)return;if(!p||view!=='page'||!isPractice(p)||!canEdit(p)){f.hidden=true;return}
 let c=finishChecks(p),n=c.filter(x=>x[0]).length,open=f.dataset.init?f.open:n<c.length;f.dataset.init=1
 f.innerHTML='<summary>'+ic('check',15)+'Before you finish <span'+(n===c.length?' class=done':'')+'>'+(n===c.length?'All done':n+' of '+c.length)+'</span></summary><ul>'+c.map(([ok,label,hint])=>'<li class="'+(ok?'ok':'')+'">'+ic(ok?'check':'alert',15)+'<span><b>'+esc(label)+'</b>'+(ok?'':'<br>'+esc(hint))+'</span></li>').join('')+'</ul>';f.open=open;f.hidden=false}
-function openHelp(){dialog('How the notebook works');setTimeout(()=>{let x=document.createElement('h4');x.textContent='Offline and the team';let y=document.createElement('p');y.textContent='On your own phone, keep “Keep me signed in” ticked. The app then opens without internet: write and take photos as normal and they sync when you are back online. Sign out from the R menu → Account. R menu → Team shows who has joined. R menu → Competition check lists what is missing before an event, adds up practice hours from Duration and Attending, and prints an attendance sheet.';modal.append(x,y)});modal.classList.add('help');modal.addEventListener('close',()=>modal.classList.remove('help'),{once:true})
+function openHelp(){dialog('How the notebook works');setTimeout(()=>{let x=document.createElement('h4');x.textContent='Offline and the team';let y=document.createElement('p');y.textContent='On your own phone, keep “Keep me signed in” ticked. The app then opens without internet: write and take photos as normal and they sync when you are back online. Sign out from the R menu → Account. R menu → Team shows who has joined. R menu → Competition check lists what is missing before an event, adds up practice hours from Duration and Attending, and prints an attendance sheet.';modal.append(x,y)});modal.classList.add('help')
 let h=(tag,html)=>{let e=document.createElement(tag);e.innerHTML=html;modal.append(e);return e}
 h('p','Ridge Paper is the team’s engineering notebook. Everyone can read every page. Write what actually happened, in your own words.')
 h('h4','Where things go')
 let tops=kids('').filter(vis),secs=h('div','');secs.className='secs'
 let n=id=>{let c=0;for(let k of kids(id).filter(vis))c+=1+n(k.id);return c}
-for(let t of tops)secs.insertAdjacentHTML('beforeend','<div>'+ic(lockOf(t)?'lock':iconOf(t),15)+'<b>'+esc(t.name||'Untitled')+'</b>'+(n(t.id)?' · '+n(t.id)+(n(t.id)===1?' page':' pages'):'')+(lockOf(t)?' · locked, read only':'')+'</div>')
+for(let t of tops)secs.insertAdjacentHTML('beforeend','<div>'+ic(lockOf(t)?'lock':iconOf(t),15)+'<span><b>'+esc(t.name||'Untitled')+'</b>'+(n(t.id)?' · '+n(t.id)+(n(t.id)===1?' page':' pages'):'')+(lockOf(t)?' · locked, read only':'')+'</span></div>')
 let ph=get(practiceHome());h('p','New practice pages go in <b>'+esc(ph?.name||'the notebook')+'</b> automatically, next to the latest practices. Use Move to… in the page menu if something belongs somewhere else.')
 h('h4','Writing a practice entry')
 h('ul','<li><b>Title</b> = date + the day’s goals, e.g. <i>12/19/2026 - Finish odom pod</i>.</li><li><b>Task heading</b> for each major task (type / then Task heading). Keep each task’s work together, in the order it happened.</li><li>Inside a task, add colored <b>labels</b> (type /). They can repeat; there’s no fixed order.</li><li>The <b>Before you finish</b> box at the bottom of the page checks the basics for you.</li>')
@@ -1631,7 +1642,7 @@ addEventListener('beforeprint',()=>{if(!printing){let one=view==='page'&&cur;ren
 
 /* start */
 theme();renderAvatars()
-$('hometab').innerHTML=ic('home',15)+'<span>Home</span>';$('nbtab').innerHTML=ic('book',15)+'<span>Notebook</span>';$('find').innerHTML=ic('search',15)+'<span>Search notebook</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K')+'</kbd>';$('create').innerHTML=ic('plus',15);$('practice').innerHTML=ic('cal',14)+'<span>New practice</span>';$('snap').innerHTML=ic('camera',15)+'<span>Add photo</span>';$('snap').onclick=()=>snap(view==='page'&&cur?cur:null);$('pagesnap').innerHTML=ic('camera',15)+'<span>Photo</span>';$('pagesnap').onclick=()=>snap(cur);$('more').innerHTML=ic('more',16)
+$('hometab').innerHTML=ic('home',15);$('nbtab').innerHTML=ic('book',15)+'<span>Notebook</span>';$('find').innerHTML=ic('search',15)+'<span>Search notebook</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K')+'</kbd>';$('create').innerHTML=ic('plus',15);$('practice').innerHTML=ic('cal',14)+'<span>New practice</span>';$('snap').innerHTML=ic('camera',15)+'<span>Add photo</span>';$('snap').onclick=()=>snap(view==='page'&&cur?cur:null);$('pagesnap').innerHTML=ic('camera',15)+'<span>Photo</span>';$('pagesnap').onclick=()=>snap(cur);$('more').innerHTML=ic('more',16)
 cur=get(db.id)||db.pages.find(vis)||db.pages[0]
 async function boot(){if(demo){try{let d=await (await fetch('demo/ridge-demo.json',{cache:'no-store'})).json();let now=Date.now(),pages=d.pages.map(({updatedAgoMin:u,createdAgoDays:c,...p})=>({...p,html:clean(p.html),date:now-(c??30)*864e5,...(u!=null?{updated:now-u*6e4}:{})}));db={pages,id:pages.find(vis).id,who:d.who||'Archer'};who=db.who;cur=get(db.id);tabs=d.tabs||tabs;tabs.open=tabs.open.filter(id=>vis(get(id)));$('cloud').textContent='Demo';document.body.classList.remove('signedout');show(tabs.active||'home');save()}catch(e){$('signerr').textContent='Demo data could not load.'}return}
 loadTabs();signArt();if(await handleAuthLink())return;if(await resume())return;$('em').focus()}

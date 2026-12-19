@@ -144,3 +144,12 @@ assert(/function enterView\(\)\{if\(calm\(\)\)return/.test(src))
 assert(/Math\.abs\(scrollY-\(pop\.y0\|\|0\)\)>40/.test(src)&&/pop\.y0=scrollY/.test(src))
 console.log('Phase 5: calmer top bar, grouped menu, focused Home, easier pages, gentle motion')
 }
+
+// Phase 5 consistency: one back button style, Home tab always an icon, dialogs start clean, big menus not cut off
+{
+assert(/function backBtn\(/.test(src)&&!/mback/.test(src)&&!/node\(nav,'span','›'\)/.test(src))
+assert(/\$\('hometab'\)\.innerHTML=ic\('home',15\);/.test(src)&&!/hometab'\)\.querySelector\('span'\)/.test(src))
+assert(/function dialog\(name\)\{modal\.replaceChildren\(\);modal\.className='';/.test(src)&&!/modal\.classList\.remove/.test(src))
+assert(/contains\('rich'\)\?640:380/.test(src)&&/dialog\('Settings & backup'\)/.test(src))
+console.log('Phase 5 consistency: one back button, icon Home tab, clean dialogs, full menus')
+}

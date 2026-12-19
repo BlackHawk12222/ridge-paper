@@ -150,7 +150,7 @@ console.log('Phase 5: calmer top bar, grouped menu, focused Home, easier pages, 
 assert(/function backBtn\(/.test(src)&&!/mback/.test(src)&&!/node\(nav,'span','›'\)/.test(src))
 assert(/\$\('hometab'\)\.innerHTML=ic\('home',15\);/.test(src)&&!/hometab'\)\.querySelector\('span'\)/.test(src))
 assert(/function dialog\(name\)\{modal\.replaceChildren\(\);modal\.className='';/.test(src)&&!/modal\.classList\.remove/.test(src))
-assert(/contains\('rich'\)\?640:380/.test(src)&&/dialog\('Settings & backup'\)/.test(src))
+assert(/Math.min\(bar\?380:640,/.test(src)&&/dialog\('Settings & backup'\)/.test(src))
 console.log('Phase 5 consistency: one back button, icon Home tab, clean dialogs, full menus')
 }
 
@@ -167,4 +167,15 @@ assert(/function setBlock\(tag\)\{tidyEditor\(\)/.test(src)&&/function tidyEdito
 assert(/\['Goal',\(\)=>setBlock\('h1'\)/.test(src)&&/\['Subheading',\(\)=>setBlock\('h2'\)/.test(src)&&!/Heading 2|Task heading/.test(src))
 assert(!/formatBlock','h2'/.test(src)&&/function changeBlock\(n,tag\)\{range=document\.createRange\(\)/.test(src))
 console.log('Editing: Goal and Subheading convert in place, stray blank lines tidied')
+}
+
+// Blocks behave like Notion: shortcuts, Enter/Backspace rules, select + delete, columns
+{
+assert(/const SHORT=\{'#':'h1','##':'h2'/.test(src)&&/function blockKeys\(e\)/.test(src)&&/function setList\(tag\)/.test(src)&&/function setTodo\(\)/.test(src))
+assert(/function deleteBlocks\(list\)/.test(src)&&/e\.key==='Escape'&&pop\.hidden&&!sel\.length/.test(src))
+assert(/function sideBySide\(target,x,side\)/.test(src)&&/function fixCols\(/.test(src)&&/\['2 columns',\(\)=>insertCols\(2\)/.test(src))
+assert(/'\.body,details,\.col'/.test(src)&&/div:not\(\.bracket,\.codebox,\.cols,\.col\)/.test(src)&&!/div:not\(\.bracket,\.codebox\)/.test(src))
+// placeholder hint and drop markers never get saved
+assert(/<!--\[\\s\\S\]\*\?-->/.test(src)&&/'dropl','dropr'\)\);d\.querySelectorAll\('\[class=""\]'\)/.test(src))
+console.log('Blocks: shortcuts, Enter/Backspace, select + delete, columns')
 }

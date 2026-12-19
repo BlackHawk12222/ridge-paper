@@ -43,6 +43,14 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 - **Pages:** empty properties stay tucked away behind "+ Add a property". Under each page an **Add section** row offers Problem, Build, Test and Reflection, with the rest under More. On phones, a back button replaces the breadcrumb.
 - **Motion:** pages fade in, ticked jobs and read messages fold away, photos pulse while they upload, and dialogs slide up as a sheet on phones. All of it switches off when the device is set to reduce motion.
 
+## Writing in pages (blocks)
+
+- Every line is a block. Type **/** for the block menu, or use shortcuts at the start of a line followed by a space: `#` Goal, `##` Subheading, `-` bullet, `1.` numbered list, `[]` to-do, `>` quote. Every option turns the line you are on into that block, in place.
+- **Enter** after a Goal, Subheading or quote starts a normal line. Enter on a to-do makes the next to-do; Enter on an empty one ends the checklist. Enter on an empty last line inside a section leaves the section. Click below the last block to keep writing.
+- **Backspace** at the start of a heading, quote, to-do or bullet turns it back into text. **Tab / Shift+Tab** indent list items.
+- **Select and delete:** press Esc (or click ⋮⋮), then Backspace or Delete. Undo stays for 8 seconds.
+- **Side by side:** / then 2 columns or 3 columns, ⋮⋮ → Side by side with next block, or drag a block by ⋮⋮ onto the left or right edge of another block. Up to four columns; columns stack on phones and print side by side. Photos added together are placed side by side automatically.
+
 ## Data
 
 Everything lives in `ridge_pages.body` (no schema changes). Page bodies may carry `props`, `kind: "practice"`, `updated`, and `by` (member name of the last editor). Free-form team to-dos live in a hidden system page with id `ridge-todos` (`system: "todos"`, `todos: [...]`, each with an optional `due` date). Archer's messages live in `ridge-news` (`posts: [...]`), and each member's read receipts in `ridge-seen-<Name>`. Locks are `locked`, `lockedBy` and `lockedAt` on a page body. Page assignments also appear as to-dos.

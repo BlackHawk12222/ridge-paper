@@ -1,0 +1,493 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-19T04:24:00Z"
+  },
+  "title": "Ridge Paper Design System",
+  "namespace": "RidgePaper",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Logos",
+    "Icons"
+  ],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "m",
+      "order": [
+        "icon-512.png",
+        "icon-maskable-512.png",
+        "icon-192.png",
+        "apple-touch-icon.png",
+        "favicon-32.png"
+      ],
+      "files": {
+        "icon-512.png": {
+          "name": "icon-512.png",
+          "blob": "e60b550e9adc8057c76ea15cbead6c50",
+          "size": 17919,
+          "type": "image/png"
+        },
+        "icon-maskable-512.png": {
+          "name": "icon-maskable-512.png",
+          "blob": "3463b7cea85b78aca0aa0d7f67a372cd",
+          "size": 7995,
+          "type": "image/png"
+        },
+        "icon-192.png": {
+          "name": "icon-192.png",
+          "blob": "2f7c62452965782e2f67a1cfaafcdca7",
+          "size": 6714,
+          "type": "image/png"
+        },
+        "apple-touch-icon.png": {
+          "name": "apple-touch-icon.png",
+          "blob": "9f1e9140858d8b58e838c2c5a7556927",
+          "size": 3383,
+          "type": "image/png"
+        },
+        "favicon-32.png": {
+          "name": "favicon-32.png",
+          "blob": "c209768011d38ac8ddb1d5233f55bfd3",
+          "size": 1157,
+          "type": "image/png"
+        }
+      }
+    },
+    "Icons": {
+      "name": "Icons",
+      "tile": "xs",
+      "order": [
+        "alert.svg",
+        "arrow.svg",
+        "book.svg",
+        "bulb.svg",
+        "cal.svg",
+        "camera.svg",
+        "chart.svg",
+        "check.svg",
+        "clock.svg",
+        "cloud.svg",
+        "code.svg",
+        "compass.svg",
+        "copy.svg",
+        "down.svg",
+        "download.svg",
+        "file.svg",
+        "flag.svg",
+        "gear.svg",
+        "heading.svg",
+        "help.svg",
+        "hist.svg",
+        "home.svg",
+        "image.svg",
+        "left.svg",
+        "link.svg",
+        "list.svg",
+        "lock.svg",
+        "logout.svg",
+        "mail.svg",
+        "moon.svg",
+        "more.svg",
+        "msg.svg",
+        "numlist.svg",
+        "pkey.svg",
+        "plus.svg",
+        "print.svg",
+        "quote.svg",
+        "right.svg",
+        "ruler.svg",
+        "search.svg",
+        "send.svg",
+        "slash.svg",
+        "star.svg",
+        "table.svg",
+        "tag.svg",
+        "text.svg",
+        "todo.svg",
+        "toggle.svg",
+        "trash.svg",
+        "trophy.svg",
+        "unlock.svg",
+        "up.svg",
+        "upload.svg",
+        "uplus.svg",
+        "user.svg",
+        "users.svg",
+        "wifioff.svg",
+        "wrench.svg",
+        "x.svg"
+      ],
+      "files": {
+        "alert.svg": {
+          "name": "alert.svg",
+          "blob": "44a11ff4a1a2b2b7f53e718793d8aa40",
+          "size": 260,
+          "type": "image/svg+xml"
+        },
+        "arrow.svg": {
+          "name": "arrow.svg",
+          "blob": "f38c456cdd04631a755c9fd6709b39ba",
+          "size": 223,
+          "type": "image/svg+xml"
+        },
+        "book.svg": {
+          "name": "book.svg",
+          "blob": "98db7157b96e6b1a273615709da48599",
+          "size": 293,
+          "type": "image/svg+xml"
+        },
+        "bulb.svg": {
+          "name": "bulb.svg",
+          "blob": "b8e367e9d77f630342183eb7c0fac2ef",
+          "size": 309,
+          "type": "image/svg+xml"
+        },
+        "cal.svg": {
+          "name": "cal.svg",
+          "blob": "232bd4205a6074152b3f6520a2fe80d2",
+          "size": 282,
+          "type": "image/svg+xml"
+        },
+        "camera.svg": {
+          "name": "camera.svg",
+          "blob": "3351b010e67df82631f6de263304c3b5",
+          "size": 267,
+          "type": "image/svg+xml"
+        },
+        "chart.svg": {
+          "name": "chart.svg",
+          "blob": "5c36c8349414115d9e9ae23989d25e7a",
+          "size": 252,
+          "type": "image/svg+xml"
+        },
+        "check.svg": {
+          "name": "check.svg",
+          "blob": "2722b2224a407b28dd882bf8071b5e4e",
+          "size": 262,
+          "type": "image/svg+xml"
+        },
+        "clock.svg": {
+          "name": "clock.svg",
+          "blob": "38212fd2a15e832fd868d4c17edba340",
+          "size": 252,
+          "type": "image/svg+xml"
+        },
+        "cloud.svg": {
+          "name": "cloud.svg",
+          "blob": "b19038ef59d62a106c8fab5d6a486c0a",
+          "size": 266,
+          "type": "image/svg+xml"
+        },
+        "code.svg": {
+          "name": "code.svg",
+          "blob": "0fbb5b346a44505102a11f23b656d133",
+          "size": 227,
+          "type": "image/svg+xml"
+        },
+        "compass.svg": {
+          "name": "compass.svg",
+          "blob": "677c34e4048eb09913d5ff6dce6da5f3",
+          "size": 263,
+          "type": "image/svg+xml"
+        },
+        "copy.svg": {
+          "name": "copy.svg",
+          "blob": "b10b2cd0944fa69bba0174e194c7dacd",
+          "size": 271,
+          "type": "image/svg+xml"
+        },
+        "down.svg": {
+          "name": "down.svg",
+          "blob": "0d0749f6d8c2309f7044921deed8c08a",
+          "size": 223,
+          "type": "image/svg+xml"
+        },
+        "download.svg": {
+          "name": "download.svg",
+          "blob": "279eeafe69b40097c187eec841d5a8b1",
+          "size": 231,
+          "type": "image/svg+xml"
+        },
+        "file.svg": {
+          "name": "file.svg",
+          "blob": "8c7893dffca930c18dcd179c0d4cae33",
+          "size": 245,
+          "type": "image/svg+xml"
+        },
+        "flag.svg": {
+          "name": "flag.svg",
+          "blob": "27df651617c76b76399c71235a48c3f4",
+          "size": 227,
+          "type": "image/svg+xml"
+        },
+        "gear.svg": {
+          "name": "gear.svg",
+          "blob": "f5453af0a8c09c0ec7bc9aed37b4cff0",
+          "size": 328,
+          "type": "image/svg+xml"
+        },
+        "heading.svg": {
+          "name": "heading.svg",
+          "blob": "196918ac56a7e8c0aba8d2ff37178780",
+          "size": 258,
+          "type": "image/svg+xml"
+        },
+        "help.svg": {
+          "name": "help.svg",
+          "blob": "53b2d78392a1827eb27bdcb23f2dc8da",
+          "size": 304,
+          "type": "image/svg+xml"
+        },
+        "hist.svg": {
+          "name": "hist.svg",
+          "blob": "7c5c1ef822813435fa44b91bd9c611a3",
+          "size": 260,
+          "type": "image/svg+xml"
+        },
+        "home.svg": {
+          "name": "home.svg",
+          "blob": "aaf5985071526d290d174c96fdb090f7",
+          "size": 254,
+          "type": "image/svg+xml"
+        },
+        "image.svg": {
+          "name": "image.svg",
+          "blob": "e8f84a9cf378210938d5b24d1fbc45f9",
+          "size": 319,
+          "type": "image/svg+xml"
+        },
+        "left.svg": {
+          "name": "left.svg",
+          "blob": "968641133feb5f4acb680cff5bfa0c90",
+          "size": 215,
+          "type": "image/svg+xml"
+        },
+        "link.svg": {
+          "name": "link.svg",
+          "blob": "784d7f75a39b010bf936c900ab643d2c",
+          "size": 235,
+          "type": "image/svg+xml"
+        },
+        "list.svg": {
+          "name": "list.svg",
+          "blob": "adbeac0bd186d64295be70c0e42be51b",
+          "size": 257,
+          "type": "image/svg+xml"
+        },
+        "lock.svg": {
+          "name": "lock.svg",
+          "blob": "ae8f53fa87dbe90d97f3b9890098013b",
+          "size": 287,
+          "type": "image/svg+xml"
+        },
+        "logout.svg": {
+          "name": "logout.svg",
+          "blob": "428a2e8517df17173aff80a20836e0dc",
+          "size": 237,
+          "type": "image/svg+xml"
+        },
+        "mail.svg": {
+          "name": "mail.svg",
+          "blob": "51902a842bea43bca055988ef7e0cfaa",
+          "size": 277,
+          "type": "image/svg+xml"
+        },
+        "moon.svg": {
+          "name": "moon.svg",
+          "blob": "f05d061e35c4ad49d3fcc48d19a2633d",
+          "size": 245,
+          "type": "image/svg+xml"
+        },
+        "more.svg": {
+          "name": "more.svg",
+          "blob": "eb37322f61c22eb6b16ff363fdaafe55",
+          "size": 248,
+          "type": "image/svg+xml"
+        },
+        "msg.svg": {
+          "name": "msg.svg",
+          "blob": "463f33a3c0efbbbcf8028e3e4b72ad64",
+          "size": 220,
+          "type": "image/svg+xml"
+        },
+        "numlist.svg": {
+          "name": "numlist.svg",
+          "blob": "a4941c7d0df9cf124191034818a92e1c",
+          "size": 278,
+          "type": "image/svg+xml"
+        },
+        "pkey.svg": {
+          "name": "pkey.svg",
+          "blob": "4422bb4be8c19016a66a67bb3b4c8e99",
+          "size": 268,
+          "type": "image/svg+xml"
+        },
+        "plus.svg": {
+          "name": "plus.svg",
+          "blob": "e7c4610ad2dc69e7020e2fad5d60cfab",
+          "size": 218,
+          "type": "image/svg+xml"
+        },
+        "print.svg": {
+          "name": "print.svg",
+          "blob": "a9fe4f117d9fe87fcfbf91fce9031300",
+          "size": 300,
+          "type": "image/svg+xml"
+        },
+        "quote.svg": {
+          "name": "quote.svg",
+          "blob": "83c8744db48cd354f03510cf6045b40a",
+          "size": 232,
+          "type": "image/svg+xml"
+        },
+        "right.svg": {
+          "name": "right.svg",
+          "blob": "2ce9eb0f6292608e564f93d90df10c3a",
+          "size": 214,
+          "type": "image/svg+xml"
+        },
+        "ruler.svg": {
+          "name": "ruler.svg",
+          "blob": "284ca290cd6bbdbf3b12135b27038d88",
+          "size": 269,
+          "type": "image/svg+xml"
+        },
+        "search.svg": {
+          "name": "search.svg",
+          "blob": "33eb0d3d68313d92660191b7d49f06f7",
+          "size": 255,
+          "type": "image/svg+xml"
+        },
+        "send.svg": {
+          "name": "send.svg",
+          "blob": "d3305822854f78ea598e4d76e2992ba1",
+          "size": 226,
+          "type": "image/svg+xml"
+        },
+        "slash.svg": {
+          "name": "slash.svg",
+          "blob": "15115e0f07dea37cc6eb659949a0f980",
+          "size": 212,
+          "type": "image/svg+xml"
+        },
+        "star.svg": {
+          "name": "star.svg",
+          "blob": "5fddac036f8968a5aecc83562ec6bb27",
+          "size": 272,
+          "type": "image/svg+xml"
+        },
+        "table.svg": {
+          "name": "table.svg",
+          "blob": "413dfa761268b2df346526281856c675",
+          "size": 293,
+          "type": "image/svg+xml"
+        },
+        "tag.svg": {
+          "name": "tag.svg",
+          "blob": "840ad4e562f550bccd93bc781e0cd48b",
+          "size": 263,
+          "type": "image/svg+xml"
+        },
+        "text.svg": {
+          "name": "text.svg",
+          "blob": "593ea1d14590d50d3316545bb7c39df2",
+          "size": 228,
+          "type": "image/svg+xml"
+        },
+        "todo.svg": {
+          "name": "todo.svg",
+          "blob": "afe677ee992a32f5111de21d3da6c0b2",
+          "size": 278,
+          "type": "image/svg+xml"
+        },
+        "toggle.svg": {
+          "name": "toggle.svg",
+          "blob": "8cfcfdd3ee42d1a568f01b167f311d65",
+          "size": 215,
+          "type": "image/svg+xml"
+        },
+        "trash.svg": {
+          "name": "trash.svg",
+          "blob": "f3d6c292a0e27949329d128f7145fce5",
+          "size": 252,
+          "type": "image/svg+xml"
+        },
+        "trophy.svg": {
+          "name": "trophy.svg",
+          "blob": "8d70aaaad3312abff14c30e94f1b3b61",
+          "size": 299,
+          "type": "image/svg+xml"
+        },
+        "unlock.svg": {
+          "name": "unlock.svg",
+          "blob": "fb2c58e060fc807a064827710763953c",
+          "size": 289,
+          "type": "image/svg+xml"
+        },
+        "up.svg": {
+          "name": "up.svg",
+          "blob": "cbafbe67190172c88f0607a7b77a3aa6",
+          "size": 223,
+          "type": "image/svg+xml"
+        },
+        "upload.svg": {
+          "name": "upload.svg",
+          "blob": "22c7ac0bd62a81ec3c5e9d6fbd0b4edf",
+          "size": 230,
+          "type": "image/svg+xml"
+        },
+        "uplus.svg": {
+          "name": "uplus.svg",
+          "blob": "2fc9daef65322d27915d29aa396b93ec",
+          "size": 282,
+          "type": "image/svg+xml"
+        },
+        "user.svg": {
+          "name": "user.svg",
+          "blob": "4d76f25ad7f07b9c6fcef0680364d28e",
+          "size": 260,
+          "type": "image/svg+xml"
+        },
+        "users.svg": {
+          "name": "users.svg",
+          "blob": "fab89170dcb3795c1b405926779e7bbf",
+          "size": 332,
+          "type": "image/svg+xml"
+        },
+        "wifioff.svg": {
+          "name": "wifioff.svg",
+          "blob": "27c63d27e76141c43715e58bf056f057",
+          "size": 348,
+          "type": "image/svg+xml"
+        },
+        "wrench.svg": {
+          "name": "wrench.svg",
+          "blob": "bd17a59f867a59b7efef40c7926d4700",
+          "size": 282,
+          "type": "image/svg+xml"
+        },
+        "x.svg": {
+          "name": "x.svg",
+          "blob": "e87e8929658c74c82137422badd8583b",
+          "size": 222,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-19T04:24:00Z",
+    "via": "GitHub · blackhawk12222/ridge-paper",
+    "note": "Extracted from index.html and revised: tokens with contrast fixes, 24 components, screen mockups, audit and handoff."
+  }
+}

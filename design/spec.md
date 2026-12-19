@@ -544,6 +544,8 @@ Accepted exception: input borders use `line` (below 3:1); fields are identified 
 
 Priority: **must** (inconsistency, accessibility or Kyle's phone flow), **should** (clear improvement), **nice**.
 
+Status: every **must** and **should** item (1–26) is applied in `index.html`. The **nice** items are not.
+
 | # | Change | Screen | Priority |
 |---|---|---|---|
 | 1 | Replace `body{--…}` / `body.dark{…}` with `design/tokens.css` (new values for `ink2`, `ink3`, `accent`, `red`, four light label colours, two dark label colours) | All | must |

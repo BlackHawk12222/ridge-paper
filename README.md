@@ -40,6 +40,7 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 
 - **Top bar:** just the notebook name, search, one **+ New** button (today's practice, add photo, blank page, templates), a small sync dot (green synced, amber saving, grey offline) and your avatar. Everything else lives in the **R menu**, now grouped into Notebook, Team and You.
 - **Home:** one main button (Start or Continue today's practice) plus Add photo, "Pick up where you left off", messages from Archer (hidden when there are none), jobs with a Mine / Team switch, a readiness ring for the next competition, and recent pages.
+- **iPhone photos:** HEIC/HEIF photos work in every browser. Safari opens them directly; elsewhere the app loads the heic-to converter (LGPL, from jsDelivr, pinned to 1.6.7) the first time one is added and turns it into a JPEG before upload. ProRAW (.dng) files get a message asking for a JPEG.
 - **Code coloring:** code blocks color keywords, strings, comments, numbers, function names and types for the language picked in the block's menu (Python, C++, C, Java, JavaScript/TypeScript, SQL, JSON, Shell, HTML, CSS). Plain text and Blocks / pseudocode stay uncolored. Printed code is colored too.
 - **Printed covers:** the Ridge art is the front cover of a printed notebook. Sections named Build, Experts, Ideation, Innovate, Program or Refinement print their cover art (in `covers/`) in place of the section's own first page. Other sections print as before.
 - **Pages:** empty properties stay tucked away behind "+ Add a property". Under each page an **Add section** row offers Problem, Design, Build, Test and Reflection, with the rest under More. Design is for figuring out how to build something: measurements, angles and sketches. On phones, a back button replaces the breadcrumb.
@@ -52,6 +53,12 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 - **Backspace** at the start of a heading, quote, to-do or bullet turns it back into text. **Tab / Shift+Tab** indent list items.
 - **Select and delete:** press Esc (or click ⋮⋮), then Backspace or Delete. Undo stays for 8 seconds.
 - **Side by side:** / then 2 columns or 3 columns, ⋮⋮ → Side by side with next block, or drag a block by ⋮⋮ onto the left or right edge of another block. Up to four columns; columns stack on phones and print side by side. Photos added together are placed side by side automatically.
+
+## Moving pages
+
+- **Drag a page tile** in a folder to put it somewhere else. On a phone, hold the tile until it lifts, then drag. Drop on the top or bottom edge (left or right edge in the grid) to place it before or after another page. Drop in the middle of a page to put it inside that page. Drop on the back button to move it up a level.
+- **Move…** in a tile's ••• menu or the page menu opens a picker: Move up, Move down, or tap any folder. A new page's notice has a **Move** button.
+- The order is saved for everyone and used in print. Each move can be undone from the notice.
 
 ## Data
 

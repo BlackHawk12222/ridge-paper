@@ -215,7 +215,7 @@ A notebook section card opens one top-level section or folder on the Notebook sc
 - Grid 40px icon box · title/subtitle · chevron. Padding `sp-4`, border `line`, radius `r-lg`.
 - Icon box: 40px, `soft` fill, `accent` icon 20px, radius `r-md`.
 - Title `t-md` 16/600 one line with ellipsis; subtitle `t-sm` `ink2`: "2 pages" (never "2 pages →").
-- Chevron `right` in `ink3` at the end. The card's ⋯ menu opens on right-click / long-press, not a visible button.
+- Chevron `right` in `ink3` at the end. The card's ⋯ shows on hover or keyboard focus with a mouse and always on touch; right-click opens the same menu. On touch, a long-press lifts the card to drag it to another section.
 - Hover: border `accent` and `sh-1`.
 - Locked: a `rp-lock` badge ("Locked") before the count; the icon turns `ink2`.
 - Desktop: grid, min 260px columns, gap 12. Phone: one column list, same card.
@@ -568,7 +568,7 @@ Status: every **must** and **should** item (1–26) is applied in `index.html`. 
 | 14 | Radii reduced to `r-xs`/`r-sm`/`r-md`/`r-lg`/`r-pill`; cards and dialogs 12 (dialogs were 14, hero 14, notebook cards 16) | All | should |
 | 15 | Type sizes snapped to the 8-step scale (13.5 → 14, 12.5 → 13, 11.5 → 12, 15 → 16, 10.5 → 12) | All | should |
 | 16 | Event ready counts what is done: "21 of 54 entries ready"; ring uses `success`, `warning` below 50% | Home | should |
-| 17 | Notebook section cards: grid card with 40px icon box, "38 pages", `right` chevron, lock badge; ⋯ moves to right-click / long-press | Notebook | should |
+| 17 | Notebook section cards: grid card with 40px icon box, "38 pages", `right` chevron, lock badge; ⋯ on hover/focus (always on touch) and right-click; long-press drags | Notebook | should |
 | 18 | Search result rows: path on its own line, small section pill in the snippet, `accent-soft` marks | Search | should |
 | 19 | Phone Home stacks cards (Jobs, Event ready, Messages, Recent) instead of the `.switcher` tabs | Home (phone) | should |
 | 20 | Dialogs: one head (title + `x`), footer only with an action, sheet on phones for every dialog including Team and Competition check | Dialogs | should |

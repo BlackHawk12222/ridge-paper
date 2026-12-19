@@ -345,12 +345,15 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px 18px;border-radius:
 .codebar{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 0 8px;font-size:var(--t-xs);color:var(--ink3)}
 .codebar select{padding:2px 4px;cursor:pointer;font-size:var(--t-xs);color:var(--ink3);border-radius:var(--r-xs)}.codebar select:hover{background:var(--hover)}
 .codebar button{font-size:var(--t-xs);padding:2px 6px;color:var(--ink3);opacity:0}.codebox:hover .codebar button{opacity:1}
+.codewrap{display:grid;position:relative}.codewrap>*{grid-area:1/1}.codeshade{margin:0;border:0;background:none;font:13.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;padding:6px 18px 14px;tab-size:4;white-space:pre;overflow:hidden;pointer-events:none;color:var(--ink);min-width:0}.codewrap textarea{color:transparent!important;caret-color:var(--ink);position:relative;min-width:0}.codewrap textarea::selection{background:rgba(35,131,226,.28);color:transparent}.codewrap textarea::placeholder{color:var(--ink3)}
+.tk-k{color:#a626a4}.tk-s{color:#50a14f}.tk-c{color:#a0a1a7;font-style:italic}.tk-n{color:#986801}.tk-f{color:#4078f2}.tk-b{color:#c18401}.tk-p{color:#e45649}
+body.dark .tk-k{color:#c678dd}body.dark .tk-s{color:#98c379}body.dark .tk-c{color:#7f848e}body.dark .tk-n{color:#d19a66}body.dark .tk-f{color:#61afef}body.dark .tk-b{color:#e5c07b}body.dark .tk-p{color:#e06c75}
 .codebox textarea{width:100%;border:0;outline:none;background:none;display:block;color:inherit;font:13.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;padding:6px 18px 14px;resize:none;tab-size:4;min-height:60px;overflow:auto;white-space:pre}
 /* notebook sections: pill + L bracket */
 #edit .bracket{position:relative;margin:14px 0 18px;padding:0 0 12px 22px;display:flow-root}
 #edit .bracket:before{content:"";position:absolute;left:6px;top:14px;bottom:0;width:180px;max-width:70%;border-left:2px solid var(--c,var(--gray));border-bottom:2px solid var(--c,var(--gray));border-bottom-left-radius:12px;pointer-events:none}
 #edit .bracket>.badge{display:inline-block;position:relative;z-index:1;margin:0 0 4px -22px;background:var(--c,var(--gray));color:var(--bg);padding:3px 14px;border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:600;line-height:18px;cursor:pointer;user-select:none;-webkit-user-select:none}
-#edit .badge[data-by]:after{content:'by ' attr(data-by);position:absolute;left:100%;top:4px;margin-left:8px;color:var(--ink3);font-size:var(--t-xs);font-weight:400;white-space:nowrap}
+
 #edit .bracket>.body{position:relative;z-index:1;min-height:26px}
 #edit .blockHover,#edit .sel{background:rgba(35,131,226,.12);border-radius:var(--r-xs);box-shadow:0 0 0 3px rgba(35,131,226,.12)}
 .target{box-shadow:0 -2px var(--accent)!important}
@@ -435,7 +438,7 @@ body,body.dark{background:#fff!important;color:#111;--ink3:#888}
 .pp .bracket{position:relative;margin:0 0 18px;padding:0 0 12px 18px;break-inside:avoid-page}
 .pp .bracket:before{content:"";position:absolute;left:5px;top:10px;bottom:0;width:160px;border-left:1.6px solid var(--c,#555);border-bottom:1.6px solid var(--c,#555);border-bottom-left-radius:9px}
 .pp .badge{display:inline-block;background:var(--c,#555);color:#fff;font-size:9.5px;font-weight:600;padding:3px 12px;border-radius:999px;margin-left:-18px;position:relative;z-index:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pp .badge[data-by]:after{content:"· " attr(data-by);font-weight:400;opacity:.9;margin-left:6px}
+
 .pp .body{position:relative;z-index:1}
 .pp .k-problem{--c:#c8102e}.pp .k-build{--c:#0b57d0}.pp .k-brainstorm{--c:#6b4a3a}.pp .k-solution{--c:#b0186f}.pp .k-test{--c:#c75a00}.pp .k-reflection{--c:#555}.pp .k-program{--c:#0f7a3d}.pp .k-cad{--c:#5b2fa0}.pp .k-research{--c:#8a6500}.pp .k-design{--c:#4a6e10}.pp .k-prototyping{--c:#0b57d0}.pp .k-drive{--c:#444}.pp .k-strategy{--c:#5b2fa0}
 .pp table{border-collapse:collapse;font-size:10.5px;margin-top:7px;width:auto;min-width:60%}
@@ -1340,12 +1343,40 @@ finally{go.disabled=false;go.textContent='Create account'}}
 return true}
 $('joinback').onclick=async()=>{$('joincard').hidden=true;$('signcard').hidden=false;if(!await resume())$('em').focus()}
 
+/* code coloring: a small tokenizer per language, shared by the editor overlay and print */
+const HL_END='(?![\\s\\S])'
+const HL_KW={
+py:'and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield self match case',
+c:'auto bool break case char class const constexpr continue default delete do double else enum explicit extern false float for friend goto if inline int long namespace new nullptr operator override private protected public return short signed sizeof static struct switch template this throw true try catch typedef typename union unsigned using virtual void volatile while uint8_t uint16_t uint32_t int8_t int16_t int32_t int64_t uint64_t size_t std string vector',
+java:'abstract boolean break byte case catch char class const continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws true false try void volatile while var String',
+js:'async await break case catch class const continue debugger default delete do else export extends false finally for from function if import in instanceof let new null of return static super switch this throw true try typeof undefined var void while yield type interface enum implements private public readonly as keyof number string boolean any unknown never',
+sql:'select from where insert into update delete create table drop alter join left right inner outer on and or not null as order by group having limit offset values set primary key foreign references index distinct count sum avg min max case when then else end is in like between union all',
+json:'true false null',
+sh:'if then else elif fi for while until do done case esac function in return export local echo cd ls cat grep sudo source exit',
+css:'',html:''}
+const HL_BUILTIN={py:'print len range int float str list dict set tuple bool abs min max sum round sorted enumerate zip map filter open input type isinstance super',c:'printf cout cin endl',java:'System',js:'console Math JSON Object Array Promise document window'}
+const HL_LANG={'Python':'py','C++':'c','C':'c','Java':'java','JavaScript':'js','TypeScript':'js','JSON':'json','SQL':'sql','Shell':'sh','CSS':'css','HTML':'html'}
+const hlCache={}
+function hlRule(k){if(hlCache[k])return hlCache[k]
+let cm={py:'#[^\\n]*',sh:'#[^\\n]*',sql:'--[^\\n]*',html:'<!--[\\s\\S]*?(?:-->|'+HL_END+')',json:'(?!)'}[k]||'//[^\\n]*|/\\*[\\s\\S]*?(?:\\*/|'+HL_END+')'
+let st=(k==='py'?'"""[\\s\\S]*?(?:"""|'+HL_END+')|\'\'\'[\\s\\S]*?(?:\'\'\'|'+HL_END+')|':'')+'"(?:\\\\.|[^"\\\\\\n])*"?|\'(?:\\\\.|[^\'\\\\\\n])*\'?'+(k==='js'||k==='sh'?'|`(?:\\\\.|[^`\\\\])*`?':'')
+let pp=k==='c'?'^[ \\t]*#[ \\t]*\\w+':'(?!)',tag=k==='html'?'</?[A-Za-z][\\w-]*|/?>':'(?!)'
+let kw=new Set(HL_KW[k].split(' ').filter(Boolean)),bi=new Set((HL_BUILTIN[k]||'').split(' ').filter(Boolean))
+return hlCache[k]={rx:new RegExp('(?<c>'+cm+')|(?<p>'+pp+')|(?<t>'+tag+')|(?<s>'+st+')|(?<n>\\b0[xX][\\da-fA-F]+\\b|\\b\\d[\\d_]*(?:\\.\\d+)?(?:[eE][+-]?\\d+)?[fFlLuU]*\\b)|(?<w>[A-Za-z_$][\\w$]*)','gm'),kw,bi,ci:k==='sql'}}
+function codeHl(text,lang){let k=HL_LANG[lang];if(!k)return esc(text);let r=hlRule(k),out='',at=0,span=(c,t)=>'<span class="tk-'+c+'">'+esc(t)+'</span>'
+for(let m of text.matchAll(r.rx)){let g=m.groups,t=m[0];if(!t)continue;out+=esc(text.slice(at,m.index));at=m.index+t.length
+if(g.c)out+=span('c',t);else if(g.p||g.t)out+=span('k',t);else if(g.s)out+=span(k==='json'&&/^\s*:/.test(text.slice(at))?'p':'s',t);else if(g.n)out+=span('n',t)
+else{let w=r.ci?t.toLowerCase():t;if(r.kw.has(w))out+=span('k',t);else if(r.bi.has(t))out+=span('b',t);else if(/^\s*\(/.test(text.slice(at)))out+=span('f',t);else if(k!=='sql'&&/^[A-Z][a-z]\w*$/.test(t))out+=span('b',t);else out+=esc(t)}}
+return out+esc(text.slice(at))}
 function codeBox(txt='',lang='Python'){
 let box=document.createElement('div'),bar=document.createElement('div'),sel=document.createElement('select'),area=document.createElement('textarea')
 box.className='codebox';box.contentEditable='false';bar.className='codebar';sel.setAttribute('aria-label','Code language')
 for(let v of ['Python','C++','C','JavaScript','TypeScript','Java','Blocks / pseudocode','JSON','SQL','HTML','CSS','Shell','Plain text'])sel.add(new Option(v,v))
 sel.value=lang;if(!sel.value)sel.value='Plain text';bar.append(sel)
 let b=btn(bar,'Copy',async()=>{try{await navigator.clipboard.writeText(area.value);b.textContent='Copied'}catch{area.select();b.textContent=document.execCommand('copy')?'Copied':'Select & copy'}setTimeout(()=>b.textContent='Copy',1500)})
+let wrap=document.createElement('div'),shade=document.createElement('pre');wrap.className='codewrap';shade.className='codeshade';shade.setAttribute('aria-hidden','true')
+function paint(){shade.innerHTML=codeHl(area.value,sel.value)+'\n';shade.scrollLeft=area.scrollLeft}
+area.addEventListener('scroll',()=>{shade.scrollLeft=area.scrollLeft});area.addEventListener('input',paint);sel.addEventListener('change',paint)
 area.value=txt;area.spellcheck=false;area.placeholder='Write or paste code…';area.setAttribute('aria-label','Code editor')
 function size(){area.style.height='auto';area.style.height=Math.min(620,area.scrollHeight+2)+'px'}
 area.oninput=e=>{e.stopPropagation();size();sync()};sel.onchange=e=>{e.stopPropagation();sync()}
@@ -1356,7 +1387,7 @@ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();afterBlock(box);r
 let a=area.selectionStart,z=area.selectionEnd
 if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();area.setRangeText('    ',a,z,'end');size();sync()}
 if(e.key==='Enter'){e.preventDefault();let l=area.value.slice(0,a).split('\n').pop();area.setRangeText('\n'+l.match(/^\s*/)[0]+(/[:{]\s*$/.test(l)?'    ':''),a,z,'end');size();sync()}}
-box.append(bar,area);requestAnimationFrame(size);return box
+wrap.append(shade,area);box.append(bar,wrap);paint();requestAnimationFrame(size);return box
 }
 function serializeBlocks(d){
 let originals=ed.querySelectorAll('.codebox')
@@ -1364,7 +1395,7 @@ d.querySelectorAll('.codebox').forEach((b,i)=>{let src=originals[i],pre=document
 d.querySelectorAll('.blockHover,.target,.sel,.dropa,.dropb,.dropl,.dropr,.born,.ticking').forEach(n=>n.classList.remove('blockHover','target','sel','dropa','dropb','dropl','dropr','born','ticking'));d.querySelectorAll('[class=""]').forEach(n=>n.removeAttribute('class'))
 }
 function initBlocks(){
-for(let pre of ed.querySelectorAll('pre'))pre.replaceWith(codeBox(pre.textContent,pre.dataset.lang||'Plain text'))
+for(let pre of ed.querySelectorAll('pre:not(.codeshade)'))pre.replaceWith(codeBox(pre.textContent,pre.dataset.lang||'Plain text'))
 for(let root of [ed,...ed.querySelectorAll('.body,details,.col')])for(let n of [...root.childNodes]){
 if(n.nodeType===3&&!n.textContent.trim()){n.remove();continue}
 if(n.nodeType===3||n.matches?.('a,b,i,span:not(.badge),code,strong,em,img')){let p=document.createElement('p');n.replaceWith(p);p.append(n)}
@@ -2031,7 +2062,7 @@ if(opt.cover)root.append(artPage('ridge','Team Ridge'))
 if(opt.toc&&list.length>1){let t=document.createElement('section');t.className='pp toc';let base=Math.min(...list.map(p=>chain(p).length))
 t.innerHTML='<h1>Contents</h1><ol>'+list.map(p=>{let d=Math.min(3,chain(p).length-base),top=d===0&&kids(p.id).some(x=>list.includes(x));return '<li class="d'+(top?0:Math.max(1,d))+'"><span>'+esc(p.name||'Untitled')+'</span><b>'+num.get(p.id)+'</b></li>'}).join('')+'</ol><p class=note>Numbers are entry numbers. Each printed page shows its entry number at the top.</p>';root.append(t)}
 for(let p of list){if(coverOf(p)){root.append(artPage(coverOf(p),p.name));continue}let s=document.createElement('section');s.className='pp';let k=document.createElement('div');k.className='pk';let top=topOf(p);k.textContent='Entry '+num.get(p.id)+(top&&top!==p?' · '+(top.name||''):'');let h=document.createElement('h1');h.textContent=p.name||'Untitled';let m=document.createElement('div');m.className='meta';let pr=p.props||{};m.textContent=[longDate(datedPage(p)?pageDate(p):null),pr.duration,(pr.attending||[]).join(', ')].filter(Boolean).join(' · ')
-let c=document.createElement('div');c.className='content';c.innerHTML=clean(p.html||'');arrange(c);c.querySelectorAll('details').forEach(d=>d.open=true);c.querySelectorAll('img[data-photo]').forEach(i=>{if(opt.photos!==false&&photos[i.dataset.photo])i.src=photos[i.dataset.photo];else i.remove()});if(opt.photos===false)c.querySelectorAll('p.cap').forEach(x=>x.remove());c.querySelectorAll('.bracket>.body').forEach(b=>{if(!b.textContent.trim()&&!b.querySelector('img,table'))b.innerHTML='<p>&nbsp;</p>'})
+let c=document.createElement('div');c.className='content';c.innerHTML=clean(p.html||'');arrange(c);c.querySelectorAll('details').forEach(d=>d.open=true);c.querySelectorAll('pre').forEach(x=>x.innerHTML=codeHl(x.textContent,x.dataset.lang||''));c.querySelectorAll('img[data-photo]').forEach(i=>{if(opt.photos!==false&&photos[i.dataset.photo])i.src=photos[i.dataset.photo];else i.remove()});if(opt.photos===false)c.querySelectorAll('p.cap').forEach(x=>x.remove());c.querySelectorAll('.bracket>.body').forEach(b=>{if(!b.textContent.trim()&&!b.querySelector('img,table'))b.innerHTML='<p>&nbsp;</p>'})
 if(list.length>1||opt.cover)s.append(k);s.append(h);if(m.textContent)s.append(m);s.append(c);root.append(s)};root.querySelectorAll(':scope>.pp:not(.art)').forEach(framePage)}
 function printDialog(start){dialog('Print or save as PDF');const lab=t=>modal.append(Object.assign(document.createElement('small'),{textContent:t}))
 let tops=kids('').filter(vis),dated=orderedPages().filter(p=>printable(p)&&datedPage(p)).map(pageDate).filter(Boolean).sort((a,b)=>a-b)

@@ -244,3 +244,8 @@ console.log('Photos: iPhone HEIC converted, RAW explained')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/function inHandleZone\(e\)/.test(html)&&/ed\.onmousemove=e=>\{if\(inHandleZone\(e\)\)return;handles\(blockOf\(e\.target\)\)\}/.test(html)&&/#edit \.cols\{gap:48px;align-items:flex-start\}/.test(html)&&/#edit \.col img\{width:100%;height:auto;max-height:none/.test(html)&&/body\.dragging #edit \.cols>\.col\{box-shadow/.test(html)&&!/\.cols:hover>\.col\{box-shadow/.test(html))
 console.log('Columns: reachable handles, full-width photos, quiet outlines')}
+
+// Page moving: drag tiles (long-press on phones) or Move… picker; order kept by position
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/kids=id=>db\.pages\.filter\(p=>p\.parent===id\)\.sort\(\(a,b\)=>\(a\.position\?\?999\)-\(b\.position\?\?999\)\)/.test(html)&&/function placePage\(/.test(html)&&/function openMove\(/.test(html)&&/tileDrag\(tile,q\)/.test(html)&&/'Move',\(\)=>openMove\(p\)\)/.test(html)&&/\.nbtile\.pghost\{position:fixed!important/.test(html))
+console.log('Pages: drag to reorder or nest, Move… picker, Move on new page')}

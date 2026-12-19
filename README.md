@@ -54,6 +54,12 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 - **Select and delete:** press Esc (or click ⋮⋮), then Backspace or Delete. Undo stays for 8 seconds.
 - **Side by side:** / then 2 columns or 3 columns, ⋮⋮ → Side by side with next block, or drag a block by ⋮⋮ onto the left or right edge of another block. Up to four columns; columns stack on phones and print side by side. Photos added together are placed side by side automatically.
 
+## Moving pages
+
+- **Drag a page tile** in a folder to put it somewhere else. On a phone, hold the tile until it lifts, then drag. Drop on the top or bottom edge (left or right edge in the grid) to place it before or after another page. Drop in the middle of a page to put it inside that page. Drop on the back button to move it up a level.
+- **Move…** in a tile's ••• menu or the page menu opens a picker: Move up, Move down, or tap any folder. A new page's notice has a **Move** button.
+- The order is saved for everyone and used in print. Each move can be undone from the notice.
+
 ## Data
 
 Everything lives in `ridge_pages.body` (no schema changes). Page bodies may carry `props`, `kind: "practice"`, `updated`, and `by` (member name of the last editor). Free-form team to-dos live in a hidden system page with id `ridge-todos` (`system: "todos"`, `todos: [...]`, each with an optional `due` date). Archer's messages live in `ridge-news` (`posts: [...]`), and each member's read receipts in `ridge-seen-<Name>`. Locks are `locked`, `lockedBy` and `lockedAt` on a page body. Page assignments also appear as to-dos.

@@ -305,7 +305,53 @@ dialog.pageChoices{position:fixed;inset:auto;margin:0;width:238px;max-height:90v
 .nbdir .nbtile .nbdots{width:38px;height:38px;place-content:center}
 .crumb .backFolder{padding-right:19px;max-width:40%}.crumb button{overflow:hidden}.crumb button span{min-width:0}
 .crumb button span:not(.of){padding-right:0;mask-image:none}
-}</style>
+}
+/* phase 1: locks, photos, messages, jobs */
+#lockbar{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:0 0 18px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+#lockbar[hidden]{display:none}#lockbar span{flex:1;min-width:0}#lockbar .ic{flex:none;color:var(--ink)}
+#lockbar button{flex:none;font-size:13px;padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+body.ro #handles{display:none!important}body.ro #edit{caret-color:transparent}body.ro #pagesnap{display:none}
+.props button.v:disabled{cursor:default;opacity:1;color:inherit}.props button.v.none:disabled{color:var(--ink3)}
+#toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;display:flex;gap:14px;align-items:center;background:#2f2f2d;color:#fff;padding:11px 15px;border-radius:11px;box-shadow:0 8px 28px #0004;font-size:13.5px;line-height:1.4;width:max-content;max-width:min(560px,calc(100vw - 24px))}
+#toast[hidden]{display:none}#toast button{color:#9cc9ff;font-weight:600;padding:3px 6px;flex:none}
+.msg{padding:9px 11px;border-radius:9px;margin:0 0 7px;background:var(--soft)}
+.msg.new{background:rgba(35,131,226,.09);box-shadow:inset 3px 0 var(--accent)}
+.msg .mt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:14px;color:var(--ink)}
+.msg .mm{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:var(--ink3);min-height:20px}
+.msg .rd{margin-left:auto;display:flex;align-items:center;gap:4px}.msg .rd .av{width:17px;height:17px;font-size:9.5px}
+.msg .got{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--accent);padding:3px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.msg .delmsg{padding:0 3px;color:var(--ink3);opacity:.7}
+.compose{margin-top:auto;border:1px solid var(--line);border-radius:9px;padding:6px 6px 6px 8px;flex-shrink:0}
+.compose textarea{width:100%;border:0;outline:0;resize:none;background:none;font:inherit;font-size:13.5px;color:var(--ink);padding:3px 2px;display:block}
+.crow{display:flex;gap:6px;align-items:center;margin-top:2px}.crow select{flex:1;min-width:0;font:inherit;font-size:12.5px;color:var(--ink2);background:var(--soft);border:0;border-radius:6px;padding:4px 6px}
+.sendmsg{background:var(--ink);color:var(--bg);border-radius:6px;padding:5px 11px;font-size:12.5px;font-weight:500;gap:5px}
+.due{font-size:11.5px;white-space:nowrap;padding:1px 7px;border-radius:5px;background:var(--soft);color:var(--ink2);margin-top:1px}
+.due.soon{background:#fbf3db;color:#946200}.due.late{background:#fdebec;color:var(--red);font-weight:600}
+body.dark .due.soon{background:#3a2f12;color:#f0c75e}body.dark .due.late{background:#3b1d1d;color:#ff8a80}
+.td .t[data-edit]{cursor:pointer}
+.addwrap .addtodo{padding-right:112px}
+.duein{position:absolute;right:0;top:8px;width:108px;font:inherit;font-size:12px;color:var(--ink3);background:transparent;border:0;border-radius:5px;padding:2px 4px}
+.duein:focus,.duein:valid{color:var(--ink);background:var(--soft)}
+.duein:not(:valid):not(:focus){width:30px;color:transparent;cursor:pointer}.duein::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.55}
+.addwrap:has(.duein:not(:valid):not(:focus)) .addtodo{padding-right:36px}
+.evchip.newmsg{cursor:pointer;margin-top:8px;background:#2383e2;color:#fff;border-color:#2383e2;font-weight:600}
+body.dark .evchip.newmsg{background:#2383e2;color:#fff;border-color:#2383e2}
+.box.flash{animation:flash 1.2s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 3px rgba(35,131,226,.45)}100%{box-shadow:0 0 0 3px transparent}}
+.snapb{padding:5px 9px;gap:6px;font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:6px}
+.snapb span{display:inline}@media(max-width:760px){.snapb span{display:none}.snapb{padding:6px 8px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+dialog .chips button{width:auto;max-width:100%;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog .chips button.on{border-color:var(--accent);background:rgba(35,131,226,.1);color:var(--ink)}
+dialog .chips button.add{color:var(--ink2);border-style:dashed}
+.snapbtns{display:flex;gap:8px;margin-top:18px}
+dialog .snapbtns button{flex:1;justify-content:center;padding:13px 10px;font-size:15px;font-weight:600;gap:8px;border-radius:10px;border:1px solid var(--line)}
+dialog .snapbtns button.primary{margin:0;border-color:var(--ink)}
+dialog .snapnote{font-size:12.5px;color:var(--ink3);margin:10px 2px 0}
+#edit p.cap,.pp p.cap{font-size:13px;color:var(--ink2);margin:-4px 0 14px}
+.nbtile .lk{position:absolute;top:19px;right:46px;color:var(--ink3)}.nbdir section .lk svg{background:none;padding:0;width:15px;height:15px;color:var(--ink3)}.nbtile{position:relative}
+.tab .lk{color:var(--ink3);flex:none;margin-left:-2px}
+#pagesnap{gap:5px;font-size:13px;color:var(--ink2);padding:4px 8px}
+</style>
 <body class=signedout>
 <div id=signin><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
 <form id=signform><label for=em>Email</label><input id=em type=email autocomplete=username required><label for=pw>Password</label><input id=pw type=password autocomplete=current-password required><button class=go id=go>Sign in</button></form>
@@ -316,13 +362,13 @@ dialog.pageChoices{position:fixed;inset:auto;margin:0;width:238px;max-height:90v
 <div class=top id=top>
 <button class=ws id=ws title="Workspace menu"><i>R</i><span>Ridge Paper</span></button>
 <div class=tabs id=tabs><button class=tab id=hometab title=Home></button><button class=tab id=nbtab title="Notebook sections"></button><button class="tab search" id=find></button><div id=pagetabs></div><button class="tab add" id=create title="New page"></button></div>
-<div class=r><span id=status></span><span class=avs id=avs title="Team assignments"></span><button id=cloud>Sign in</button><button class=nb id=practice></button></div>
+<div class=r><span id=status></span><span class=avs id=avs title="Team assignments"></span><button id=cloud>Sign in</button><button class="ib snapb" id=snap title="Add photos to the notebook"></button><button class=nb id=practice></button></div>
 </div>
 <main id=directory class=view></main><main id=home class=view></main>
 <main id=search class=view><div class=sbox><label class=sin><span id=qi></span><input id=q placeholder="Search notebook" autocomplete=off spellcheck=false aria-label="Search notebook"></label><div class=filters id=filters></div><div id=results></div></div></main>
-<main id=pageview class=view><div class=sub><div class=crumb id=crumb></div><div class=r><span id=edited></span><button class=ib id=star title=Favorite></button><button class=ib id=more title="Page options"></button></div></div>
-<article class=page><button id=icon title="Change page icon"></button><h1 id=title contenteditable=plaintext-only data-tip=Untitled></h1><div class=props id=props></div><hr><div id=sub></div><div id=edit contenteditable=true data-tip="Type '/' for commands"></div></article></main>
-<div id=handles contenteditable=false><button id=plus title="Click to add below"></button><button draggable=true id=grip title="Drag to move, click for options"></button></div><div id=popup hidden></div><dialog id=modal></dialog><div id=print></div>
+<main id=pageview class=view><div class=sub><div class=crumb id=crumb></div><div class=r><span id=edited></span><button class=ib id=pagesnap title="Add photos to this page"></button><button class=ib id=star title=Favorite></button><button class=ib id=more title="Page options"></button></div></div>
+<article class=page><div id=lockbar hidden role=note></div><button id=icon title="Change page icon"></button><h1 id=title contenteditable=plaintext-only data-tip=Untitled></h1><div class=props id=props></div><hr><div id=sub></div><div id=edit contenteditable=true data-tip="Type '/' for commands"></div></article></main>
+<div id=handles contenteditable=false><button id=plus title="Click to add below"></button><button draggable=true id=grip title="Drag to move, click for options"></button></div><div id=popup hidden></div><dialog id=modal></dialog><div id=toast hidden role=status aria-live=polite></div><div id=print></div>
 <script>
 const $=id=>document.getElementById(id)
 const P={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',file:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',print:'<path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',wrench:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4M12 8v4l3 2"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>',ruler:'<path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',table:'<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M3.5 15h17M10 4.5v15"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -376,7 +422,7 @@ function closeTab(id){let i=tabs.open.indexOf(id);if(i<0)return;tabs.open.splice
 function renderTabs(){let a=tabs.active;$('nbtab').classList.toggle('on',a==='notebook');$('hometab').classList.toggle('on',a==='home');$('hometab').querySelector('span').hidden=a!=='home';$('find').classList.toggle('on',a==='search')
 let box=$('pagetabs');box.replaceChildren()
 for(let id of tabs.open){let p=get(id);if(!vis(p))continue
-let b=document.createElement('button');b.dataset.pagechoice=id;b.className='tab'+(a===id?' on':'');b.innerHTML=ic(iconOf(p),15);let n=document.createElement('span');n.className='nm';n.textContent=p.name||'Untitled';b.append(n);b.title=p.name||'Untitled'
+let b=document.createElement('button');b.dataset.pagechoice=id;b.className='tab'+(a===id?' on':'');b.innerHTML=ic(iconOf(p),15);let n=document.createElement('span');n.className='nm';n.textContent=p.name||'Untitled';b.append(n);b.title=(p.name||'Untitled')+(lockOf(p)?' · locked':'');if(lockOf(p)){let k=document.createElement('span');k.className='lk';k.innerHTML=ic('lock',12);b.append(k)}
 if(presence[id]?.some(x=>x!==who)){let d=document.createElement('span');d.className='dotl';d.title='A teammate is here';b.append(d)}
 let x=document.createElement('span');x.className='x';x.innerHTML=ic('x',11,2);x.title='Close tab';x.onclick=e=>{e.stopPropagation();closeTab(id)};b.append(x);b.onclick=()=>show(id);box.append(b)
 if(a===id)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest',inline:'nearest'}))}}
@@ -388,10 +434,17 @@ function edited(){if(cur)$('edited').textContent='Edited '+rel(stamp(cur))+(cur.
 function openPage(p,inBook=false){cur=p;db.id=p.id;view='page';if(!inBook&&!tabs.open.includes(p.id))tabs.open.push(p.id);tabs.active=inBook?'notebook':p.id;document.body.dataset.view='page'
 theme();heading.textContent=p.name;ed.innerHTML=clean(p.html);decorate(p);$('icon').innerHTML=ic(iconOf(p),24,1.5)
 nav();storeTabs();$('handles').style.display='none';save();scrollTo(0,0);pop.hidden=true;modal.close();lastHtml=serial()}
-function add(parent){let p=page(crypto.randomUUID(),'','file',parent?.id||'');touch(p);db.pages.push(p);openPage(p);heading.focus()}
-function newPractice(){let d=new Date(),parent=db.pages.find(p=>vis(p)&&!p.parent&&/practice/i.test(p.name||''))
-let p=page(crypto.randomUUID(),'Practice · '+d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),'cal',parent?.id||'');p.kind='practice';p.props={date:iso(d),attending:[who]}
-p.html=['Problem','Build','Test','Reflection'].map(k=>'<div class="bracket k-'+colors[k]+'"><span class="badge" data-by="'+esc(who)+'">'+k+'</span><div class="body"><p><br></p></div></div>').join('');touch(p);db.pages.push(p);openPage(p);heading.focus();getSelection().selectAllChildren(heading)}
+function add(parent){if(parent&&!canEdit(parent)){toast('“'+(parent.name||'Untitled')+'” is locked. Only '+ADMIN+' can add pages there.');return}let p=page(crypto.randomUUID(),'','file',parent?.id||'');touch(p);db.pages.push(p);openPage(p);heading.focus()}
+function practiceHome(){let ps=db.pages.filter(p=>vis(p)&&isPractice(p)&&p.parent).sort((a,b)=>(pageDate(b)||0)-(pageDate(a)||0))
+for(let p of ps){let par=get(p.parent);if(vis(par)&&canEdit(par))return par.id}
+let b=db.pages.find(p=>vis(p)&&!p.parent&&/^build$/i.test((p.name||'').trim())&&canEdit(p));return b?.id||''}
+function todayPractice(){let t=iso(new Date());return db.pages.find(p=>vis(p)&&isPractice(p)&&canEdit(p)&&(d=>d&&iso(d)===t)(pageDate(p)))}
+function makePractice(open=true){let d=new Date(),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0')
+let p=page(crypto.randomUUID(),mm+'/'+dd+'/'+d.getFullYear()+' - ','cal',practiceHome());p.kind='practice';p.props={date:iso(d),attending:[who]}
+p.html=['Problem','Build','Test','Reflection'].map(k=>'<div class="bracket k-'+colors[k]+'"><span class="badge" data-by="'+esc(who)+'">'+k+'</span><div class="body"><p><br></p></div></div>').join('');touch(p);db.pages.push(p)
+if(open){openPage(p);heading.focus();let r=document.createRange();r.selectNodeContents(heading);r.collapse(false);getSelection().removeAllRanges();getSelection().addRange(r)}else save()
+return p}
+function newPractice(){let t=todayPractice();if(t){openPage(t);toast('Today’s practice page is already started, so it’s open now.');return}makePractice(true)}
 $('create').onclick=()=>add()
 $('practice').onclick=newPractice
 $('hometab').onclick=()=>show('home')
@@ -400,7 +453,7 @@ $('star').onclick=()=>{cur.fav=!cur.fav;nav();save()}
 heading.oninput=()=>{cur.name=heading.textContent;touch(cur);nav();save()}
 heading.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ed.focus()}}
 function serial(){let d=ed.cloneNode(true);serializeBlocks(d);d.querySelectorAll("img").forEach(i=>i.removeAttribute("src"));return clean(d.innerHTML)}
-function sync(){let h=serial();if(h!==lastHtml){lastHtml=h;touch(cur);edited()}cur.html=h;save()}
+function sync(){if(!canEdit(cur))return;let h=serial();if(h!==lastHtml){lastHtml=h;touch(cur);edited()}cur.html=h;save()}
 ed.oninput=e=>{if(!e.target.closest('.codebox'))sync()};ed.onchange=e=>{if(e.target.type!=='checkbox')return;e.target.toggleAttribute('checked',e.target.checked);sync()}
 ed.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
 function dialog(name){modal.replaceChildren();let h=document.createElement('b');h.textContent=name;modal.append(h);btn(modal,'',()=>modal.close(),'close').innerHTML=ic('x',14);if(!modal.open)modal.showModal()}
@@ -420,8 +473,13 @@ function place(){let b=pop._b;if(!b)return;let bar=b.bar;pop.style.maxHeight=Mat
 function clearSel(){ed.querySelectorAll('.sel').forEach(n=>n.classList.remove('sel'))}
 document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)){if(!pop.hidden&&!$('grip').contains(e.target))clearSel();pop.hidden=true}})
 document.onkeydown=e=>{if(e.key==='Escape'){pop.hidden=true;clearSel()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.body.classList.contains('signedout')){e.preventDefault();show('search')}}
-$('icon').onclick=()=>menu($('icon'),ICONS.map(s=>[s,()=>{cur.icon=s;touch(cur);openPage(cur)},{icon:s,iconOnly:true}]),true)
-$('more').onclick=()=>menu($('more'),[['New subpage',()=>add(cur)],['Move to…',()=>{dialog('Move page to');for(let p of [{id:'',name:'Notebook root'},...db.pages])if(!p.trash&&!p.system&&!chain(p).includes(cur))btn(modal,p.name||'Untitled',()=>{cur.parent=p.id;touch(cur);openPage(cur)})}],['Duplicate',()=>{let copy={...cur,id:crypto.randomUUID(),name:cur.name+' (copy)',fav:false};touch(copy);db.pages.push(copy);openPage(copy)}],['Export PDF',()=>exportPDF(false)],['Move to trash',()=>{let batch=Date.now(),gone=[];for(let p of db.pages)if(!p.trash&&chain(p).includes(cur)){p.trash=batch;gone.push(p.id)}save();tabs.open=tabs.open.filter(id=>!gone.includes(id));show(tabs.open.at(-1)||'home')}]])
+$('icon').onclick=()=>canEdit(cur)&&menu($('icon'),ICONS.map(s=>[s,()=>{cur.icon=s;touch(cur);openPage(cur)},{icon:s,iconOnly:true}]),true)
+$('more').onclick=()=>{let ok=canEdit(cur),items=[],stripLock=({locked,lockedBy,lockedAt,...x})=>x
+if(ok)items.push(['New subpage',()=>add(cur)],['Add photos',()=>snap(cur)],['Move to…',()=>{dialog('Move page to');for(let p of [{id:'',name:'Notebook root'},...db.pages])if(!p.trash&&!p.system&&!chain(p).includes(cur)&&(!p.id||canEdit(p)))btn(modal,p.name||'Untitled',()=>{cur.parent=p.id;touch(cur);openPage(cur)})}],['Duplicate',()=>{let copy={...stripLock(cur),id:crypto.randomUUID(),name:cur.name+' (copy)',fav:false};touch(copy);db.pages.push(copy);openPage(copy)}])
+items.push(['Export PDF',()=>exportPDF(false)])
+if(isAdmin()){let l=lockOf(cur);if(!l||l===cur)items.push([cur.locked?'Unlock page':'Lock page',()=>setLock(cur,!cur.locked)])}
+if(ok)items.push(['Move to trash',()=>{if(!isAdmin()&&db.pages.some(p=>!p.trash&&p.locked&&chain(p).includes(cur)))return toast('A page inside this one is locked. Ask '+ADMIN+' to move it.');let batch=Date.now(),gone=[];for(let p of db.pages)if(!p.trash&&chain(p).includes(cur)){p.trash=batch;gone.push(p.id)}save();tabs.open=tabs.open.filter(id=>!gone.includes(id));show(tabs.open.at(-1)||'home')}])
+menu($('more'),items)}
 function openSettings(){dialog('Ridge Paper');let t=themeChoice();modal.append(Object.assign(document.createElement('small'),{textContent:'Appearance'}))
 for(let [v,l] of [['system','Match system'],['light','Light'],['dark','Dark']]){let x=btn(modal,'',()=>{setTheme(v);openSettings()});x.innerHTML=t===v?ic('check',15):'<span style="width:15px"></span>';x.append(l)}
 modal.append(Object.assign(document.createElement('small'),{textContent:'Backup'}))
@@ -437,10 +495,10 @@ let note=document.createElement('p');note.textContent=session?'Signed in as '+wh
 $('ws').onclick=()=>menu($('ws'),[['My work',()=>board(false),{icon:'check',desc:'Your assignments'}],['Team assignments',()=>board(true),{icon:'users',desc:'Everyone\'s work'}],['Trash',openBin,{icon:'trash',desc:'Restore pages'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password'}],...((session||demo)&&who==='Archer'?[['Invite teammate',openInvite,{icon:'uplus',desc:'Send or copy a sign-up link'}]]:[]),[session?'Sync & account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?who+' · Supabase':'Team notebook'}]])
 function command(cmd,value){ed.focus();let s=getSelection();s.removeAllRanges();s.addRange(range);document.execCommand(cmd,false,value);sync()}
 pop.onmousedown=e=>e.preventDefault()
-ed.onmouseup=()=>{let s=getSelection();if(s.isCollapsed||!s.rangeCount)return;range=s.getRangeAt(0).cloneRange();menu(range,[['B',()=>command('bold')],['I',()=>command('italic')],['U',()=>command('underline')],['H2',()=>command('formatBlock','h2')],['List',()=>command('insertUnorderedList')],['Clear',()=>command('removeFormat')]],true);let [b,i,u]=pop.children;b.style.fontWeight=700;i.style.fontStyle='italic';u.style.textDecoration='underline'}
+ed.onmouseup=()=>{if(!canEdit(cur))return;let s=getSelection();if(s.isCollapsed||!s.rangeCount)return;range=s.getRangeAt(0).cloneRange();menu(range,[['B',()=>command('bold')],['I',()=>command('italic')],['U',()=>command('underline')],['H2',()=>command('formatBlock','h2')],['List',()=>command('insertUnorderedList')],['Clear',()=>command('removeFormat')]],true);let [b,i,u]=pop.children;b.style.fontWeight=700;i.style.fontStyle='italic';u.style.textDecoration='underline'}
 const testTable='<table><tbody><tr><th>Trial</th><th>Load</th><th>Result</th><th>Notes</th></tr><tr><td>1</td><td><br></td><td><br></td><td><br></td></tr><tr><td>2</td><td><br></td><td><br></td><td><br></td></tr><tr><td>3</td><td><br></td><td><br></td><td><br></td></tr></tbody></table><p><br></p>'
 ed.onkeydown=e=>{if(e.target?.closest('.codebox'))return;if(e.key!=='/'||e.ctrlKey||e.metaKey)return;e.preventDefault();range=getSelection().getRangeAt(0).cloneRange()
-menu(range,[...Object.keys(colors).map(k=>[k,()=>insertGroup(k),{group:'Notebook sections',dot:colors[k],desc:sectionInfo[k]}]),['Text',()=>command('formatBlock','p'),{group:'Blocks',icon:'text',desc:'Plain paragraph'}],['Heading 2',()=>command('formatBlock','h2'),{group:'Blocks',icon:'heading',desc:'Section heading'}],['Toggle heading 2',toggleHeading,{group:'Blocks',icon:'toggle',desc:'Collapsible heading'}],['Bulleted list',()=>command('insertUnorderedList'),{group:'Blocks',icon:'list',desc:'Simple list'}],['Numbered list',()=>command('insertOrderedList'),{group:'Blocks',icon:'numlist',desc:'Ordered steps'}],['To-do',()=>command('insertHTML','<p>'+check+' </p>'),{group:'Blocks',icon:'todo',desc:'Checkbox item'}],['Quote',()=>command('formatBlock','blockquote'),{group:'Blocks',icon:'quote',desc:'Call out a note'}],['Code',()=>insertCode(),{group:'Blocks',icon:'code',desc:'Program with a language',alias:'program python c++'}],['Test table',()=>command('insertHTML',testTable),{group:'Blocks',icon:'table',desc:'Trials, load, result',alias:'data'}],['Insert /',()=>command('insertText','/'),{group:'Blocks',icon:'slash',desc:'Type a slash'}]])
+menu(range,[...Object.keys(colors).map(k=>[k,()=>insertGroup(k),{group:'Notebook sections',dot:colors[k],desc:sectionInfo[k]}]),['Text',()=>command('formatBlock','p'),{group:'Blocks',icon:'text',desc:'Plain paragraph'}],['Heading 2',()=>command('formatBlock','h2'),{group:'Blocks',icon:'heading',desc:'Section heading'}],['Toggle heading 2',toggleHeading,{group:'Blocks',icon:'toggle',desc:'Collapsible heading'}],['Bulleted list',()=>command('insertUnorderedList'),{group:'Blocks',icon:'list',desc:'Simple list'}],['Numbered list',()=>command('insertOrderedList'),{group:'Blocks',icon:'numlist',desc:'Ordered steps'}],['To-do',()=>command('insertHTML','<p>'+check+' </p>'),{group:'Blocks',icon:'todo',desc:'Checkbox item'}],['Quote',()=>command('formatBlock','blockquote'),{group:'Blocks',icon:'quote',desc:'Call out a note'}],['Code',()=>insertCode(),{group:'Blocks',icon:'code',desc:'Program with a language',alias:'program python c++'}],['Photo',()=>insertPhotoHere(),{group:'Blocks',icon:'camera',desc:'Take or choose photos',alias:'image picture camera'}],['Test table',()=>command('insertHTML',testTable),{group:'Blocks',icon:'table',desc:'Trials, load, result',alias:'data'}],['Insert /',()=>command('insertText','/'),{group:'Blocks',icon:'slash',desc:'Type a slash'}]])
 pop.querySelector('button').focus({preventScroll:true})}
 function popButtons(){return [...pop.querySelectorAll('button')].filter(b=>!b.hidden)}
 function filterPop(q){let box=pop.querySelector('.q');box.hidden=!q;box.textContent='/'+q;for(let b of pop.querySelectorAll('button'))b.hidden=!!q&&!q.toLowerCase().split(/\s+/).every(w=>b.dataset.k?.includes(w));for(let g of pop.querySelectorAll('.g')){let n=g.nextElementSibling,any=false;while(n&&!n.matches('.g')){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any}let vis2=popButtons(),f=vis2.find(b=>q&&b.querySelector('b')?.textContent.toLowerCase().startsWith(q.toLowerCase()))||vis2[0];if(f)f.focus({preventScroll:true});pop.dataset.q=q;place()}
@@ -462,20 +520,20 @@ function clean(html){
  return t.innerHTML
 }
 function pick(label,options,val,fn){let s=document.createElement('select');s.setAttribute('aria-label',label);for(let v of options)s.add(new Option(v,v));s.value=val;s.onchange=()=>fn(s.value);modal.append(s);return s}
-function assign(p){dialog('Page assignment');let a=pick('Assignee',['Unassigned',...members],p.owner||'Unassigned',()=>{}),b=pick('Status',stages,p.stage||stages[0],()=>{}),i=document.createElement('input');i.placeholder='What needs to be done?';i.value=p.task||'';modal.append(i);btn(modal,'Save assignment',()=>{p.owner=a.value==='Unassigned'?'':a.value;p.stage=b.value;p.task=i.value;touch(p);openPage(p)},'primary')}
+function assign(p){dialog('Page assignment');let a=pick('Assignee',['Unassigned',...members],p.owner||'Unassigned',()=>{}),b=pick('Status',stages,p.stage||stages[0],()=>{}),i=document.createElement('input');i.placeholder='What needs to be done?';i.value=p.task||'';modal.append(i);modal.append(Object.assign(document.createElement('small'),{textContent:'Due date (optional)'}));let dd=document.createElement('input');dd.type='date';dd.value=p.due||'';modal.append(dd);btn(modal,'Save assignment',()=>{p.owner=a.value==='Unassigned'?'':a.value;p.stage=b.value;p.task=i.value;if(dd.value)p.due=dd.value;else delete p.due;touch(p);openPage(p)},'primary')}
 function board(all){dialog(all?'Team assignments':'My work');if(!all&&!session)pick('View as',members,who,v=>{db.who=who=v;save();board(false);if(view==='home')renderHome()})
 for(let name of all?members:[who]){let pages=db.pages.filter(p=>!p.trash&&!p.system&&p.owner===name);let h=document.createElement('small');h.textContent=name+' · '+pages.filter(p=>p.stage!=='Done').length+' open';modal.append(h)
-for(let p of pages)btn(modal,(p.stage||'To do')+'  ·  '+p.name+(p.task?' — '+p.task:''),()=>openPage(p))
+for(let p of pages)btn(modal,(p.stage||'To do')+'  ·  '+p.name+(p.task?' — '+p.task:'')+(p.due&&p.stage!=='Done'?'  ·  '+dueInfo({due:p.due}).label:''),()=>openPage(p))
 btn(modal,'+ Assign a page to '+name,()=>{dialog('Assign to '+name);let pages=db.pages.filter(p=>!p.trash&&!p.system),s=pick('Page',pages.map((p,i)=>i+1+' · '+(p.name||'Untitled')),'',()=>{});s.selectedIndex=pages.indexOf(cur);let i=document.createElement('input');i.placeholder='Task description';modal.append(i);btn(modal,'Assign',()=>{let p=pages[s.selectedIndex];p.owner=name;p.task=i.value;p.stage=stages[0];touch(p);openPage(p)},'primary')}).style.color='var(--ink2)'}}
 $('avs').onclick=()=>board(true)
 function decorate(p){arrange();if(!ed.querySelector('.codebox'))initBlocks();
 for(let i of ed.querySelectorAll('img[data-photo]')){i.loading='lazy';if(photos[i.dataset.photo])i.src=photos[i.dataset.photo];else if(session&&/^\d+$/.test(i.dataset.photo))loadPhoto(i)}
 renderProps(p);let s=$('sub');s.replaceChildren()
 for(let x of kids(p.id).filter(vis)){let b=btn(s,'',()=>{let book=tabs.active==='notebook';if(book)folderId=p.id;openPage(x,book)});b.title=x.name||'Untitled';b.innerHTML=ic(iconOf(x),17);let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t)}
-}
+applyLock(p)}
 /* page properties */
 function renderProps(p){let el=$('props'),pr=p.props||{};el.replaceChildren()
-function row(icon,label,fn,fill){let k=document.createElement('div');k.className='k';k.innerHTML=ic(icon,15);k.append(label);let v=document.createElement(fn instanceof URL?'a':'button');v.className='v';if(fn instanceof URL){v.href=fn.href;v.target='_blank';v.rel='noopener'}else v.onclick=fn;if(!fill(v)){v.classList.add('none');v.textContent='Empty'}el.append(k,v)}
+function row(icon,label,fn,fill){let k=document.createElement('div');k.className='k';k.innerHTML=ic(icon,15);k.append(label);let v=document.createElement(fn instanceof URL?'a':'button');v.className='v';if(fn instanceof URL){v.href=fn.href;v.target='_blank';v.rel='noopener'}else if(canEdit(p))v.onclick=fn;else v.disabled=true;if(!fill(v)){v.classList.add('none');v.textContent='Empty'}el.append(k,v)}
 row('cal','Date',()=>editProp(p,'date'),v=>{let d=pageDate(p);v.textContent=d?d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):p.source?'Imported Dec 17, 2026':'';return v.textContent})
 row('clock','Duration',()=>editProp(p,'duration'),v=>(v.textContent=pr.duration||''))
 row('users','Attending',()=>editAttending(p),v=>{let a=pr.attending||[];v.innerHTML=a.map(n=>av(n)+esc(n)).join(' ');return a.length})
@@ -515,13 +573,13 @@ for(let w of root.querySelectorAll('.bracket'))paint(w)
 function insertGroup(k){let n=blockOf(range.startContainer),w=wrap(k),b=w.lastChild;b.innerHTML='<p><br></p>'
 if(!n)range.insertNode(w);else if(n.matches('p,div:not(.bracket)')&&!n.textContent.trim()&&!n.querySelector('img'))n.replaceWith(w);else n.after(w)
 caret(b.firstChild);sync();handles(w)}
-ed.addEventListener('click',e=>{if(e.target.matches('.bracket>.badge')){let t=e.target;menu(t,Object.keys(colors).map(k=>[k,()=>{t.textContent=k;paint(t.parentNode);sync()},{dot:colors[k],desc:sectionInfo[k]}]))}})
+ed.addEventListener('click',e=>{if(e.target.matches('.bracket>.badge')&&canEdit(cur)){let t=e.target;menu(t,Object.keys(colors).map(k=>[k,()=>{t.textContent=k;paint(t.parentNode);sync()},{dot:colors[k],desc:sectionInfo[k]}]))}})
 ed.addEventListener('keydown',e=>{let n=getSelection().anchorNode;if(n?.nodeType===3)n=n.parentNode;let w=n?.closest('.bracket,details');if(w&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();let p=document.createElement('p');p.innerHTML='<br>';w.after(p);caret(p);sync()}})
 function payload(p){let {shut,fav,...body}=p;return JSON.stringify(body)}
 function queueCloud(){if(!session||busy)return;clearTimeout(timer);timer=setTimeout(runCloud,1800)}
 async function api(path,method='GET',body){
 let r=await fetch(config.url+path,{method,headers:{apikey:config.key,...(session?{Authorization:'Bearer '+session.access_token}:{}),'Content-Type':'application/json',Prefer:'return=representation'},body:body?JSON.stringify(body):undefined})
-if(!r.ok)throw Error(r.status===401?'Sign in again':'Supabase error '+r.status);return r.json()}
+if(!r.ok)throw Error(r.status===401?'Sign in again':'Supabase error '+(r.status===400&&/42501|locked/i.test(await r.clone().text().catch(()=>''))?403:r.status));return r.json()}
 const route='/rest/v1/ridge_pages'
 async function connect(url,key,email,password,existing){
 if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url)||!key.startsWith('sb_publishable_'))throw Error('Use a project URL and publishable key.')
@@ -602,7 +660,7 @@ refreshRemote(row.id,next)
 }
 for(let p of pending()){
 let v=versions[p.id],value=payload(p),data={body:JSON.parse(value),editor:session.user.id,revision:(v||0)+1}
-let row=(v?await api(route+'?id=eq.'+encodeURIComponent(p.id)+'&revision=eq.'+v,'PATCH',data):await api(route,'POST',{...data,id:p.id}))[0]
+let row;try{row=(v?await api(route+'?id=eq.'+encodeURIComponent(p.id)+'&revision=eq.'+v,'PATCH',data):await api(route,'POST',{...data,id:p.id}))[0]}catch(e){if(!/ 403$/.test(e.message))throw e;lockedOut(p,v);continue}
 if(!row){reconcile=true;throw Error('Change detected · retrying')};versions[p.id]=row.revision;base[p.id]=value
 }cacheCloud()
 }catch(e){reconcile=true;$('status').textContent='Sync paused · retrying';$('status').title=e.message}
@@ -612,7 +670,7 @@ setInterval(()=>{if(session&&!live&&!document.hidden){reconcile=true;runCloud()}
 document.addEventListener('visibilitychange',()=>{if(session&&!document.hidden){if(!live)reconcile=true;runCloud()}})
 const keyLocal=key
 const CFG={url:'https://qlrbfpwucvetevtdrcki.supabase.co',key:'sb_publishable_dVDYISTq3V4jGTWz-TsgkQ_cnGBmukZ'}
-function refreshRemote(id,next){if(cur?.id===id){cur=next;if(view==='page'){if(next.trash){tabs.open=tabs.open.filter(x=>x!==id);show('home')}else openPage(next);return}}
+function refreshRemote(id,next){if(id===NEWS&&!isAdmin()){let n=unread().length;if(n>(refreshRemote.un||0)&&view!=='home')toast('New message from '+ADMIN,'Read',()=>{show('home');focusMessages()});refreshRemote.un=n}if(cur?.id===id){cur=next;if(view==='page'){if(next.trash){tabs.open=tabs.open.filter(x=>x!==id);show('home')}else openPage(next);return}}
 if(next.trash&&tabs.open.includes(id))tabs.open=tabs.open.filter(x=>x!==id)
 nav();if(view==='page')decorate(cur);else if(view==='home')renderHome();else if(view==='search')renderResults();else if(view==='notebook')drawDirectory($('directory'),folderId)}
 $('cloud').onclick=()=>{
@@ -773,7 +831,7 @@ document.execCommand('defaultParagraphSeparator',false,'p')
 function blankBlock(){if(!ed.childNodes.length){let p=document.createElement('p');p.innerHTML='<br>';ed.append(p);return p}}
 ed.addEventListener('focus',()=>{let p=blankBlock();if(p){let s=getSelection();s.collapse(p,0);handles(p)}})
 ed.addEventListener('input',()=>{if(ed.firstChild?.nodeType===3){let n=ed.firstChild,p=document.createElement('p');n.replaceWith(p);p.append(n);getSelection().collapse(n,n.length);sync()}let n=blockOf(getSelection().anchorNode);if(n)handles(n)})
-ed.addEventListener('pointerdown',e=>{if(e.target===ed&&!ed.childNodes.length){e.preventDefault();ed.focus();blankBlock();getSelection().collapse(ed.firstChild,0);handles(ed.firstChild)}})
+ed.addEventListener('pointerdown',e=>{if(e.target===ed&&!ed.childNodes.length&&canEdit(cur)){e.preventDefault();ed.focus();blankBlock();getSelection().collapse(ed.firstChild,0);handles(ed.firstChild)}})
 ed.addEventListener('pointermove',e=>{if(e.target===ed&&ed.firstElementChild)handles(ed.lastElementChild)})
 
 /* notebook analysis: sections, checks, to-dos */
@@ -792,14 +850,15 @@ const TODO_ID='ridge-todos'
 let todoIndex=new Map(),checkList=[]
 function allTodos(){let out=[],seen=new Set()
 for(let s of db.pages.filter(p=>p.system==='todos'&&!p.trash))for(let t of s.todos||[])if(!seen.has(t.id)){seen.add(t.id);out.push({...t,store:s})}
-for(let p of db.pages)if(vis(p)&&p.owner)out.push({id:'a:'+p.id,text:p.task||p.name||'Untitled',owner:p.owner,done:p.stage==='Done',stage:p.stage||stages[0],page:p,at:stamp(p)})
+for(let p of db.pages)if(vis(p)&&p.owner)out.push({id:'a:'+p.id,text:p.task||p.name||'Untitled',owner:p.owner,done:p.stage==='Done',stage:p.stage||stages[0],page:p,at:stamp(p),due:p.due})
 todoIndex=new Map(out.map(t=>[t.id,t]));return out}
-function addTodo(text,owner){let s=get(TODO_ID);if(!s){s=page(TODO_ID,'Team to-dos','todo','');s.system='todos';s.todos=[];db.pages.push(s)}(s.todos??=[]).push({id:crypto.randomUUID(),text,owner,done:false,at:Date.now(),by:who});touch(s);save();renderHome()}
+function addTodo(text,owner,due){let s=get(TODO_ID);if(!s){s=page(TODO_ID,'Team to-dos','todo','');s.system='todos';s.todos=[];db.pages.push(s)}(s.todos??=[]).push({id:crypto.randomUUID(),text,owner,done:false,at:Date.now(),by:who,...(due?{due}:{})});touch(s);save();renderHome()}
 function toggleTodo(t){if(t.page){t.page.stage=t.done?stages[0]:'Done';touch(t.page)}else{let x=t.store.todos.find(y=>y.id===t.id);if(!x)return;x.done=!x.done;x.doneAt=Date.now();touch(t.store)}save();renderHome()}
 function removeTodo(t){if(t.page||!t.store)return;t.store.todos=t.store.todos.filter(y=>y.id!==t.id);touch(t.store);save();renderHome()}
-function todoRow(t,showOwner){return '<div class="td'+(t.done?' fin':'')+'"><button class="cb'+(t.done?' y':'')+'" data-todo="'+esc(t.id)+'" aria-label="'+(t.done?'Mark not done':'Mark done')+'"></button><span class=t'+(t.page?' data-open="'+esc(t.page.id)+'"':'')+'>'+esc(t.text)+'</span>'+(showOwner&&t.owner?av(t.owner):t.page&&!t.done?'<span class=w>'+esc(t.stage)+'</span>':'')+(t.page?'':'<button class=del data-del="'+esc(t.id)+'" title="Remove">'+ic('x',12)+'</button>')+'</div>'}
+function todoRow(t,showOwner){let d=dueInfo(t);return '<div class="td'+(t.done?' fin':'')+'"><button class="cb'+(t.done?' y':'')+'" data-todo="'+esc(t.id)+'" aria-label="'+(t.done?'Mark not done':'Mark done')+'"></button><span class=t'+(t.page?' data-open="'+esc(t.page.id)+'"':' data-edit="'+esc(t.id)+'" title="Edit job"')+'>'+esc(t.text)+'</span>'+(d?'<span class="due '+d.cls+'">'+esc(d.label)+'</span>':'')+(showOwner&&t.owner?av(t.owner):t.page&&!t.done&&!d?'<span class=w>'+esc(t.stage)+'</span>':'')+(t.page?'':'<button class=del data-del="'+esc(t.id)+'" title="Remove">'+ic('x',12)+'</button>')+'</div>'}
 function renderAvatars(){$('avs').innerHTML=members.map(av).join('')}
-let homePanel=0;function renderHome(){if(view!=='home')return;let now=new Date(),pages=db.pages.filter(vis),todos=allTodos()
+let homePanel=0,homeFirst=true;function renderHome(){if(view!=='home')return;let now=new Date(),pages=db.pages.filter(vis),todos=allTodos().sort(jobSort)
+let ps=posts(),seen=seenMap(who),un=unread();if(homeFirst){homeFirst=false;homePanel=un.length?0:isAdmin()?3:1}
 let mine=todos.filter(t=>t.owner===who),myOpen=mine.filter(t=>!t.done),myDone=mine.filter(t=>t.done).sort((a,b)=>(b.doneAt||b.at||0)-(a.doneAt||a.at||0)).slice(0,3)
 let teamOpen=todos.filter(t=>!t.done)
 checkList=checks();let flagged=new Set(checkList.flatMap(c=>c.pages.map(p=>p.id))).size
@@ -812,17 +871,17 @@ let evWhen=days>1?days+' days':days===1?'Tomorrow':endDays>=0?'Happening now':'C
 let evChip=ic('flag',13)+'<b>'+esc(EVENT.name)+'</b><span>'+esc(EVENT.when)+'<span class=pl> · '+esc(EVENT.place)+'</span> · '+esc(evWhen)+'</span>'
 let check='<div class=nbc><div class=lbl>'+ic('alert',13)+'Notebook check</div>'+(checkList.map((c,i)=>'<button class=chk data-check="'+i+'">'+ic(c.icon,14)+'<span class=grow>'+esc(c.pages.length===1?c.one(c.pages[0]):c.many(c.pages.length))+'</span><small>'+ic('arrow',13)+'</small></button>').join('')||'<div class=chk>'+ic('check',14)+'Every entry looks complete</div>')+'</div>'
 $('home').innerHTML='<div class=grid>'
-+'<section class=box style="grid-area:a"><h3 data-act=mine>'+ic('check',15)+'My to-dos <span>'+myOpen.length+' open</span></h3>'+([...myOpen,...myDone].map(t=>todoRow(t,false)).join('')||'<div class=empty>Nothing assigned to you yet.</div>')+'<div class=addwrap>'+ic('plus',14)+'<input class=addtodo data-owner=me placeholder="Add a to-do" aria-label="Add a to-do for yourself"></div></section>'
-+'<section class=box style="grid-area:b"><h3>'+ic('file',15)+'My pages <span>'+mp.length+'</span></h3>'+(mp.slice(0,8).map(p=>'<button class=pg data-open="'+esc(p.id)+'">'+ic(p.fav?'star':iconOf(p),15)+'<span class=n>'+esc(p.name||'Untitled')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>').join('')||'<div class=empty>Pages you edit, own or favorite show here.</div>')+'<button class=morel data-act=notebook>'+ic('book',14)+'Browse notebook · '+tops.length+' section'+(tops.length===1?'':'s')+'</button></section>'
-+'<section class=hero aria-label="Welcome"><canvas id=sky aria-hidden=true></canvas><div class=d>'+esc(now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Welcome back, '+esc(who)+'</h1><div class=evchip title="Next event">'+evChip+'</div>'
-+'<div class=hacts><button class=pri data-act=practice>'+ic('cal',14)+'New practice</button><button data-act=page>'+ic('plus',14)+'New page</button><button data-act=pdf>'+ic('print',14)+'Export PDF</button></div></section>'
++'<section class=box style="grid-area:a" id=msgbox><h3>'+ic('msg',15)+(isAdmin()?'Messages to the team':'From '+ADMIN)+' <span>'+(isAdmin()?ps.length+' sent':un.length?un.length+' new':ps.length?'All read':'')+'</span></h3>'+(ps.slice(0,6).map(m=>msgRow(m,seen)).join('')||'<div class=empty>'+(isAdmin()?'Post a note for the whole team, or pick one teammate.':'No messages from '+ADMIN+' yet.')+'</div>')+(isAdmin()?'<div class=compose><textarea class=msgin rows=2 placeholder="Message the team… (Enter to send)" aria-label="Message"></textarea><div class=crow><select class=msgto aria-label="Send to"><option value=all>To everyone</option>'+members.filter(n=>n!==ADMIN).map(n=>'<option value="'+n+'">To '+n+' only</option>').join('')+'</select><button class=sendmsg data-act=send>'+ic('send',13)+'Send</button></div></div>':un.length>1?'<button class=morel data-act=seenall>'+ic('check',14)+'Mark all as read</button>':'')+'</section>'
++'<section class=box style="grid-area:b"><h3 data-act=mine>'+ic('check',15)+'My jobs <span>'+myOpen.length+' open</span></h3>'+([...myOpen,...myDone].map(t=>todoRow(t,false)).join('')||'<div class=empty>Nothing assigned to you yet.</div>')+'<div class=addwrap>'+ic('plus',14)+'<input class=addtodo data-owner=me placeholder="Add a job for yourself" aria-label="Add a job for yourself"><input type=date class=duein required aria-label="Due date (optional)" title="Due date (optional)"></div></section>'
++'<section class=hero aria-label="Welcome"><canvas id=sky aria-hidden=true></canvas><div class=d>'+esc(now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Welcome back, '+esc(who)+'</h1><div class=evchip title="Next event">'+evChip+'</div>'+(un.length?'<button class="evchip newmsg" data-act=msgs>'+ic('msg',13)+un.length+' new message'+(un.length>1?'s':'')+' from '+ADMIN+'</button>':'')
++'<div class=hacts><button class=pri data-act=practice>'+ic('cal',14)+(todayPractice()?'Today’s practice':'New practice')+'</button><button data-act=snap>'+ic('camera',14)+'Add photo</button><button data-act=page>'+ic('plus',14)+'New page</button><button data-act=pdf>'+ic('print',14)+'Export PDF</button></div></section>'
 +'<section class=box style="grid-area:d"><h3>'+ic('hist',15)+'Recent changes <span>Everyone</span></h3>'+check+(recent.map(p=>{let by=p.by===who?'You':p.by;return '<button class=rc data-open="'+esc(p.id)+'">'+av(p.by||'·')+'<span class=w>'+(by?'<b>'+esc(by)+'</b> edited ':'')+'<b>'+esc(p.name||'Untitled')+'</b>'+(by?'':' was added')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>'}).join('')||'<div class=empty>No changes yet.</div>')+'</section>'
-+'<section class=box style="grid-area:e"><h3 data-act=team>'+ic('users',15)+'Team to-dos <span>'+teamOpen.length+' open</span></h3>'+(teamOpen.map(t=>todoRow(t,true)).join('')||'<div class=empty>No open team to-dos.</div>')+'<div class=addwrap>'+ic('plus',14)+'<input class=addtodo data-owner=team placeholder="Add a to-do, @name to assign" aria-label="Add a team to-do"></div></section>'
-+'<section class=box style="grid-area:f"><h3>'+ic('copy',15)+'Quick templates</h3>'+TEMPLATES.map((t,i)=>'<button class=tp data-tpl="'+i+'"><i>'+ic(t.icon,15)+'</i><span><b>'+esc(t.name)+'</b><small>'+esc(t.secs.join(' · '))+'</small></span>'+ic('right',14)+'</button>').join('')+'</section></div>'
++'<section class=box style="grid-area:e"><h3 data-act=team>'+ic('users',15)+'Team jobs <span>'+teamOpen.length+' open</span></h3>'+(teamOpen.map(t=>todoRow(t,true)).join('')||'<div class=empty>No open team jobs.</div>')+'<div class=addwrap>'+ic('plus',14)+'<input class=addtodo data-owner=team placeholder="'+(isAdmin()?'Assign: @Kyle wire the intake':'Add a team job, @name to assign')+'" aria-label="Add a team job"><input type=date class=duein required aria-label="Due date (optional)" title="Due date (optional)"></div></section>'
++'<section class=box style="grid-area:f"><h3>'+ic('file',15)+'Jump back in <span>'+mp.length+'</span></h3>'+(mp.slice(0,8).map(p=>'<button class=pg data-open="'+esc(p.id)+'">'+ic(p.fav?'star':lockOf(p)?'lock':iconOf(p),15)+'<span class=n>'+esc(p.name||'Untitled')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>').join('')||'<div class=empty>Pages you edit, own or favorite show here.</div>')+'<button class=morel data-act=notebook>'+ic('book',14)+'Browse notebook · '+tops.length+' section'+(tops.length===1?'':'s')+'</button></section></div>'
 let grid=$('home').querySelector('.grid'),boxes=[...grid.querySelectorAll('.box')],switcher=document.createElement('div')
 switcher.className='switcher';grid.append(switcher)
 function choose(i){homePanel=i;boxes.forEach((b,j)=>{b.classList.toggle('chosen',i===j);switcher.children[j].setAttribute('aria-pressed',String(i===j))})}
-;['My tasks','Pages','Recent','Team','Templates'].forEach((name,i)=>btn(switcher,name,()=>choose(i)))
+;['Messages','My jobs','Recent','Team','Pages'].forEach((name,i)=>btn(switcher,name,()=>choose(i)))
 choose(homePanel);drawSky()}
 const TEMPLATES=[{name:'Practice log',icon:'cal',secs:['Problem','Build','Test','Reflection']},{name:'Design iteration',icon:'bulb',secs:['Problem','Brainstorm','Solution'],home:/ideation|design|brainstorm/i},{name:'Test report',icon:'chart',secs:['Problem','Test','Reflection'],home:/test|optimi/i},{name:'Code notes',icon:'code',secs:['Program','Test','Reflection'],home:/program|code/i}]
 function makeTemplate(t){if(t.name==='Practice log')return newPractice()
@@ -844,10 +903,13 @@ function pageChoices(e,item,refresh,edit){
  const title=d.createElement('strong');title.textContent=q.name||'Untitled';m.append(title)
  function action(label,run){let b=d.createElement('button');b.textContent=label;b.onclick=()=>{close();if(vis(get(q.id)))run()};m.append(b);return b}
  action('Open page',()=>edit(q))
- action('Rename',()=>{let name=w.prompt('Page name',q.name||'');if(!name?.trim())return;q.name=name.trim();touch(q);if(cur===q)heading.textContent=q.name;save();nav();refresh()})
+ const ok=canEdit(q)
+ if(ok)action('Rename',()=>{let name=w.prompt('Page name',q.name||'');if(!name?.trim())return;q.name=name.trim();touch(q);if(cur===q)heading.textContent=q.name;save();nav();refresh()})
  action(q.fav?'Remove from favorites':'Add to favorites',()=>{q.fav=!q.fav;touch(q);save();nav();refresh()})
- action('Duplicate page',()=>{let copy=structuredClone(q);copy.id=crypto.randomUUID();copy.name=(q.name||'Untitled')+' (copy)';copy.fav=false;touch(copy);db.pages.push(copy);save();refresh()})
- action('Move to trash',()=>{let gone=db.pages.filter(x=>vis(x)&&chain(x).includes(q))
+ if(ok)action('Duplicate page',()=>{let copy=structuredClone(q);delete copy.locked;delete copy.lockedBy;delete copy.lockedAt;copy.id=crypto.randomUUID();copy.name=(q.name||'Untitled')+' (copy)';copy.fav=false;touch(copy);db.pages.push(copy);save();refresh()})
+ if(isAdmin()&&(!lockOf(q)||lockOf(q)===q))action(q.locked?'Unlock page':'Lock page',()=>{setLock(q,!q.locked);refresh()})
+ if(ok)action('Move to trash',()=>{let gone=db.pages.filter(x=>vis(x)&&chain(x).includes(q))
+ if(!isAdmin()&&gone.some(x=>x.locked))return toast('A page inside this one is locked. Ask '+ADMIN+' to move it.')
  if(!w.confirm('Move “'+(q.name||'Untitled')+'”'+(gone.length>1?' and '+(gone.length-1)+' nested pages':'')+' to Trash? You can restore them from the workspace menu.'))return
  let batch=Date.now();for(let x of gone){x.trash=batch;touch(x)}
  tabs.open=tabs.open.filter(id=>vis(get(id)))
@@ -895,9 +957,10 @@ function drawDirectory(host,id){
   tile.oncontextmenu=options
   let dots=node(tile,'button','•••',options);dots.className='nbdots';dots.title='Options for '+(q.name||'Untitled')
   card.title=q.name||'Untitled';node(card,'strong',card.title)
-  node(card,'small',n?n+(n===1?' page':' pages')+' →':'Open page →')
+  node(card,'small',(lockOf(q)?'Locked · ':'')+(n?n+(n===1?' page':' pages')+' →':'Open page →'))
+  if(q.locked){let lk=d.createElement('span');lk.className='lk';lk.title='Locked by '+(q.lockedBy||ADMIN);lk.innerHTML=ic('lock',14);tile.append(lk)}
  }
- if(!rows.length)node(box,'button','New page',()=>{add(p||root)}).className='nbnotes'
+ if(!rows.length&&canEdit(p||root))node(box,'button','New page',()=>{add(p||root)}).className='nbnotes'
 }
 /* home illustration: alpine day, night variant in dark mode */
 let skyObs=null
@@ -924,16 +987,132 @@ if(j>=3)for(let [x,y] of pts){let t=(.1+r()**2)*h*[0,0,0,.04,.105,.22][j]*(.23+M
 })
 if(!night&&c.clientWidth>520){g.strokeStyle='#284e71';g.lineWidth=2;for(let [x,y,l] of [[.13,.5,13],[.18,.46,9],[.215,.52,7],[.88,.47,9]]){g.beginPath();g.moveTo(x*w-l,y*h);g.quadraticCurveTo(x*w-3,y*h,x*w,y*h+5);g.quadraticCurveTo(x*w+3,y*h-3,x*w+l,y*h-3);g.stroke()}}
 }
-$('home').onclick=e=>{let t=e.target.closest('[data-open],[data-act],[data-todo],[data-del],[data-check],[data-tpl]');if(!t)return
+$('home').onclick=e=>{let t=e.target.closest('[data-open],[data-act],[data-todo],[data-del],[data-check],[data-tpl],[data-edit],[data-seen],[data-delmsg]');if(!t)return
+if(t.dataset.edit){let x=todoIndex.get(t.dataset.edit);if(x)editTodo(x);return}
+if(t.dataset.seen){markSeen([t.dataset.seen]);return}
+if(t.dataset.delmsg){if(confirm('Delete this message for everyone?'))deleteMessage(t.dataset.delmsg);return}
 if(t.dataset.todo){let x=todoIndex.get(t.dataset.todo);if(x)toggleTodo(x);return}
 if(t.dataset.del){let x=todoIndex.get(t.dataset.del);if(x)removeTodo(x);return}
 if(t.dataset.open){openPage(get(t.dataset.open));return}
 if(t.dataset.tpl){let x=TEMPLATES[+t.dataset.tpl];if(x)makeTemplate(x);return}
 if(t.dataset.check){let c=checkList[+t.dataset.check];if(!c)return;if(c.pages.length===1)return openPage(c.pages[0]);dialog(c.many(c.pages.length));for(let p of c.pages)btn(modal,p.name||'Untitled',()=>openPage(p));return}
-let a=t.dataset.act;if(a==='practice')newPractice();if(a==='page')add();if(a==='pdf')exportPDF(true);if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t)}
-$('home').onkeydown=e=>{let i=e.target;if(!i.matches('.addtodo')||e.key!=='Enter'||!i.value.trim())return;let text=i.value.trim(),owner=who,which=i.dataset.owner
+let a=t.dataset.act;if(a==='practice')newPractice();if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')exportPDF(true);if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t)}
+$('home').onkeydown=e=>{let i=e.target;if(i.matches('.msgin')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFromHome();return}if(!i.matches('.addtodo')||e.key!=='Enter'||!i.value.trim())return;let text=i.value.trim(),owner=who,which=i.dataset.owner,due=i.parentNode.querySelector('.duein')?.value||''
 if(which==='team'){let m=/@(\w+)/.exec(text),n=m&&members.find(x=>x.toLowerCase()===m[1].toLowerCase());owner=n||'';if(n)text=text.replace(m[0],'').replace(/\s+/g,' ').trim()}
-addTodo(text||i.value.trim(),owner);$('home').querySelector('.addtodo[data-owner='+which+']')?.focus()}
+addTodo(text||i.value.trim(),owner,due);$('home').querySelector('.addtodo[data-owner='+which+']')?.focus()}
+/* phase 1: page locks, photos from the phone, messages from Archer, jobs with due dates */
+P.lock='<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>'
+P.camera='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
+P.send='<path d="m4 12 16-8-6 16-2.5-6.5z"/>'
+const ADMIN='Archer',isAdmin=()=>who===ADMIN
+function lockOf(p){if(!p)return null;let c=chain(p);for(let i=c.length-1;i>=0;i--)if(c[i].locked)return c[i];return null}
+function canEdit(p){return !!p&&(isAdmin()||!lockOf(p))}
+function setLock(p,on){if(!isAdmin()||!p)return;if(on)Object.assign(p,{locked:true,lockedBy:who,lockedAt:Date.now()});else{delete p.locked;delete p.lockedBy;delete p.lockedAt}touch(p);save()
+toast(on?'Locked “'+(p.name||'Untitled')+'”. Teammates can read it, but can’t change it or add pages inside.':'Unlocked “'+(p.name||'Untitled')+'”. Everyone can edit it again.')
+if(cur===p&&view==='page')openPage(p,tabs.active==='notebook');else{nav();if(view==='notebook')drawDirectory($('directory'),folderId);if(view==='home')renderHome()}}
+function lockText(p){let l=lockOf(p);if(!l)return '';let n='“'+(l.name||'Untitled')+'”',by=l.lockedBy||ADMIN
+if(isAdmin())return l===p?'Locked. Teammates can read this page, but they can’t edit it or add pages inside it.':'Read only for teammates, because '+n+' is locked.'
+return l===p?'Locked by '+by+'. You can read this page, but only '+by+' can change it.':'Read only. '+by+' locked '+n+', which this page is part of.'}
+function applyLock(p){let ro=!canEdit(p),l=lockOf(p),bar=$('lockbar')
+ed.contentEditable=ro?'false':'true';heading.contentEditable=ro?'false':'plaintext-only';document.body.classList.toggle('ro',ro)
+for(let x of ed.querySelectorAll('textarea'))x.readOnly=ro;for(let x of ed.querySelectorAll('input[type=checkbox]'))x.disabled=ro
+bar.replaceChildren();bar.hidden=!l;if(!l)return
+bar.innerHTML=ic('lock',16);let s=document.createElement('span');s.textContent=lockText(p);bar.append(s)
+if(isAdmin())btn(bar,l===p?'Unlock':'Go to '+(l.name||'Untitled'),()=>l===p?setLock(p,false):openPage(l))}
+function lockedOut(p,v){let i=db.pages.indexOf(p);if(i<0)return
+if(p.system){if(v)db.pages[i]=JSON.parse(base[p.id]);else db.pages.splice(i,1);return}
+let {locked,lockedBy,lockedAt,...copy}=p;db.pages.push({...copy,id:crypto.randomUUID(),parent:'',name:(p.name||'Untitled')+' · saved copy (page was locked)'})
+if(v){let s=JSON.parse(base[p.id]);s.html=clean(s.html);s.shut=p.shut;s.fav=p.fav;db.pages[i]=s;refreshRemote(s.id,s)}else{db.pages.splice(i,1);if(cur===p)show('home')}
+toast('That page is locked by '+ADMIN+', so your change was kept as a separate copy.')}
+
+function toast(msg,label,fn){let t=$('toast');t.replaceChildren();let s=document.createElement('span');s.textContent=msg;t.append(s);if(label)btn(t,label,()=>{t.hidden=true;fn()});t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,label?8000:4500)}
+
+/* photos: resized on the device, uploaded in the background */
+const photoQueue=new Map()
+const newPhotoId=()=>String(Date.now())+String(Math.floor(Math.random()*1e4)).padStart(4,'0')
+async function shrink(file){let src=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>null)
+if(!src){let u=URL.createObjectURL(file);try{src=await new Promise((ok,no)=>{let i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}catch{throw Error('That file isn’t a photo this browser can open.')}}
+let W=src.naturalWidth||src.width,H=src.naturalHeight||src.height
+for(let [max,q] of [[1600,.82],[1600,.7],[1280,.68],[1024,.62],[800,.55]]){let k=Math.min(1,max/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));let g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height)
+let b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<=1000000)return b}
+throw Error('That photo is too large to add.')}
+async function flushPhotos(){if(!session||demo||flushPhotos.busy||!photoQueue.size)return;flushPhotos.busy=true
+try{for(let [id,blob] of [...photoQueue]){let r=await storageRequest(id,blob).catch(()=>null),txt=r&&!r.ok?await r.text().catch(()=>''):''
+if(r?.ok||/duplicate|already exists/i.test(txt)){photoQueue.delete(id);continue}
+$('status').textContent=r&&(r.status===403||/row-level|policy|unauthorized/i.test(txt))?'Photo upload blocked · tell '+ADMIN:'Photos waiting to upload';$('status').title=txt;return}
+$('status').textContent=pending().length?'Pending sync':'Saved'}
+finally{flushPhotos.busy=false;if(photoQueue.size){clearTimeout(flushPhotos.t);flushPhotos.t=setTimeout(flushPhotos,20000)}}}
+addEventListener('beforeunload',e=>{if(photoQueue.size){e.preventDefault();e.returnValue=''}})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)flushPhotos()})
+function pickFiles(camera){return new Promise(ok=>{let i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=!camera;if(camera)i.setAttribute('capture','environment');i.onchange=()=>ok([...i.files]);i.addEventListener('cancel',()=>ok([]));i.click()})}
+async function photosToHtml(files,cap){let out='',n=0;for(let f of files){let b=await shrink(f),id=newPhotoId();photos[id]=URL.createObjectURL(b);if(session&&!demo)photoQueue.set(id,b);out+='<img data-photo="'+id+'" alt="'+esc(cap||'Photo')+'">';n++}
+if(cap&&n)out+='<p class="cap">'+esc(cap)+'</p>';return out}
+function putInPage(p,where,html){let t=document.createElement('div');t.innerHTML=clean(p.html||'');arrange(t);let all=[...t.querySelectorAll('.bracket')],w=where.i>=0?all[where.i]:null
+if(!w){w=wrap(where.kind||'Build');t.append(w)}
+let body=w.querySelector(':scope>.body')||w,last=body.lastElementChild;if(last&&last.matches('p')&&!last.textContent.trim()&&!last.querySelector('img'))last.remove()
+body.insertAdjacentHTML('beforeend',html+'<p><br></p>');p.html=clean(t.innerHTML);touch(p);save()
+if(cur?.id===p.id&&view==='page')openPage(p,tabs.active==='notebook');else if(view==='home')renderHome()}
+async function insertPhotoHere(){if(!canEdit(cur))return;let r=range,files=await pickFiles(false);if(!files.length)return;$('status').textContent='Adding photos…'
+try{let tmp=document.createElement('div');tmp.innerHTML=await photosToHtml(files,'')+'<p><br></p>';let nodes=[...tmp.childNodes],n=r&&blockOf(r.startContainer)
+if(n&&n.matches('p')&&!n.textContent.trim()&&!n.querySelector('img'))n.replaceWith(...nodes);else if(n)n.after(...nodes);else ed.append(...nodes)
+for(let i of ed.querySelectorAll('img[data-photo]'))if(photos[i.dataset.photo]&&!i.getAttribute('src'))i.src=photos[i.dataset.photo]
+sync();flushPhotos()}catch(e){toast(e.message||'Could not add that photo.')}}
+function snap(pre){if(pre&&!canEdit(pre)){toast('“'+(pre.name||'Untitled')+'” is locked, so photos can’t be added to it.');pre=null}
+dialog('Add photos');const NEW='__new',lab=t=>modal.append(Object.assign(document.createElement('small'),{textContent:t}))
+let list=db.pages.filter(p=>vis(p)&&canEdit(p)&&isPractice(p)).sort((a,b)=>(pageDate(b)||0)-(pageDate(a)||0)).slice(0,30)
+if(pre&&!list.includes(pre))list.unshift(pre)
+let today=todayPractice(),start=pre||today
+lab('Which page')
+let sel=document.createElement('select');sel.setAttribute('aria-label','Page');if(!today)sel.add(new Option('＋ Start today’s practice ('+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})+')',NEW));for(let p of list)sel.add(new Option(p.name||'Untitled',p.id));sel.value=start?.id||NEW;modal.append(sel)
+lab('Which part of the page')
+let chips=document.createElement('div');chips.className='chips';modal.append(chips);let where={i:-1,kind:'Build'}
+function mark(){for(let b of chips.children)b.classList.toggle('on',where.i>=0?b.dataset.i===String(where.i):b.dataset.k===where.kind)}
+function draw(){chips.replaceChildren();let p=get(sel.value),secs=p?analyze(p).secs:[],kinds=secs.map(x=>x.k)
+where=p?{i:kinds.lastIndexOf('Build'),kind:'Build'}:{i:-1,kind:'Build'}
+secs.forEach((x,i)=>{let b=btn(chips,'',()=>{where={i};mark()});b.dataset.i=i;b.innerHTML='<i class="dot k-'+(colors[x.k]||'')+'"></i>';let txt=(x.body?.textContent||'').trim().replace(/\s+/g,' ').slice(0,28);b.append((x.k||'Section')+(txt?' · '+txt:''));b.title=(x.k||'')+(txt?': '+txt:'')})
+for(let k of p?['Build','Test','Problem','Solution']:['Build','Test','Problem']){let b=btn(chips,'',()=>{where={i:-1,kind:k};mark()},'add');b.dataset.k=k;b.innerHTML=ic('plus',13);b.append((p?'New ':'')+k)}
+mark()}
+sel.onchange=draw;draw()
+lab('Caption (optional)')
+let cap=document.createElement('input');cap.placeholder='What does it show? e.g. New intake roller, side view';modal.append(cap)
+let row=document.createElement('div');row.className='snapbtns';modal.append(row)
+let take=btn(row,'',()=>go(true),'primary'),choose=btn(row,'',()=>go(false))
+take.innerHTML=ic('camera',18)+'Take photo';choose.innerHTML=ic('image',18)+'Choose photos'
+let note=document.createElement('p');note.className='snapnote';note.textContent='Photos are shrunk on this device, then upload in the background. Keep this tab open until it says Saved.';modal.append(note)
+async function go(camera){let files=await pickFiles(camera);if(!files.length)return
+take.disabled=choose.disabled=true;note.textContent='Adding '+files.length+' photo'+(files.length>1?'s':'')+'…'
+try{let p=get(sel.value),w=where;if(!p){p=makePractice(false);if(w.i<0){let i=analyze(p).secs.map(x=>x.k).lastIndexOf(w.kind);if(i>=0)w={i}}}
+let html=await photosToHtml(files,cap.value.trim());putInPage(p,w,html);modal.close()
+toast('Added '+files.length+' photo'+(files.length>1?'s':'')+' to “'+(p.name||'Untitled')+'”',cur?.id===p.id&&view==='page'?'':'Open page',()=>openPage(p));flushPhotos()}
+catch(e){note.textContent=e.message||'Could not add that photo.';take.disabled=choose.disabled=false}}}
+
+/* messages from Archer, with read receipts */
+const NEWS='ridge-news',seenId=n=>'ridge-seen-'+n
+function posts(){return (get(NEWS)?.posts||[]).filter(m=>isAdmin()||m.to==='all'||m.to===who).sort((a,b)=>b.at-a.at)}
+function seenMap(n){return get(seenId(n))?.seen||{}}
+function unread(){if(isAdmin())return [];let s=seenMap(who);return posts().filter(m=>!s[m.id])}
+function markSeen(ids){if(!ids.length)return;let s=get(seenId(who));if(!s){s=page(seenId(who),'Read receipts · '+who,'msg','');s.system='seen';s.seen={};db.pages.push(s)}for(let id of ids)(s.seen??={})[id]=Date.now();touch(s);save();renderHome()}
+function sendFromHome(){if(!isAdmin())return;let box=$('home').querySelector('.msgin'),to=$('home').querySelector('.msgto')?.value||'all',text=box?.value.trim();if(!text)return box?.focus()
+let s=get(NEWS);if(!s){s=page(NEWS,'Messages from '+ADMIN,'msg','');s.system='news';s.posts=[];db.pages.push(s)}(s.posts??=[]).push({id:crypto.randomUUID(),text,to,at:Date.now(),by:who});touch(s);save();renderHome()
+toast(to==='all'?'Sent to everyone.':'Sent to '+to+'.');$('home').querySelector('.msgin')?.focus()}
+function deleteMessage(id){let s=get(NEWS);if(!s)return;s.posts=(s.posts||[]).filter(m=>m.id!==id);touch(s);save();renderHome()}
+function msgRow(m,seen){let readers=isAdmin()?members.filter(n=>n!==ADMIN&&(m.to==='all'||m.to===n)&&seenMap(n)[m.id]):[],fresh=!isAdmin()&&!seen[m.id]
+return '<div class="msg'+(fresh?' new':'')+'"><div class=mt>'+esc(m.text)+'</div><div class=mm><span>'+esc(rel(m.at))+(isAdmin()?' · '+(m.to==='all'?'everyone':'to '+esc(m.to)):m.to!=='all'?' · just for you':'')+'</span>'
++(isAdmin()?'<span class=rd title="Who has read it">'+(readers.length?'Read by '+readers.map(av).join(''):'Not read yet')+'</span><button class=delmsg data-delmsg="'+esc(m.id)+'" title="Delete message">'+ic('x',12)+'</button>':fresh?'<button class=got data-seen="'+esc(m.id)+'">Got it</button>':'')+'</div></div>'}
+function focusMessages(){let g=$('home').querySelector('.grid'),b=$('msgbox');if(!b)return;let i=[...g.querySelectorAll('.box')].indexOf(b);g.querySelector('.switcher')?.children[i]?.click();b.scrollIntoView({block:'nearest',behavior:'smooth'});b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}
+
+/* jobs: due dates, editing */
+function dueInfo(t){if(!t.due||t.done)return null;let d=Math.round((new Date(t.due+'T00:00')-day0(Date.now()))/864e5),day=new Date(t.due+'T12:00')
+let label=d<0?(d===-1?'1 day late':-d+' days late'):d===0?'Due today':d===1?'Tomorrow':d<7?day.toLocaleDateString('en-US',{weekday:'short'}):day.toLocaleDateString('en-US',{month:'short',day:'numeric'})
+return {d,label,cls:d<0?'late':d<=1?'soon':''}}
+function jobSort(a,b){return (!!a.done-!!b.done)||((a.due?0:1)-(b.due?0:1))||String(a.due||'').localeCompare(String(b.due||''))||(a.at||0)-(b.at||0)}
+function editTodo(t){if(t.page)return assign(t.page);let x=t.store?.todos?.find(y=>y.id===t.id);if(!x)return
+dialog('Edit job');let i=document.createElement('input');i.value=x.text;i.setAttribute('aria-label','Job');modal.append(i)
+modal.append(Object.assign(document.createElement('small'),{textContent:'Who'}));let o=pick('Who',['Anyone',...members],x.owner||'Anyone',()=>{})
+modal.append(Object.assign(document.createElement('small'),{textContent:'Due date (optional)'}));let dd=document.createElement('input');dd.type='date';dd.value=x.due||'';modal.append(dd)
+btn(modal,'Save',()=>{x.text=i.value.trim()||x.text;x.owner=o.value==='Anyone'?'':o.value;if(dd.value)x.due=dd.value;else delete x.due;touch(t.store);save();modal.close();renderHome()},'primary')
+btn(modal,'Delete job',()=>{removeTodo(t);modal.close()},'secondary').style.color='var(--red)'}
+function pageMenu(anchor){menu(anchor,[['Blank page',()=>add(),{icon:'file',desc:'Start from nothing'}],...TEMPLATES.map(x=>[x.name,()=>makeTemplate(x),{icon:x.icon,desc:x.secs.join(' · ')}])])}
 /* search */
 let sq={k:'All',by:'Anyone',when:'Any date'}
 function renderSearch(){let f=$('filters');f.replaceChildren();$('qi').innerHTML=ic('search',18)
@@ -975,7 +1154,7 @@ addEventListener('beforeprint',()=>{if(!printing)renderPrint(view==='page'&&cur?
 
 /* start */
 theme();renderAvatars()
-$('hometab').innerHTML=ic('home',15)+'<span>Home</span>';$('nbtab').innerHTML=ic('book',15)+'<span>Notebook</span>';$('find').innerHTML=ic('search',15)+'<span>Search notebook</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K')+'</kbd>';$('create').innerHTML=ic('plus',15);$('practice').innerHTML=ic('cal',14)+'<span>New practice</span>';$('more').innerHTML=ic('more',16)
+$('hometab').innerHTML=ic('home',15)+'<span>Home</span>';$('nbtab').innerHTML=ic('book',15)+'<span>Notebook</span>';$('find').innerHTML=ic('search',15)+'<span>Search notebook</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K')+'</kbd>';$('create').innerHTML=ic('plus',15);$('practice').innerHTML=ic('cal',14)+'<span>New practice</span>';$('snap').innerHTML=ic('camera',15)+'<span>Add photo</span>';$('snap').onclick=()=>snap(view==='page'&&cur?cur:null);$('pagesnap').innerHTML=ic('camera',15)+'<span>Photo</span>';$('pagesnap').onclick=()=>snap(cur);$('more').innerHTML=ic('more',16)
 cur=get(db.id)||db.pages.find(vis)||db.pages[0]
 async function boot(){if(demo){try{let d=await (await fetch('demo/ridge-demo.json',{cache:'no-store'})).json();let now=Date.now(),pages=d.pages.map(({updatedAgoMin:u,createdAgoDays:c,...p})=>({...p,html:clean(p.html),date:now-(c??30)*864e5,...(u!=null?{updated:now-u*6e4}:{})}));db={pages,id:pages.find(vis).id,who:d.who||'Archer'};who=db.who;cur=get(db.id);tabs=d.tabs||tabs;tabs.open=tabs.open.filter(id=>vis(get(id)));$('cloud').textContent='Demo';document.body.classList.remove('signedout');show(tabs.active||'home');save()}catch(e){$('signerr').textContent='Demo data could not load.'}return}
 loadTabs();if(await handleAuthLink())return;$('em').focus()}

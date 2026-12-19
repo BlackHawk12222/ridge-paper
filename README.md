@@ -12,9 +12,18 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 - Appearance follows the system light/dark setting; override it in Settings.
 - Export PDF on Home prints the whole notebook; the page menu prints the current page.
 
+## Team workflow (Phase 1)
+
+- **Sign in → Home.** Home says hello, then shows what matters for you: new messages from Archer (a blue "new messages" chip appears in the welcome card), your jobs with due dates, team jobs, recent changes, and pages to jump back into. On a phone the panels are tabs under the welcome card.
+- **Photos from a phone.** Tap the camera button (top bar, the welcome card's Add photo, or Photo on any page). Pick the page (today's practice is preselected; if there isn't one yet, "Start today's practice" creates it), pick the part of the page (for example the last Build section, or a new Build/Test/Problem/Solution section), add an optional caption, then Take photo or Choose photos. Photos are shrunk to a JPEG under 1 MB on the phone and upload in the background; keep the tab open until the status says Saved. In the editor, type `/photo` to drop photos at the cursor.
+- **Locks (Archer only).** Page menu (•••) or right-click → Lock page. A locked page and every page inside it become read only for teammates: a banner explains it, editing, renaming, moving, trashing and adding subpages are off, and the notebook shows a lock on the section. The database enforces the same rule (supabase/phase1.sql), so an old tab cannot get around it; a blocked edit is kept as a separate "saved copy" page instead of being lost.
+- **Messages (Archer only).** Write in "Messages to the team" on Home, choose everyone or one teammate, press Enter. Teammates see it at the top of Home and tap Got it; Archer sees who has read each message.
+- **Jobs.** Add a job with the + line in My jobs or Team jobs; in Team jobs `@Kyle` assigns it, and the calendar icon sets an optional due date. Late jobs turn red, today/tomorrow turn yellow. Click a job to edit, reassign or delete it. Page assignments (the Assigned property) also take a due date.
+- **New practice** opens today's practice if it already exists; otherwise it creates `MM/DD/YYYY - ` in the section where the latest practices live, with the cursor ready for the day's goals.
+
 ## Data
 
-Everything lives in `ridge_pages.body` (no schema changes). Page bodies may carry `props`, `kind: "practice"`, `updated`, and `by` (member name of the last editor). Free-form team to-dos live in a hidden system page with id `ridge-todos` (`system: "todos"`, `todos: [...]`). Page assignments also appear as to-dos.
+Everything lives in `ridge_pages.body` (no schema changes). Page bodies may carry `props`, `kind: "practice"`, `updated`, and `by` (member name of the last editor). Free-form team to-dos live in a hidden system page with id `ridge-todos` (`system: "todos"`, `todos: [...]`, each with an optional `due` date). Archer's messages live in `ridge-news` (`posts: [...]`), and each member's read receipts in `ridge-seen-<Name>`. Locks are `locked`, `lockedBy` and `lockedAt` on a page body. Page assignments also appear as to-dos.
 
 ## Demo mode
 
@@ -22,7 +31,7 @@ On localhost only, `index.html?demo=1` loads `demo/ridge-demo.json` and never wr
 
 ## Team access
 
-The browser uses a Supabase publishable key. No private notebook export belongs in this repository. The schema in supabase/schema.sql has already been applied to the RIDGE project. Only run it once on a fresh database. Update the project URL and publishable key in both clients when switching projects.
+The browser uses a Supabase publishable key. No private notebook export belongs in this repository. The schema in supabase/schema.sql and the Phase 1 rules in supabase/phase1.sql have already been applied to the RIDGE project. On a fresh database run schema.sql once, then phase1.sql. Update the project URL and publishable key in both clients when switching projects.
 
 Every account must exist in Supabase Auth and have a row in ridge_members (its UUID and approved first name). Archer adds teammates from the app (see Invites below); an administrator can still create accounts by hand in the dashboard. No shared password is needed.
 

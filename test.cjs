@@ -52,3 +52,27 @@ assert(/name !== 'Archer'\) return reply\(403/.test(ts)&&/inviteUserByEmail/.tes
 assert(!/sb_secret_|eyJhbGci/.test(ts))
 console.log('ridge-invite: Archer-only, input rules, CORS origins')
 }}
+
+// Phase 1: lock inheritance, edit rights, due-date labels, server guard
+{
+const pick=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b))
+const make=new Function('who','db',
+ "const get=id=>db.pages.find(p=>p.id===id);function chain(p){let a=[];while(p&&!a.includes(p)){a.unshift(p);p=get(p.parent)}return a}const day0=d=>{let x=new Date(d);x.setHours(0,0,0,0);return x}\n"+
+ pick("const ADMIN='Archer'","function setLock(")+pick('function dueInfo(','function editTodo(')+';return {lockOf,canEdit,dueInfo,jobSort,get}')
+const db={pages:[{id:'s',parent:'',locked:true},{id:'c',parent:'s'},{id:'g',parent:'c'},{id:'o',parent:''}]}
+const kyle=make('Kyle',db),archer=make('Archer',db)
+assert.equal(kyle.lockOf(kyle.get('g')).id,'s')
+assert.equal(kyle.canEdit(kyle.get('g')),false)
+assert.equal(kyle.canEdit(kyle.get('o')),true)
+assert.equal(archer.canEdit(archer.get('g')),true)
+const iso=n=>{let d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+assert.equal(kyle.dueInfo({due:iso(0)}).label,'Due today')
+assert.equal(kyle.dueInfo({due:iso(-2)}).cls,'late')
+assert.equal(kyle.dueInfo({due:iso(1)}).label,'Tomorrow')
+assert.equal(kyle.dueInfo({due:iso(-1),done:true}),null)
+assert.deepEqual([{id:1},{id:2,due:iso(3)},{id:3,due:iso(-1)},{id:4,done:true,due:iso(-5)}].sort(kyle.jobSort).map(x=>x.id),[3,2,1,4])
+const sql=require('node:fs').readFileSync('supabase/phase1.sql','utf8')
+assert(/create trigger ridge_guard before insert or update or delete/.test(sql)&&/ridge_is_locked\(old\.id\)/.test(sql)&&/ridge_upload/.test(sql)&&/drop policy if exists ridge_seed/.test(sql))
+assert(/i\.setAttribute\('capture','environment'\)/.test(src)&&/image\/jpeg/.test(src))
+console.log('Phase 1: locks inherit to subpages, Archer-only, due dates, server guard')
+}

@@ -409,7 +409,7 @@ dialog.team,dialog.comp{max-width:560px;width:calc(100vw - 24px)}
 .tst{font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
 .tst.joined{background:rgba(15,123,108,.12);color:#0f7b6c}.tst.invited{background:#fbf3db;color:#946200}.tst.none{background:#fdebec;color:var(--red)}
 body.dark .tst.joined{color:#5fd0be}body.dark .tst.invited{background:#3a2f12;color:#f0c75e}body.dark .tst.none{background:#3b1d1d;color:#ff8a80}
-dialog .trow button.tinv{width:auto;flex:none;margin:0;gap:6px;font-size:13px;padding:6px 11px;border:1px solid var(--line);border-radius:7px}
+dialog .trow button.tbig{width:100%;justify-content:center;gap:9px;font-size:15.5px;font-weight:600;padding:13px 16px;margin:16px 0 4px;border-radius:10px;background:var(--ink);color:var(--bg)}.tbig:hover{opacity:.92}.tlinkbtn{display:block;width:auto;margin:6px auto 0;padding:4px 8px;font-size:12.5px;color:var(--ink3);background:none}.tlinkbtn:hover{color:var(--ink);text-decoration:underline;background:none}.tinv{width:auto;flex:none;margin:0;gap:6px;font-size:13px;padding:6px 11px;border:1px solid var(--line);border-radius:7px}
 dialog .trow button.tinv.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tfoot{font-size:12.5px;color:var(--ink3);margin:10px 2px 0}
 .cev{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:9px;padding:10px 12px;margin:12px 0 4px;font-size:13.5px;color:var(--ink2)}.cev b{color:var(--ink)}.cev .cdays{margin-left:auto;font-weight:600;color:var(--ink);white-space:nowrap}
@@ -1381,15 +1381,26 @@ function teamState(n){let r=team?.find(x=>x.name===n),edits=db.pages.filter(p=>p
 if(n===who||r?.joined)return {k:'joined',text:last?'Active '+ago(last):'Joined'}
 if(!team)return {k:'unknown',text:'Status unavailable'}
 if(r)return {k:'invited',text:'Invited'+(r.invited_at?' '+ago(Date.parse(r.invited_at)):'')+' · hasn’t joined'}
-return {k:'none',text:'Not invited yet'}}
+return {k:'none',text:'Not joined yet'}}
+let inviteCache=''
+async function inviteUrl(fresh){try{let code=demo?'d'.repeat(64):await api('/rest/v1/rpc/ridge_invite_code','POST',{fresh:!!fresh});if(!/^[0-9a-f]{64}$/.test(code||''))return '';return inviteCache=location.origin+location.pathname+'#join='+code}catch{return ''}}
+async function copyInvite(b){let label=b.lastChild,done=t=>{label.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>label.textContent='Copy invite link',2600)}
+let ok=false
+// copy right inside the tap (Safari needs that); fetch the code first only if it isn't ready yet
+if(inviteCache){try{await navigator.clipboard.writeText(inviteCache);ok=true}catch{}}
+else if(window.ClipboardItem&&navigator.clipboard?.write){try{await navigator.clipboard.write([new ClipboardItem({'text/plain':inviteUrl().then(u=>{if(!u)throw Error('no link');return new Blob([u],{type:'text/plain'})})})]);ok=true}catch{}}
+if(!ok&&!inviteCache)await inviteUrl()
+if(!ok&&inviteCache){try{await navigator.clipboard.writeText(inviteCache);ok=true}catch{}}
+if(ok)done(demo?'Copied (demo link)':'Copied! Text it to one teammate.')
+else if(inviteCache){modal.close();openInvite()}else done('Could not get the link. Try again.')}
 function openTeam(){dialog('Team');modal.classList.add('team')
 let list=document.createElement('div');list.className='tlist';modal.append(list)
+let big=btn(modal,'',()=>copyInvite(big),'primary tbig');big.hidden=true;let reset=btn(modal,'Make a new link',async()=>{reset.disabled=true;let u=await inviteUrl(true);reset.disabled=false;if(u){big.lastChild.textContent='New link ready · tap to copy'}},'tlinkbtn');reset.hidden=true
 let foot=document.createElement('p');foot.className='tfoot';modal.append(foot)
 function draw(){list.replaceChildren();for(let n of members){let st=teamState(n),row=document.createElement('div');row.className='trow';row.innerHTML=av(n)+'<div class=tn><span class=tnm>'+esc(n)+(n===who?' <span class=you>(you)</span>':'')+'</span><span class=trl>'+esc(ROLE_NAME[ROLES[n]]||'')+'</span></div><span class="tst '+st.k+'">'+esc(st.text)+'</span>'
-if(isAdmin()&&TEAMMATES.includes(n)&&(st.k==='none'||st.k==='invited'||st.k==='unknown')){let b=btn(row,st.k==='invited'?'New link':'Invite',()=>openInvite(n),st.k==='none'?'tinv pri':'tinv');b.prepend(document.createRange().createContextualFragment(ic(st.k==='invited'?'link':'uplus',14)))}
 list.append(row)}
-let waiting=TEAMMATES.filter(n=>teamState(n).k!=='joined')
-foot.textContent=isAdmin()?(waiting.length?'Copy the invite link and text it to one teammate. They pick their name and make their own account. The link changes after each use.':'Everyone has joined.'):'Ask '+ADMIN+' if a teammate is missing.'}
+let waiting=TEAMMATES.filter(n=>teamState(n).k!=='joined');big.hidden=reset.hidden=!(isAdmin()&&waiting.length);if(!big.hidden&&!big.dataset.ready){big.dataset.ready=1;big.innerHTML=ic('copy',18)+'<span>Copy invite link</span>';inviteUrl()}
+foot.textContent=isAdmin()?(waiting.length?'Text the link to one teammate. They pick their name and make their own account. The link changes after each use, so copy it again for the next person.':'Everyone has joined.'):'Ask '+ADMIN+' if a teammate is missing.'}
 draw();loadTeam().then(()=>{if(modal.open&&modal.classList.contains('team'))draw()})}
 /* competition check */
 function parseHours(v){let s=String(v||'').toLowerCase().trim();if(!s)return 0;let m=/^(\d+):(\d{2})$/.exec(s);if(m)return +m[1]+m[2]/60

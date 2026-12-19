@@ -212,5 +212,6 @@ assert(!/sb_secret_|eyJhbGci/.test(ts))
 assert(/revoke all on table public\.ridge_invite from public, anon, authenticated/.test(sql)&&/name = 'Archer'/.test(sql)&&/grant execute on function public\.ridge_invite_check\(text\) to anon/.test(sql)&&!/grant execute on function public\.ridge_invite_code\(boolean\) to anon/.test(sql))
 assert(/async function handleJoin\(\)/.test(html)&&/if\(await handleJoin\(\)\)return;if\(await handleAuthLink\(\)\)return;/.test(html)&&/#join=\(\[0-9a-f\]\{64\}\)/.test(html)&&/history\.replaceState\(null,'',location\.pathname\);let code=m\[1\]/.test(html))
 assert(/id=joincard hidden/.test(html)&&/rpc\/ridge_invite_code','POST',\{fresh:!!f\}/.test(html)&&/functions\/v1\/ridge-join/.test(html)&&!/functions\/v1\/ridge-invite/.test(html))
-console.log('ridge-join: one-use invite link, own email and password')
+assert(/primary tbig/.test(html)&&/async function copyInvite\(b\)/.test(html)&&/new ClipboardItem/.test(html)&&!/openInvite\(n\)/.test(html)&&/text:'Not joined yet'/.test(html))
+console.log('ridge-join: one-use invite link, own email and password, one big Team button')
 }

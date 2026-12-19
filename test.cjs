@@ -239,3 +239,8 @@ console.log('Code coloring: editor overlay, dark mode and print')
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/const HEIC_LIB='https:\/\/cdn\.jsdelivr\.net\/npm\/heic-to@1\.6\.7\/dist\/heic-to\.js'/.test(html)&&/if\(!src&&await isHeicFile\(file\)\)src=await heicBitmap\(file\)/.test(html)&&/ftyp\(heic\|heix\|hevc\|hevx\|heim\|heis\|mif1\|msf1\)/.test(html)&&/i\.accept='image\/\*,\.heic,\.heif'/.test(html))
 console.log('Photos: iPhone HEIC converted, RAW explained')}
+
+// Columns: handles reachable, photos fill, outlines only while dragging
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function inHandleZone\(e\)/.test(html)&&/ed\.onmousemove=e=>\{if\(inHandleZone\(e\)\)return;handles\(blockOf\(e\.target\)\)\}/.test(html)&&/#edit \.cols\{gap:48px;align-items:flex-start\}/.test(html)&&/#edit \.col img\{width:100%;height:auto;max-height:none/.test(html)&&/body\.dragging #edit \.cols>\.col\{box-shadow/.test(html)&&!/\.cols:hover>\.col\{box-shadow/.test(html))
+console.log('Columns: reachable handles, full-width photos, quiet outlines')}

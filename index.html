@@ -556,10 +556,10 @@ dialog button.primary,dialog button.secondary{min-height:40px;border-radius:9px}
 /* phase 6: blocks */
 #edit .cols,#print .pp .cols{display:flex;gap:24px;margin:8px 0}
 #edit .col,#print .pp .col{flex:1 1 0;min-width:0}
-#edit .col>:first-child{margin-top:0}#edit .col img{max-height:340px;margin:4px 0}
-body:not(.ro) #edit .cols:hover>.col{box-shadow:0 0 0 1px var(--line);border-radius:6px}
+#edit .col>:first-child{margin-top:0}#edit .cols{gap:48px;align-items:flex-start}#edit .col img{width:100%;height:auto;max-height:none;margin:4px 0;border-radius:6px}#edit .col p.cap{text-align:center}
+body.dragging #edit .cols>.col{box-shadow:0 0 0 1px var(--line);border-radius:6px}
 #edit .dropl{box-shadow:-3px 0 0 var(--accent)!important}#edit .dropr{box-shadow:3px 0 0 var(--accent)!important}
-#print .pp .cols{gap:14px;break-inside:avoid}#print .pp .col img{max-width:100%}
+#print .pp .cols{gap:14px;break-inside:avoid}#print .pp .col img{width:100%;max-width:100%;height:auto;max-height:none}
 @media(max-width:600px){#edit .cols{flex-direction:column;gap:0}}
 #edit{padding-bottom:36px}
 #edit p[data-ph]{position:relative}#edit p[data-ph]::before{content:'Type / for blocks';position:absolute;left:0;top:3px;color:var(--ink3);pointer-events:none;white-space:nowrap}
@@ -833,13 +833,14 @@ function toggleHeading(){let n=blockOf(range.startContainer);if(n&&!n.matches('p
 ed.addEventListener('toggle',()=>sync(),true)
 ed.addEventListener('keydown',e=>{let n=getSelection().anchorNode;if(n?.nodeType===3)n=n.parentNode;if(e.key==='Enter'&&n?.closest('summary')){e.preventDefault();let d=n.closest('details');d.open=true;if(!d.children[1])d.append(document.createElement('p'));caret(d.children[1])}})
 function handles(n){if(!n||drag)return;block=n;let r=n.getBoundingClientRect(),h=$('handles');h.style.display='flex';h.style.left=Math.max(0,r.left+scrollX-(n.matches('.bracket')?50:48))+'px';h.style.top=(r.top+scrollY+(n.matches('h2,summary,details')?6:2))+'px'}
-ed.onmousemove=e=>handles(blockOf(e.target));ed.onkeyup=()=>handles(blockOf(getSelection().anchorNode))
+function inHandleZone(e){if(!block||!block.isConnected||$('handles').style.display!=='flex')return false;let r=block.getBoundingClientRect(),h=$('handles').getBoundingClientRect();return e.clientX>=h.left-14&&e.clientX<=r.left+10&&e.clientY>=Math.min(h.top,r.top)-12&&e.clientY<=Math.max(h.bottom,r.top+28)+12}
+ed.onmousemove=e=>{if(inHandleZone(e))return;handles(blockOf(e.target))};ed.onkeyup=()=>handles(blockOf(getSelection().anchorNode))
 ed.onpointerup=e=>{if(e.target.closest('a')?.href){let url=e.target.closest('a').href,p=db.pages.find(p=>p.source&&url.endsWith(p.source));if(p)openPage(p);else window.open(url,'_blank','noopener')}else handles(blockOf(e.target))}
 $('plus').innerHTML=ic('plus',16);$('grip').innerHTML=GRIP
-$('grip').ondragstart=e=>{drag=block;e.dataTransfer.setData('text/plain','block')}
+$('grip').ondragstart=e=>{document.body.classList.add('dragging');drag=block;e.dataTransfer.setData('text/plain','block')}
 function clearDrag(){ed.querySelectorAll('.target,.dropa,.dropb,.dropl,.dropr').forEach(n=>n.classList.remove('target','dropa','dropb','dropl','dropr'))}
 ed.ondragover=e=>{e.preventDefault();clearDrag();if(!drag)return;let n=blockOf(e.target);if(!n||drag.contains(n))return;let r=n.getBoundingClientRect(),edge=Math.min(90,r.width*.22);n.classList.add(e.clientX<r.left+edge?'dropl':e.clientX>r.right-edge?'dropr':e.clientY>r.top+r.height/2?'dropb':'dropa')}
-$('grip').ondragend=()=>{drag=null;clearDrag();handles(block)}
+$('grip').ondragend=()=>{document.body.classList.remove('dragging');drag=null;clearDrag();handles(block)}
 window.addEventListener('scroll',()=>{if(!pop.hidden&&!pop.classList.contains('rich')&&Math.abs(scrollY-(pop.y0||0))>40)pop.hidden=true},{passive:true})
 function wrap(k){let n=document.createElement('div');n.className='bracket';let tag=document.createElement('span');tag.className='badge';tag.contentEditable='false';tag.dataset.by=who;tag.textContent=k;let body=document.createElement('div');body.className='body';n.append(tag,body);paint(n);return n}
 function paint(w){let tag=w.querySelector(':scope>.badge');if(!tag)return;tag.contentEditable='false';tag.removeAttribute('style');let k=tag.textContent.trim();w.className='bracket'+(colors[k]?' k-'+colors[k]:'')+(w.classList.contains('sel')?' sel':'')}

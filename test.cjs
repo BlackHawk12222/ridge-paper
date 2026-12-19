@@ -186,7 +186,8 @@ const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
 assert(/const COVERS=\{build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement'/.test(src)&&/if\(opt\.cover\)root\.append\(artPage\('ridge'/.test(src)&&/if\(coverOf\(p\)\)\{root\.append\(artPage\(coverOf\(p\),p\.name\)\);continue\}/.test(src))
 assert(/@page art\{margin:0\}/.test(html)&&/#print \.pp\.art img\{[^}]*max-height:none\}/.test(html)&&/i\.decode\(\)\.catch/.test(src))
 for(const f of ['ridge','build','experts','ideation','innovate','program','refinement'])assert(fs.existsSync(require('path').join(__dirname,'covers',f+'.png')),f)
-console.log('Print: section cover art and Ridge front cover')
+assert(/@page\{size:letter;margin:0\}@supports \(page:auto\)\{@page\{size:letter;margin:\.6in/.test(html)&&/function framePage\(sec\)/.test(src)&&/forEach\(framePage\)/.test(src)&&/table\.ppframe>thead \.pgsp\{height:\.6in\}/.test(html)&&/object-fit:cover/.test(html))
+console.log('Print: section cover art and Ridge front cover, full-bleed in every browser')
 }
 
 // ridge-join: one-use team invite link

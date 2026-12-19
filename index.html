@@ -423,11 +423,11 @@ dialog .lead{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;bord
 .page{padding:0 18px 160px 44px}h1#title{font-size:var(--t-2xl)}.props{grid-template-columns:112px minmax(0,1fr)}
 .sub{padding:0 6px}#edited{display:none}}
 @media print{
-@page{size:letter;margin:.6in .8in .55in;@bottom-center{content:counter(page);font:9px Inter,sans-serif;color:#999}}
+@page{size:letter;margin:0}
 body>*:not(#print){display:none!important}
 body,body.dark{background:#fff!important;color:#111;--ink3:#888}
 #print{display:block;font-family:Inter,sans-serif;color:#111}
-.pp+.pp{break-before:page}@page art{margin:0}#print .pp.art{page:art;width:8.5in;height:11in;padding:0;margin:0;overflow:hidden}#print .pp.art img{display:block;width:8.5in;height:11in;margin:0;border:0;border-radius:0;max-width:none;max-height:none}
+.pp+.pp{break-before:page}#print .pp.art{width:8.5in;height:11in;padding:0;margin:0;overflow:hidden}#print .pp.art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;margin:0;border:0;border-radius:0;max-width:none;max-height:none}#print table.ppframe,#print .pp table.ppframe{width:100%;min-width:0;margin:0;border-collapse:collapse;font-size:inherit}#print table.ppframe>*>tr>td{border:0;padding:0 .8in;background:none;vertical-align:top}#print table.ppframe>thead .pgsp{height:.6in}#print table.ppframe>tfoot .pgsp{height:.55in}
 .pp h1{font-size:26px;font-weight:700;letter-spacing:-.03em;margin:0 0 6px;line-height:1.2}
 .pp .meta{font-size:10.5px;color:#888;margin-bottom:22px}
 .pp .content{font-size:11.5px;line-height:1.6}
@@ -605,8 +605,7 @@ dialog.team,dialog.comp{max-width:560px;width:calc(100vw - 24px)}
 .trow .tn{display:flex;flex-direction:column;min-width:0;flex:1}.trow .tnm{font-weight:600;font-size:var(--t-base);color:var(--ink)}.trow .you{font-weight:400;color:var(--ink3)}.trow .trl{color:var(--ink3);font-size:var(--t-sm)}
 .tst{font-size:var(--t-sm);padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
 .tst.joined{background:var(--success-soft);color:var(--success)}.tst.invited{background:var(--warning-soft);color:var(--warning)}.tst.none{background:var(--danger-soft);color:var(--red)}
-
-dialog .trow button.tinv{width:auto;flex:none;margin:0;gap:6px;font-size:var(--t-sm);padding:6px 11px;border:1px solid var(--line);border-radius:var(--r-sm)}
+dialog .trow button.tbig{width:100%;justify-content:center;gap:9px;font-size:var(--t-md);font-weight:600;padding:12px 16px;min-height:var(--c-tap);margin:16px 0 4px;border-radius:var(--r-md);background:var(--accent-bg);color:var(--on-accent)}dialog .trow button.tbig:hover{background:var(--accent-bg-hover)}.tlinkbtn{display:block;width:auto;margin:6px auto 0;padding:4px 8px;font-size:var(--t-sm);color:var(--ink2);background:none}.tlinkbtn:hover{color:var(--ink);text-decoration:underline;background:none}.tinv{width:auto;flex:none;margin:0;gap:6px;font-size:var(--t-sm);padding:6px 11px;border:1px solid var(--line);border-radius:var(--r-sm)}
 dialog .trow button.tinv.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tfoot{font-size:var(--t-sm);color:var(--ink3);margin:10px 2px 0}
 .cev{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:var(--r-md);padding:10px 12px;margin:12px 0 4px;font-size:var(--t-base);color:var(--ink2)}.cev b{color:var(--ink)}.cev .cdays{margin-left:auto;font-weight:600;color:var(--ink);white-space:nowrap}
@@ -1666,15 +1665,26 @@ function teamState(n){let r=team?.find(x=>x.name===n),edits=db.pages.filter(p=>p
 if(n===who||r?.joined)return {k:'joined',text:last?'Active '+ago(last):'Joined'}
 if(!team)return {k:'unknown',text:'Status unavailable'}
 if(r)return {k:'invited',text:'Invited'+(r.invited_at?' '+ago(Date.parse(r.invited_at)):'')+' · hasn’t joined'}
-return {k:'none',text:'Not invited yet'}}
+return {k:'none',text:'Not joined yet'}}
+let inviteCache=''
+async function inviteUrl(fresh){try{let code=demo?'d'.repeat(64):await api('/rest/v1/rpc/ridge_invite_code','POST',{fresh:!!fresh});if(!/^[0-9a-f]{64}$/.test(code||''))return '';return inviteCache=location.origin+location.pathname+'#join='+code}catch{return ''}}
+async function copyInvite(b){let label=b.lastChild,done=t=>{label.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>label.textContent='Copy invite link',2600)}
+let ok=false
+// copy right inside the tap (Safari needs that); fetch the code first only if it isn't ready yet
+if(inviteCache){try{await navigator.clipboard.writeText(inviteCache);ok=true}catch{}}
+else if(window.ClipboardItem&&navigator.clipboard?.write){try{await navigator.clipboard.write([new ClipboardItem({'text/plain':inviteUrl().then(u=>{if(!u)throw Error('no link');return new Blob([u],{type:'text/plain'})})})]);ok=true}catch{}}
+if(!ok&&!inviteCache)await inviteUrl()
+if(!ok&&inviteCache){try{await navigator.clipboard.writeText(inviteCache);ok=true}catch{}}
+if(ok)done(demo?'Copied (demo link)':'Copied! Text it to one teammate.')
+else if(inviteCache){modal.close();openInvite()}else done('Could not get the link. Try again.')}
 function openTeam(){dialog('Team');modal.classList.add('team')
 let list=document.createElement('div');list.className='tlist';modal.append(list)
+let big=btn(modal,'',()=>copyInvite(big),'primary tbig');big.hidden=true;let reset=btn(modal,'Make a new link',async()=>{reset.disabled=true;let u=await inviteUrl(true);reset.disabled=false;if(u){big.lastChild.textContent='New link ready · tap to copy'}},'tlinkbtn');reset.hidden=true
 let foot=document.createElement('p');foot.className='tfoot';modal.append(foot)
 function draw(){list.replaceChildren();for(let n of members){let st=teamState(n),row=document.createElement('div');row.className='trow';row.innerHTML=av(n)+'<div class=tn><span class=tnm>'+esc(n)+(n===who?' <span class=you>(you)</span>':'')+'</span><span class=trl>'+esc(ROLE_NAME[ROLES[n]]||'')+'</span></div><span class="tst '+st.k+'">'+esc(st.text)+'</span>'
-if(isAdmin()&&TEAMMATES.includes(n)&&(st.k==='none'||st.k==='invited'||st.k==='unknown')){let b=btn(row,st.k==='invited'?'New link':'Invite',()=>openInvite(n),st.k==='none'?'tinv pri':'tinv');b.prepend(document.createRange().createContextualFragment(ic(st.k==='invited'?'link':'uplus',14)))}
 list.append(row)}
-let waiting=TEAMMATES.filter(n=>teamState(n).k!=='joined')
-foot.textContent=isAdmin()?(waiting.length?'Copy the invite link and text it to one teammate. They pick their name and make their own account. The link changes after each use.':'Everyone has joined.'):'Ask '+ADMIN+' if a teammate is missing.'}
+let waiting=TEAMMATES.filter(n=>teamState(n).k!=='joined');big.hidden=reset.hidden=!(isAdmin()&&waiting.length);if(!big.hidden&&!big.dataset.ready){big.dataset.ready=1;big.innerHTML=ic('copy',18)+'<span>Copy invite link</span>';inviteUrl()}
+foot.textContent=isAdmin()?(waiting.length?'Text the link to one teammate. They pick their name and make their own account. The link changes after each use, so copy it again for the next person.':'Everyone has joined.'):'Ask '+ADMIN+' if a teammate is missing.'}
 draw();loadTeam().then(()=>{if(modal.open&&modal.classList.contains('team'))draw()})}
 /* competition check */
 function parseHours(v){let s=String(v||'').toLowerCase().trim();if(!s)return 0;let m=/^(\d+):(\d{2})$/.exec(s);if(m)return +m[1]+m[2]/60
@@ -2015,13 +2025,14 @@ const topOf=p=>chain(p)[0]
 const COVERS={build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement',refinment:'refinement'}
 const coverOf=p=>p&&!p.parent?COVERS[(p.name||'').trim().toLowerCase()]:null
 function artPage(f,alt){let c=document.createElement('section');c.className='pp art';let i=document.createElement('img');i.src='covers/'+f+'.png';i.alt=alt;c.append(i);return c}
+function framePage(sec){let t=document.createElement('table');t.className='ppframe';t.innerHTML='<thead><tr><td><div class=pgsp></div></td></tr></thead><tbody><tr><td></td></tr></tbody><tfoot><tr><td><div class=pgsp></div></td></tr></tfoot>';t.tBodies[0].rows[0].cells[0].append(...sec.childNodes);sec.append(t)}
 function renderPrint(list,opt={}){let root=$('print');root.replaceChildren();let num=new Map();list.forEach((p,i)=>num.set(p.id,i+1))
 if(opt.cover)root.append(artPage('ridge','Team Ridge'))
 if(opt.toc&&list.length>1){let t=document.createElement('section');t.className='pp toc';let base=Math.min(...list.map(p=>chain(p).length))
 t.innerHTML='<h1>Contents</h1><ol>'+list.map(p=>{let d=Math.min(3,chain(p).length-base),top=d===0&&kids(p.id).some(x=>list.includes(x));return '<li class="d'+(top?0:Math.max(1,d))+'"><span>'+esc(p.name||'Untitled')+'</span><b>'+num.get(p.id)+'</b></li>'}).join('')+'</ol><p class=note>Numbers are entry numbers. Each printed page shows its entry number at the top.</p>';root.append(t)}
 for(let p of list){if(coverOf(p)){root.append(artPage(coverOf(p),p.name));continue}let s=document.createElement('section');s.className='pp';let k=document.createElement('div');k.className='pk';let top=topOf(p);k.textContent='Entry '+num.get(p.id)+(top&&top!==p?' · '+(top.name||''):'');let h=document.createElement('h1');h.textContent=p.name||'Untitled';let m=document.createElement('div');m.className='meta';let pr=p.props||{};m.textContent=[longDate(datedPage(p)?pageDate(p):null),pr.duration,(pr.attending||[]).join(', ')].filter(Boolean).join(' · ')
 let c=document.createElement('div');c.className='content';c.innerHTML=clean(p.html||'');arrange(c);c.querySelectorAll('details').forEach(d=>d.open=true);c.querySelectorAll('img[data-photo]').forEach(i=>{if(opt.photos!==false&&photos[i.dataset.photo])i.src=photos[i.dataset.photo];else i.remove()});if(opt.photos===false)c.querySelectorAll('p.cap').forEach(x=>x.remove());c.querySelectorAll('.bracket>.body').forEach(b=>{if(!b.textContent.trim()&&!b.querySelector('img,table'))b.innerHTML='<p>&nbsp;</p>'})
-if(list.length>1||opt.cover)s.append(k);s.append(h);if(m.textContent)s.append(m);s.append(c);root.append(s)}}
+if(list.length>1||opt.cover)s.append(k);s.append(h);if(m.textContent)s.append(m);s.append(c);root.append(s)};root.querySelectorAll(':scope>.pp:not(.art)').forEach(framePage)}
 function printDialog(start){dialog('Print or save as PDF');const lab=t=>modal.append(Object.assign(document.createElement('small'),{textContent:t}))
 let tops=kids('').filter(vis),dated=orderedPages().filter(p=>printable(p)&&datedPage(p)).map(pageDate).filter(Boolean).sort((a,b)=>a-b)
 let st={what:start||(view==='page'&&cur?'page':'all'),sec:(cur&&topOf(cur)?.id)||tops[0]?.id,from:dated[0]?iso(dated[0]):iso(new Date()),to:iso(new Date())}

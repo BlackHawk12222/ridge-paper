@@ -184,9 +184,10 @@ console.log('Blocks: shortcuts, Enter/Backspace, select + delete, columns')
 {
 const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
 assert(/const COVERS=\{build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement'/.test(src)&&/if\(opt\.cover\)root\.append\(artPage\('ridge'/.test(src)&&/if\(coverOf\(p\)\)\{root\.append\(artPage\(coverOf\(p\),p\.name\)\);continue\}/.test(src))
-assert(/@page art\{margin:0\}/.test(html)&&/#print \.pp\.art img\{[^}]*max-height:none\}/.test(html)&&/i\.decode\(\)\.catch/.test(src))
+assert(/#print \.pp\.art img\{[^}]*max-height:none\}/.test(html)&&/i\.decode\(\)\.catch/.test(src))
 for(const f of ['ridge','build','experts','ideation','innovate','program','refinement'])assert(fs.existsSync(require('path').join(__dirname,'covers',f+'.png')),f)
-console.log('Print: section cover art and Ridge front cover')
+assert(/@page\{size:letter;margin:0\}/.test(html)&&!/@supports \(page:/.test(html)&&!/margin:\.6in \.8in \.55in/.test(html)&&/function framePage\(sec\)/.test(src)&&/forEach\(framePage\)/.test(src)&&/table\.ppframe>thead \.pgsp\{height:\.6in\}/.test(html)&&/object-fit:cover/.test(html))
+console.log('Print: section cover art and Ridge front cover, full-bleed in every browser')
 }
 
 // ridge-join: one-use team invite link
@@ -211,5 +212,6 @@ assert(!/sb_secret_|eyJhbGci/.test(ts))
 assert(/revoke all on table public\.ridge_invite from public, anon, authenticated/.test(sql)&&/name = 'Archer'/.test(sql)&&/grant execute on function public\.ridge_invite_check\(text\) to anon/.test(sql)&&!/grant execute on function public\.ridge_invite_code\(boolean\) to anon/.test(sql))
 assert(/async function handleJoin\(\)/.test(html)&&/if\(await handleJoin\(\)\)return;if\(await handleAuthLink\(\)\)return;/.test(html)&&/#join=\(\[0-9a-f\]\{64\}\)/.test(html)&&/history\.replaceState\(null,'',location\.pathname\);let code=m\[1\]/.test(html))
 assert(/id=joincard hidden/.test(html)&&/rpc\/ridge_invite_code','POST',\{fresh:!!f\}/.test(html)&&/functions\/v1\/ridge-join/.test(html)&&!/functions\/v1\/ridge-invite/.test(html))
-console.log('ridge-join: one-use invite link, own email and password')
+assert(/primary tbig/.test(html)&&/async function copyInvite\(b\)/.test(html)&&/new ClipboardItem/.test(html)&&!/openInvite\(n\)/.test(html)&&/text:'Not joined yet'/.test(html))
+console.log('ridge-join: one-use invite link, own email and password, one big Team button')
 }

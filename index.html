@@ -427,7 +427,7 @@ dialog .lead{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;bord
 body>*:not(#print){display:none!important}
 body,body.dark{background:#fff!important;color:#111;--ink3:#888}
 #print{display:block;font-family:Inter,sans-serif;color:#111}
-.pp+.pp{break-before:page}
+.pp+.pp{break-before:page}@page art{margin:0}#print .pp.art{page:art;width:8.5in;height:11in;padding:0;margin:0;overflow:hidden}#print .pp.art img{display:block;width:8.5in;height:11in;margin:0;border:0;border-radius:0;max-width:none;max-height:none}
 .pp h1{font-size:26px;font-weight:700;letter-spacing:-.03em;margin:0 0 6px;line-height:1.2}
 .pp .meta{font-size:10.5px;color:#888;margin-bottom:22px}
 .pp .content{font-size:11.5px;line-height:1.6}
@@ -592,7 +592,7 @@ dialog.help .secs b{color:var(--ink);font-weight:500}
 }
 
 /* phase 4 */
-#signin label.keep{display:flex;align-items:center;gap:8px;font-size:var(--t-sm);color:var(--ink2);margin:12px 0 2px;font-weight:400;cursor:pointer}
+#signin .chips{margin:2px 0 14px}#signin .chips button{width:auto;border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 18px;background:var(--soft);font-size:var(--t-base);color:var(--ink);font-weight:500}#signin .chips button:hover{border-color:var(--ink3)}#signin .chips button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}#signin label.keep{display:flex;align-items:center;gap:8px;font-size:var(--t-sm);color:var(--ink2);margin:12px 0 2px;font-weight:400;cursor:pointer}
 #signin label.keep input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
 #signcard.opening form,#signcard.opening #forgot,#signcard.opening #local{opacity:.35;pointer-events:none}
 button.evchip{cursor:pointer;font:inherit;font-size:var(--t-sm)}button.evchip:not(.newmsg):hover{box-shadow:inset 0 0 0 1px var(--hero-chip-ink)}
@@ -908,6 +908,9 @@ body,body.dark{--ink3:var(--p-meta)}
 <div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
 <form id=signform><label for=em>Email</label><input id=em type=email autocomplete=username required><label for=pw>Password</label><input id=pw type=password autocomplete=current-password required><label class=keep><input type=checkbox id=keep checked><span>Keep me signed in on this device</span></label><button class=go id=go>Sign in</button></form>
 <button type=button class=link id=forgot>Forgot password?</button><div class=err id=signerr role=alert></div><button class=alt id=local>Use the local notebook on this device</button></div>
+<div class=card id=joincard hidden><div class=mark id=joinmark>R</div><h1>Join Team Ridge</h1><p id=joinlead></p>
+<form id=joinform><label>Your name</label><div class="chips big" id=joinnames></div><label for=jem>Email</label><input id=jem type=email autocomplete=username required><label for=jp1>Password</label><input id=jp1 type=password autocomplete=new-password minlength=8 required><div class=hint>At least 8 characters.</div><label for=jp2>Confirm password</label><input id=jp2 type=password autocomplete=new-password minlength=8 required><button class=go id=joingo>Create account</button></form>
+<div class=err id=joinerr role=alert></div><button class=alt id=joinback type=button>I already have an account</button></div>
 <div class=card id=setpw hidden><div class=mark id=setmark>R</div><h1 id=settitle>Set your password</h1><p id=setlead>Choose a password for your Ridge Paper account.</p>
 <form id=setform><label for=np1>New password</label><input id=np1 type=password autocomplete=new-password minlength=8 required><div class=hint>At least 8 characters.</div><label for=np2>Confirm password</label><input id=np2 type=password autocomplete=new-password minlength=8 required><button class=go id=setgo>Set password and continue</button></form>
 <div class=err id=seterr role=alert></div><button class=alt id=setback type=button>Back to sign in</button></div></div>
@@ -1306,27 +1309,37 @@ go.disabled=true;go.textContent='Saving…'
 try{await freshSession();session.user=await authCall('/auth/v1/user','PUT',{password:a.value,data:{temp_password:false}},session.access_token);a.value=b.value='';say('Password updated. Use it next time you sign in.','good')}
 catch(x){say(x.message,'bad')}finally{go.disabled=false;go.textContent='Update password'}},'primary')
 say=msgLine();b.onkeydown=e=>{if(e.key==='Enter')go.click()};setTimeout(()=>a.focus())}
-async function openInvite(pre){if(who!=='Archer')return;dialog('Invite teammate')
-let lead=document.createElement('div');lead.className='lead';lead.innerHTML=ic('msg',16)+'<span></span>';lead.lastChild.textContent='Copy an invite link and text it to your teammate. Supabase’s free plan only sends a few emails an hour, so the link is the reliable way.';modal.append(lead)
-let names=TEAMMATES.slice()
-if(session)try{let taken=(await api('/rest/v1/ridge_members?select=name')).map(r=>r.name),left=names.filter(n=>!taken.includes(n));if(left.length)names=left}catch{}
-if(pre&&TEAMMATES.includes(pre)&&!names.includes(pre))names.unshift(pre)
-modal.append(Object.assign(document.createElement('small'),{textContent:'Teammate'}));let sel=pick('Teammate',names,pre&&names.includes(pre)?pre:names[0],()=>{})
-modal.append(Object.assign(document.createElement('small'),{textContent:'Email'}));let em=document.createElement('input');em.type='email';em.placeholder='name@example.com';em.autocomplete='off';modal.append(em)
-let copy=btn(modal,'',()=>send('link'),'primary');copy.innerHTML=ic('copy',15)+'<span>Copy invite link</span>';copy.style.gap='7px'
-let mail=btn(modal,'',()=>send('email'),'secondary');mail.innerHTML=ic('mail',15)+'<span>Send invite email instead</span>';mail.style.gap='7px'
-let say=msgLine(),box=document.createElement('div');box.className='linkbox';box.hidden=true;let li=document.createElement('input');li.readOnly=true;li.setAttribute('aria-label','Invite link');let cb=btn(box,'',async()=>{li.select();try{await navigator.clipboard.writeText(li.value);say('Copied. Text it to '+sel.value+'.','good')}catch{document.execCommand('copy')}});cb.innerHTML=ic('copy',14)+'<span>Copy</span>';box.prepend(li);modal.append(box)
-let hint=document.createElement('div');hint.className='hint';hint.textContent='Each link works once and expires (1 hour by default). Your teammate opens it, sets a password, and lands in the notebook.';modal.append(hint)
-async function send(action){let name=sel.value,email=em.value.trim().toLowerCase();if(!TEAMMATES.includes(name))return say('Pick Kyle, Micah or Daniel.','bad');if(!EMAIL_RE.test(email)){em.focus();return say('Enter '+name+'’s email address.','bad')}
-if(demo){if(action==='link'){li.value='https://qlrbfpwucvetevtdrcki.supabase.co/auth/v1/verify?token=demo&type=invite&redirect_to=https://blackhawk12222.github.io/ridge-paper/';box.hidden=false;say('Demo link for '+name+' · nothing was created.','good')}else say('Demo mode · no email was sent.','good');return}
-if(!session)return say('Sign in first.','bad')
-copy.disabled=mail.disabled=true;say(action==='link'?'Creating link…':'Sending invite…')
-try{await freshSession();let r=await fetch(CFG.url+'/functions/v1/ridge-invite',{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({name,email,action})}).catch(()=>{throw Error('Could not reach the invite service. Make sure ridge-invite is deployed.')})
-let j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw Error(j.error||j.msg||(r.status===404?'The ridge-invite function is not deployed yet.':'Invite failed ('+r.status+').'))
-loadTeam()
-if(action==='link'&&j.link){li.value=j.link;box.hidden=false;let ok=true;try{await navigator.clipboard.writeText(j.link)}catch{ok=false}say((ok?'Link copied. ':'Copy the link below. ')+'Text it to '+name+(j.existing?' — they already had an account, so this link resets their password.':'.'),'good')}
-else say(j.existing?name+' already has an account and is on the team. Use Copy invite link to send a password link.':'Invite emailed to '+email+'. If it doesn’t show up in a few minutes, use Copy invite link.','good')}
-catch(x){say(x.message,'bad')}finally{copy.disabled=mail.disabled=false}}}
+async function openInvite(){if(who!=='Archer')return;dialog('Invite teammates')
+let lead=document.createElement('div');lead.className='lead';lead.innerHTML=ic('link',16)+'<span></span>';lead.lastChild.textContent='Copy the team link and text it to one teammate. They pick their name, then make their own account with their own email and password.';modal.append(lead)
+let box=document.createElement('div');box.className='linkbox';let li=document.createElement('input');li.readOnly=true;li.setAttribute('aria-label','Invite link');li.value='Getting the link…';box.append(li);modal.append(box)
+let copy=btn(modal,'',async()=>{if(!li.dataset.ok)return;li.select();let ok=true;try{await navigator.clipboard.writeText(li.value)}catch{ok=document.execCommand('copy')}say(ok?'Link copied. Text it to one teammate.':'Select the link above and copy it.','good')},'primary');copy.innerHTML=ic('copy',15)+'<span>Copy invite link</span>';copy.style.gap='7px'
+let fresh=btn(modal,'',async()=>{fresh.disabled=true;if(await load(true))say('New link ready. The old link no longer works.','good');fresh.disabled=false},'secondary');fresh.innerHTML=ic('hist',15)+'<span>Make a new link</span>';fresh.style.gap='7px'
+let say=msgLine(),left=document.createElement('p');left.className='hint';modal.append(left)
+let hint=document.createElement('div');hint.className='hint';hint.textContent='The link works once. As soon as someone joins, it changes, so a forwarded link stops working. Open this again to copy the new link for the next person. Make a new link if one was shared by mistake.';modal.append(hint)
+async function load(f){li.dataset.ok='';try{let code=demo?'d'.repeat(64):await api('/rest/v1/rpc/ridge_invite_code','POST',{fresh:!!f});if(!/^[0-9a-f]{64}$/.test(code||''))throw Error('No invite link yet.');li.value=location.origin+location.pathname+'#join='+code;li.dataset.ok='1';return true}catch(x){li.value='';say(demo?'':'Could not get the invite link. Check your connection and try again.','bad');return false}}
+load();if(demo)say('Demo mode · this link does nothing.','')
+let still=TEAMMATES.filter(n=>!(team||[]).some(t=>t.name===n));left.textContent=team?(still.length?'Still to join: '+still.join(', ')+'.':'Everyone on the team has an account.'):''}
+async function handleJoin(){let m=location.hash.match(/^#join=([0-9a-f]{64})$/);if(!m)return false
+history.replaceState(null,'',location.pathname);let code=m[1],pick='',lead=$('joinlead'),form=$('joinform'),names=$('joinnames'),out=$('joinerr'),go=$('joingo')
+document.body.classList.add('signedout');$('signcard').hidden=true;$('setpw').hidden=true;$('joincard').hidden=false;$('joinmark').innerHTML=ic('users',20,1.8);form.hidden=true;out.textContent='';lead.textContent='Checking your invite…'
+let open;try{open=demo?['Micah','Daniel']:await (await fetch(CFG.url+'/rest/v1/rpc/ridge_invite_check',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({invite:code})})).json()}catch{lead.textContent='Could not reach the notebook. Check your connection, then open the link again.';return true}
+if(!Array.isArray(open)){lead.textContent='This invite link was already used or replaced. Ask Archer for a new one.';return true}
+if(!open.length){lead.textContent='Everyone on Team Ridge already has an account. Sign in instead.';return true}
+lead.textContent='Archer invited you to the Team Ridge notebook. Pick your name, then make your account.';form.hidden=false;names.replaceChildren()
+if(open.length===1)pick=open[0]
+for(let n of open){let b=btn(names,n,()=>{pick=n;for(let c of names.children)c.classList.toggle('on',c.textContent===n);out.textContent=''});b.type='button';b.classList.toggle('on',n===pick)}
+setTimeout(()=>(pick?$('jem'):names.firstChild)?.focus())
+form.onsubmit=async e=>{e.preventDefault();out.className='err';out.textContent='';let email=$('jem').value.trim().toLowerCase(),pw=$('jp1').value
+if(!pick)return out.textContent='Pick your name.';if(!EMAIL_RE.test(email))return out.textContent='Enter your email address.';let err=pwCheck(pw,$('jp2').value);if(err)return out.textContent=err
+if(demo)return out.textContent='Demo mode does not create accounts.'
+go.disabled=true;go.textContent='Creating your account…';let made=false
+try{let r=await fetch(CFG.url+'/functions/v1/ridge-join',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({code,name:pick,email,password:pw})}).catch(()=>{throw Error('Could not reach the notebook. Check your connection and try again.')})
+let j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw Error(j.error||'Could not create your account ('+r.status+').')
+made=true;go.textContent='Signing in…';await signIn(email,pw);$('joincard').hidden=true;$('signcard').hidden=false}
+catch(x){if(made){$('joincard').hidden=true;$('signcard').hidden=false;$('em').value=email;$('signerr').className='ok';$('signerr').textContent='Your account is ready. Sign in with your email and password.'}else out.textContent=x.message}
+finally{go.disabled=false;go.textContent='Create account'}}
+return true}
+$('joinback').onclick=async()=>{$('joincard').hidden=true;$('signcard').hidden=false;if(!await resume())$('em').focus()}
 
 function codeBox(txt='',lang='Python'){
 let box=document.createElement('div'),bar=document.createElement('div'),sel=document.createElement('select'),area=document.createElement('textarea')
@@ -1661,7 +1674,7 @@ function draw(){list.replaceChildren();for(let n of members){let st=teamState(n)
 if(isAdmin()&&TEAMMATES.includes(n)&&(st.k==='none'||st.k==='invited'||st.k==='unknown')){let b=btn(row,st.k==='invited'?'New link':'Invite',()=>openInvite(n),st.k==='none'?'tinv pri':'tinv');b.prepend(document.createRange().createContextualFragment(ic(st.k==='invited'?'link':'uplus',14)))}
 list.append(row)}
 let waiting=TEAMMATES.filter(n=>teamState(n).k!=='joined')
-foot.textContent=isAdmin()?(waiting.length?'Invite links work once and expire after an hour. Text the link: your teammate sets a password, then lands on Home with a short tour.':'Everyone has joined.'):'Ask '+ADMIN+' if a teammate is missing.'}
+foot.textContent=isAdmin()?(waiting.length?'Copy the invite link and text it to one teammate. They pick their name and make their own account. The link changes after each use.':'Everyone has joined.'):'Ask '+ADMIN+' if a teammate is missing.'}
 draw();loadTeam().then(()=>{if(modal.open&&modal.classList.contains('team'))draw()})}
 /* competition check */
 function parseHours(v){let s=String(v||'').toLowerCase().trim();if(!s)return 0;let m=/^(\d+):(\d{2})$/.exec(s);if(m)return +m[1]+m[2]/60
@@ -1999,12 +2012,14 @@ function orderedPages(){let out=[],walk=id=>{for(let p of kids(id).filter(vis)){
 const printable=p=>!chain(p).some(x=>x.noprint)
 const datedPage=p=>!!(p.props?.date||/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(p.name||''))
 const topOf=p=>chain(p)[0]
+const COVERS={build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement',refinment:'refinement'}
+const coverOf=p=>p&&!p.parent?COVERS[(p.name||'').trim().toLowerCase()]:null
+function artPage(f,alt){let c=document.createElement('section');c.className='pp art';let i=document.createElement('img');i.src='covers/'+f+'.png';i.alt=alt;c.append(i);return c}
 function renderPrint(list,opt={}){let root=$('print');root.replaceChildren();let num=new Map();list.forEach((p,i)=>num.set(p.id,i+1))
-if(opt.cover){let ds=list.filter(datedPage).map(pageDate).filter(Boolean).sort((a,b)=>a-b),fmt=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})
-let c=document.createElement('section');c.className='pp cover';c.innerHTML='<div class=cv><div class=mark>R</div><h1>Team Ridge</h1><h2>Engineering Notebook</h2>'+(opt.label?'<p><b>'+esc(opt.label)+'</b></p>':'')+(ds.length?'<p>'+esc(fmt(ds[0]))+(ds.length>1?' – '+esc(fmt(ds.at(-1))):'')+'</p>':'')+'<p>'+members.map(esc).join(' · ')+'</p></div><div class=gen>Printed '+esc(fmt(new Date()))+' · '+list.length+' page'+(list.length===1?'':'s')+'</div>';root.append(c)}
+if(opt.cover)root.append(artPage('ridge','Team Ridge'))
 if(opt.toc&&list.length>1){let t=document.createElement('section');t.className='pp toc';let base=Math.min(...list.map(p=>chain(p).length))
 t.innerHTML='<h1>Contents</h1><ol>'+list.map(p=>{let d=Math.min(3,chain(p).length-base),top=d===0&&kids(p.id).some(x=>list.includes(x));return '<li class="d'+(top?0:Math.max(1,d))+'"><span>'+esc(p.name||'Untitled')+'</span><b>'+num.get(p.id)+'</b></li>'}).join('')+'</ol><p class=note>Numbers are entry numbers. Each printed page shows its entry number at the top.</p>';root.append(t)}
-for(let p of list){let s=document.createElement('section');s.className='pp';let k=document.createElement('div');k.className='pk';let top=topOf(p);k.textContent='Entry '+num.get(p.id)+(top&&top!==p?' · '+(top.name||''):'');let h=document.createElement('h1');h.textContent=p.name||'Untitled';let m=document.createElement('div');m.className='meta';let pr=p.props||{};m.textContent=[longDate(datedPage(p)?pageDate(p):null),pr.duration,(pr.attending||[]).join(', ')].filter(Boolean).join(' · ')
+for(let p of list){if(coverOf(p)){root.append(artPage(coverOf(p),p.name));continue}let s=document.createElement('section');s.className='pp';let k=document.createElement('div');k.className='pk';let top=topOf(p);k.textContent='Entry '+num.get(p.id)+(top&&top!==p?' · '+(top.name||''):'');let h=document.createElement('h1');h.textContent=p.name||'Untitled';let m=document.createElement('div');m.className='meta';let pr=p.props||{};m.textContent=[longDate(datedPage(p)?pageDate(p):null),pr.duration,(pr.attending||[]).join(', ')].filter(Boolean).join(' · ')
 let c=document.createElement('div');c.className='content';c.innerHTML=clean(p.html||'');arrange(c);c.querySelectorAll('details').forEach(d=>d.open=true);c.querySelectorAll('img[data-photo]').forEach(i=>{if(opt.photos!==false&&photos[i.dataset.photo])i.src=photos[i.dataset.photo];else i.remove()});if(opt.photos===false)c.querySelectorAll('p.cap').forEach(x=>x.remove());c.querySelectorAll('.bracket>.body').forEach(b=>{if(!b.textContent.trim()&&!b.querySelector('img,table'))b.innerHTML='<p>&nbsp;</p>'})
 if(list.length>1||opt.cover)s.append(k);s.append(h);if(m.textContent)s.append(m);s.append(c);root.append(s)}}
 function printDialog(start){dialog('Print or save as PDF');const lab=t=>modal.append(Object.assign(document.createElement('small'),{textContent:t}))
@@ -2018,7 +2033,7 @@ let rangeBox=document.createElement('div');rangeBox.className='row2';modal.appen
 lab('Include');let cb=(l,v)=>{let w=document.createElement('label');w.className='opt';let c=document.createElement('input');c.type='checkbox';c.checked=v;c.onchange=draw;w.append(c,l);modal.append(w);return c}
 let cover=cb('Cover page',true),toc=cb('Table of contents',true),pics=cb('Photos',true)
 let count=document.createElement('p');count.className='pcount';modal.append(count)
-let go=btn(modal,'',()=>{let l=list();if(!l.length)return;modal.close();exportPDF(l,{cover:cover.checked&&st.what!=='page',toc:toc.checked&&st.what!=='page',photos:pics.checked,label:label()})},'primary')
+let go=btn(modal,'',()=>{let l=list();if(!l.length)return;modal.close();exportPDF(l,{cover:cover.checked&&st.what!=='page'&&!(st.what==='section'&&coverOf(get(st.sec))),toc:toc.checked&&st.what!=='page',photos:pics.checked,label:label()})},'primary')
 function list(){if(st.what==='page')return [cur];let all=orderedPages().filter(printable);if(st.what==='section'){let t=get(st.sec);return all.filter(p=>chain(p).includes(t))}if(st.what==='range'){let a=new Date(st.from+'T00:00'),b=new Date(st.to+'T23:59');return all.filter(p=>{if(!datedPage(p))return false;let d=pageDate(p);return d&&d>=a&&d<=b})}return all}
 function label(){if(st.what==='section')return get(st.sec)?.name||'';if(st.what==='range')return new Date(st.from+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' – '+new Date(st.to+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});if(st.what==='page')return '';return 'Full notebook'}
 function draw(){for(let b of ch.children)b.classList.toggle('on',b.dataset.k===st.what);secBox.hidden=st.what!=='section';rangeBox.hidden=st.what!=='range';for(let c of [cover,toc])c.parentNode.hidden=st.what==='page'
@@ -2027,7 +2042,7 @@ count.textContent=l.length?l.length+' page'+(l.length===1?'':'s')+(pics.checked&
 draw()}
 let printing=false
 async function exportPDF(all,opt={}){let list=Array.isArray(all)?all:all?orderedPages().filter(printable):[cur];if(session&&opt.photos!==false){let need=new Set();for(let p of list)for(let i of analyze(p).el.querySelectorAll('img[data-photo]'))if(!photos[i.dataset.photo]&&/^\d+$/.test(i.dataset.photo))need.add(i.dataset.photo);let ids=[...need];$('status').textContent=ids.length?'Preparing photos…':$('status').textContent;for(let j=0;j<ids.length;j+=4)await Promise.all(ids.slice(j,j+4).map(id=>loadPhoto({dataset:{photo:id}})))}
-renderPrint(list,opt);printing=true;print();printing=false}
+renderPrint(list,opt);await Promise.all([...$('print').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));printing=true;print();printing=false}
 addEventListener('beforeprint',()=>{if(!printing){let one=view==='page'&&cur;renderPrint(one?[cur]:orderedPages().filter(printable),one?{}:{cover:true,toc:true,label:'Full notebook'})}})
 
 /* start */
@@ -2035,7 +2050,7 @@ theme();renderAvatars()
 $('hometab').innerHTML=ic('home',15);$('nbtab').innerHTML=ic('book',15)+'<span>Notebook</span>';$('find').innerHTML=ic('search',15)+'<span>Search notebook</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K')+'</kbd>';$('create').innerHTML=ic('plus',15);$('practice').innerHTML=ic('cal',14)+'<span>New practice</span>';$('snap').innerHTML=ic('camera',15)+'<span>Add photo</span>';$('snap').onclick=()=>snap(view==='page'&&cur?cur:null);$('pagesnap').innerHTML=ic('camera',15)+'<span>Photo</span>';$('pagesnap').onclick=()=>snap(cur);$('more').innerHTML=ic('more',16)
 cur=get(db.id)||db.pages.find(vis)||db.pages[0]
 async function boot(){if(demo){try{let d=await (await fetch('demo/ridge-demo.json',{cache:'no-store'})).json();let now=Date.now(),pages=d.pages.map(({updatedAgoMin:u,createdAgoDays:c,...p})=>({...p,html:clean(p.html),date:now-(c??30)*864e5,...(u!=null?{updated:now-u*6e4}:{})}));db={pages,id:pages.find(vis).id,who:d.who||'Archer'};who=db.who;cur=get(db.id);tabs=d.tabs||tabs;tabs.open=tabs.open.filter(id=>vis(get(id)));$('cloud').textContent='Demo';document.body.classList.remove('signedout');show(tabs.active||'home');save()}catch(e){$('signerr').textContent='Demo data could not load.'}return}
-loadTabs();signArt();if(await handleAuthLink())return;if(await resume())return;$('em').focus()}
+loadTabs();signArt();if(await handleJoin())return;if(await handleAuthLink())return;if(await resume())return;$('em').focus()}
 boot()
 setInterval(()=>{if(view==='page')edited();else if(view==='home'&&!document.activeElement?.matches('.addtodo'))renderHome()},60000)
 </script>

@@ -76,3 +76,13 @@ assert(/create trigger ridge_guard before insert or update or delete/.test(sql)&
 assert(/i\.setAttribute\('capture','environment'\)/.test(src)&&/image\/jpeg/.test(src))
 console.log('Phase 1: locks inherit to subpages, Archer-only, due dates, server guard')
 }
+
+// Phase 2: twelve labels with colors, tour steps, checklist and help present
+{
+const labels=src.match(/const colors=\{([^}]*)\}/)[1].split(',').map(x=>x.split(':')[0])
+assert.deepEqual(labels,['Problem','Build','Brainstorm','Solution','Test','Reflection','Program','CAD','Research','Prototyping','Drive','Strategy'])
+const html=require('node:fs').readFileSync('index.html','utf8')
+for(const k of ['cad','research','prototyping','drive','strategy'])assert(html.includes('.k-'+k+'{--c:var(--s-'+k+')}')&&html.includes('.pp .k-'+k+'{'))
+assert(/function finishChecks\(/.test(src)&&/function openHelp\(/.test(src)&&/const TOUR=\[/.test(src)&&/<h1><br><\/h1>/.test(src))
+console.log('Phase 2: 12 labels styled for screen and print, checklist, help, tour')
+}

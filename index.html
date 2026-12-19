@@ -4,10 +4,10 @@
 *{box-sizing:border-box}
 :root{color-scheme:light}
 body{margin:0;--bg:#fff;--ink:#37352f;--ink2:#787774;--ink3:#a5a4a0;--line:#e9e9e7;--hover:#f1f1ef;--soft:#f7f7f5;--pop:#fff;--red:#e03e3e;--accent:#2383e2;
---s-problem:#e03e3e;--s-build:#0b6e99;--s-brainstorm:#64473a;--s-solution:#ad1a72;--s-test:#d9730d;--s-reflection:#9b9a97;--s-program:#0f7b6c;--gray:#9b9a97;
+--s-problem:#e03e3e;--s-build:#0b6e99;--s-brainstorm:#64473a;--s-solution:#ad1a72;--s-test:#d9730d;--s-reflection:#9b9a97;--s-program:#0f7b6c;--s-cad:#6940a5;--s-research:#b8860b;--s-prototyping:#0b6e99;--s-drive:#787774;--s-strategy:#6940a5;--gray:#9b9a97;
 font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 body.dark{color-scheme:dark;--bg:#191919;--ink:rgba(255,255,255,.86);--ink2:rgba(255,255,255,.5);--ink3:rgba(255,255,255,.32);--line:rgba(255,255,255,.09);--hover:rgba(255,255,255,.055);--soft:#202020;--pop:#252525;--red:#ff7369;
---s-problem:#ff7369;--s-build:#529cca;--s-brainstorm:#b9917a;--s-solution:#e255a1;--s-test:#ffa344;--s-reflection:#979a9b;--s-program:#4dab9a}
+--s-problem:#ff7369;--s-build:#529cca;--s-brainstorm:#b9917a;--s-solution:#e255a1;--s-test:#ffa344;--s-reflection:#979a9b;--s-program:#4dab9a;--s-cad:#9a6dd7;--s-research:#e0b84a;--s-prototyping:#529cca;--s-drive:#9b9a97;--s-strategy:#9a6dd7}
 button,input,select{font:inherit;color:inherit;background:none;border:0;outline-offset:2px}
 button{cursor:pointer;display:flex;gap:8px;align-items:center;text-align:left;border-radius:5px;padding:5px 8px;white-space:nowrap}
 button:hover{background:var(--hover)}
@@ -16,7 +16,7 @@ button:hover{background:var(--hover)}
 a{color:inherit}
 .av{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;font-weight:600;color:var(--ink2);background:var(--hover);border:1px solid var(--line);flex:none;line-height:1}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--gray));display:inline-block;flex:none}
-.k-problem{--c:var(--s-problem)}.k-build{--c:var(--s-build)}.k-brainstorm{--c:var(--s-brainstorm)}.k-solution{--c:var(--s-solution)}.k-test{--c:var(--s-test)}.k-reflection{--c:var(--s-reflection)}.k-program{--c:var(--s-program)}
+.k-problem{--c:var(--s-problem)}.k-build{--c:var(--s-build)}.k-brainstorm{--c:var(--s-brainstorm)}.k-solution{--c:var(--s-solution)}.k-test{--c:var(--s-test)}.k-reflection{--c:var(--s-reflection)}.k-program{--c:var(--s-program)}.k-cad{--c:var(--s-cad)}.k-research{--c:var(--s-research)}.k-prototyping{--c:var(--s-prototyping)}.k-drive{--c:var(--s-drive)}.k-strategy{--c:var(--s-strategy)}
 /* top bar */
 .top{position:sticky;top:0;z-index:5;height:46px;display:flex;align-items:center;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--bg)}
 .ws{font-weight:600;font-size:14px;padding:4px 8px;margin-right:6px;gap:8px}
@@ -239,7 +239,7 @@ body,body.dark{background:#fff!important;color:#111;--ink3:#888}
 .pp .badge{display:inline-block;background:var(--c,#555);color:#fff;font-size:9.5px;font-weight:600;padding:3px 12px;border-radius:999px;margin-left:-18px;position:relative;z-index:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pp .badge[data-by]:after{content:"· " attr(data-by);font-weight:400;opacity:.9;margin-left:6px}
 .pp .body{position:relative;z-index:1}
-.pp .k-problem{--c:#c8102e}.pp .k-build{--c:#0b57d0}.pp .k-brainstorm{--c:#6b4a3a}.pp .k-solution{--c:#b0186f}.pp .k-test{--c:#c75a00}.pp .k-reflection{--c:#555}.pp .k-program{--c:#0f7a3d}
+.pp .k-problem{--c:#c8102e}.pp .k-build{--c:#0b57d0}.pp .k-brainstorm{--c:#6b4a3a}.pp .k-solution{--c:#b0186f}.pp .k-test{--c:#c75a00}.pp .k-reflection{--c:#555}.pp .k-program{--c:#0f7a3d}.pp .k-cad{--c:#5b2fa0}.pp .k-research{--c:#8a6500}.pp .k-prototyping{--c:#0b57d0}.pp .k-drive{--c:#444}.pp .k-strategy{--c:#5b2fa0}
 .pp table{border-collapse:collapse;font-size:10.5px;margin-top:7px;width:auto;min-width:60%}
 .pp th,.pp td{border:1px solid #bbb;padding:4px 8px;text-align:left}.pp th{background:#f1f1f1;font-weight:600}
 .pp pre{font:10px/1.55 ui-monospace,"DejaVu Sans Mono",monospace;background:#f4f4f5;border:1px solid #ddd;border-radius:5px;padding:8px 10px;margin-top:7px;white-space:pre-wrap}
@@ -305,6 +305,51 @@ dialog.pageChoices{position:fixed;inset:auto;margin:0;width:238px;max-height:90v
 .nbdir .nbtile .nbdots{width:38px;height:38px;place-content:center}
 .crumb .backFolder{padding-right:19px;max-width:40%}.crumb button{overflow:hidden}.crumb button span{min-width:0}
 .crumb button span:not(.of){padding-right:0;mask-image:none}
+/* phase 2: labels, task headings, finish checklist, help, tour */
+#edit .bracket.k-prototyping>.badge,#edit .bracket.k-drive>.badge,#edit .bracket.k-strategy>.badge{background:var(--bg);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.pp .k-prototyping>.badge,.pp .k-drive>.badge,.pp .k-strategy>.badge{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+#edit>h1,#edit h1{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:34px 0 10px;padding:2px 0}
+#edit>h1:first-child{margin-top:8px}
+#edit h1:empty::before,#edit h1:has(>br:only-child)::before{content:'Task, e.g. Finish odom pod';color:var(--ink3);font-weight:600;pointer-events:none}
+.pp h1+h1,.pp .content h1{font-size:18px;margin:18px 0 6px}
+.tab.search{min-width:0}.tab.search kbd{margin-left:14px;padding-left:0}
+#finish{margin:34px 0 0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
+#finish[hidden]{display:none}
+#finish summary{cursor:pointer;font-weight:600;font-size:14px;letter-spacing:0;line-height:1.4;margin:0;padding:0;display:flex;align-items:center;gap:8px;list-style:none;color:var(--ink)}
+#finish summary::-webkit-details-marker{display:none}
+#finish summary span{margin-left:auto;font-weight:400;color:var(--ink3);font-size:12.5px}
+#finish ul{list-style:none;margin:10px 0 2px;padding:0}
+#finish li{display:flex;gap:9px;align-items:flex-start;padding:4px 0;color:var(--ink2);line-height:1.45}
+#finish li .ic{flex:none;margin-top:2px;color:var(--ink3)}#finish li.ok{color:var(--ink3)}#finish li.ok .ic{color:var(--s-program)}
+#finish li b{font-weight:500;color:var(--ink)}#finish li.ok b{color:var(--ink3);font-weight:400}
+#finish .done{color:var(--s-program)}
+dialog.help{max-width:640px}
+dialog.help h4{font-size:14px;margin:18px 0 6px;color:var(--ink)}
+dialog.help p,dialog.help li{font-size:13.5px;line-height:1.55;color:var(--ink2);margin:4px 0}
+dialog.help ul{padding-left:18px;margin:4px 0}
+dialog.help .lbls{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center;font-size:13px;margin:6px 0}
+dialog.help .lbls i.pill{font-style:normal;font-weight:600;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--c);color:var(--bg);justify-self:start}
+dialog.help .lbls i.pill.o{background:none;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+dialog.help .secs{display:grid;gap:4px;margin:6px 0}
+dialog.help .secs div{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink2)}
+dialog.help .secs b{color:var(--ink);font-weight:500}
+#tour{position:fixed;inset:0;z-index:90}
+#tour[hidden]{display:none}
+#tour .spot{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(15,20,30,.55);transition:all .25s ease;pointer-events:none}
+#tour .spot.none{box-shadow:none}
+#tour.dim{background:rgba(15,20,30,.55)}
+#tour .card{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--pop);color:var(--ink);border-radius:12px;padding:16px 16px 12px;box-shadow:0 12px 40px #0005;font-size:14.5px;line-height:1.5}
+#tour .card b{display:block;font-size:15px;margin-bottom:4px}
+#tour .card .row{display:flex;align-items:center;gap:8px;margin-top:12px}
+#tour .card .row small{color:var(--ink3);font-size:12px;margin-right:auto}
+#tour .card button{padding:6px 12px;border-radius:7px;font-size:13px}
+#tour .card button.next{background:var(--ink);color:var(--bg);font-weight:600}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.quick button{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;gap:6px;color:var(--ink2)}
+.quick button:hover{border-color:var(--accent);color:var(--ink)}
+.box .pg.cont{background:var(--soft);border-radius:8px;margin-bottom:4px}
+.box .pg.cont small{color:var(--accent)}
+
 }
 /* phase 1: locks, photos, messages, jobs */
 #lockbar{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:0 0 18px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
@@ -367,8 +412,8 @@ dialog .snapnote{font-size:12.5px;color:var(--ink3);margin:10px 2px 0}
 <main id=directory class=view></main><main id=home class=view></main>
 <main id=search class=view><div class=sbox><label class=sin><span id=qi></span><input id=q placeholder="Search notebook" autocomplete=off spellcheck=false aria-label="Search notebook"></label><div class=filters id=filters></div><div id=results></div></div></main>
 <main id=pageview class=view><div class=sub><div class=crumb id=crumb></div><div class=r><span id=edited></span><button class=ib id=pagesnap title="Add photos to this page"></button><button class=ib id=star title=Favorite></button><button class=ib id=more title="Page options"></button></div></div>
-<article class=page><div id=lockbar hidden role=note></div><button id=icon title="Change page icon"></button><h1 id=title contenteditable=plaintext-only data-tip=Untitled></h1><div class=props id=props></div><hr><div id=sub></div><div id=edit contenteditable=true data-tip="Type '/' for commands"></div></article></main>
-<div id=handles contenteditable=false><button id=plus title="Click to add below"></button><button draggable=true id=grip title="Drag to move, click for options"></button></div><div id=popup hidden></div><dialog id=modal></dialog><div id=toast hidden role=status aria-live=polite></div><div id=print></div>
+<article class=page><div id=lockbar hidden role=note></div><button id=icon title="Change page icon"></button><h1 id=title contenteditable=plaintext-only data-tip=Untitled></h1><div class=props id=props></div><hr><div id=sub></div><div id=edit contenteditable=true data-tip="Type '/' for commands"></div><details id=finish hidden open></details></article></main>
+<div id=handles contenteditable=false><button id=plus title="Click to add below"></button><button draggable=true id=grip title="Drag to move, click for options"></button></div><div id=popup hidden></div><dialog id=modal></dialog><div id=toast hidden role=status aria-live=polite></div><div id=tour hidden></div><div id=print></div>
 <script>
 const $=id=>document.getElementById(id)
 const P={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',file:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',print:'<path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',wrench:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4M12 8v4l3 2"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>',ruler:'<path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',table:'<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M3.5 15h17M10 4.5v15"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -380,8 +425,8 @@ const ICONS=['file','cal','book','gear','wrench','code','bulb','chart','ruler','
 function iconOf(p){if(!p)return 'file';if(P[p.icon])return p.icon;let e=(p.icon||'').replace(/\uFE0F/g,'');return EMOJI[e]||((p.kind==='practice'||/practice/i.test(p.name||''))?'cal':'file')}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const av=n=>'<span class="av" title="'+esc(n)+'">'+esc((n||'?').trim().charAt(0).toUpperCase()||'?')+'</span>'
-const colors={Problem:'problem',Build:'build',Brainstorm:'brainstorm',Solution:'solution',Test:'test',Reflection:'reflection',Program:'program'}
-const sectionInfo={Problem:'What needs solving',Build:'What was built or changed',Brainstorm:'Ideas and options',Solution:'The chosen approach',Test:'Measurements and results',Reflection:'What worked and next steps',Program:'Code and logic'}
+const colors={Problem:'problem',Build:'build',Brainstorm:'brainstorm',Solution:'solution',Test:'test',Reflection:'reflection',Program:'program',CAD:'cad',Research:'research',Prototyping:'prototyping',Drive:'drive',Strategy:'strategy'}
+const sectionInfo={Problem:'What went wrong or needs improvement',Build:'Assembly or a physical change',Brainstorm:'Ideas and alternatives',Solution:'The selected fix and the reason',Test:'What was tried and the result',Reflection:'What was learned and what comes next',Program:'Software and algorithms',CAD:'Models and design revisions',Research:'Rules, references and investigations',Prototyping:'Early versions of a design',Drive:'Driving the robot',Strategy:'Match and game strategy'}
 const EVENT={name:'UND Signature Event',when:'Jan 15–16',place:'Alerus Center',start:'2027-01-15',end:'2027-01-16',leadDays:75}
 const check='<input type=checkbox>'
 const key='ridge.paper.client.2',mobile=()=>innerWidth<=760
@@ -441,7 +486,7 @@ let b=db.pages.find(p=>vis(p)&&!p.parent&&/^build$/i.test((p.name||'').trim())&&
 function todayPractice(){let t=iso(new Date());return db.pages.find(p=>vis(p)&&isPractice(p)&&canEdit(p)&&(d=>d&&iso(d)===t)(pageDate(p)))}
 function makePractice(open=true){let d=new Date(),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0')
 let p=page(crypto.randomUUID(),mm+'/'+dd+'/'+d.getFullYear()+' - ','cal',practiceHome());p.kind='practice';p.props={date:iso(d),attending:[who]}
-p.html=['Problem','Build','Test','Reflection'].map(k=>'<div class="bracket k-'+colors[k]+'"><span class="badge" data-by="'+esc(who)+'">'+k+'</span><div class="body"><p><br></p></div></div>').join('');touch(p);db.pages.push(p)
+p.html='<h1><br></h1>'+['Problem','Build','Test','Reflection'].map(k=>'<div class="bracket k-'+colors[k]+'"><span class="badge" data-by="'+esc(who)+'">'+k+'</span><div class="body"><p><br></p></div></div>').join('');touch(p);db.pages.push(p)
 if(open){openPage(p);heading.focus();let r=document.createRange();r.selectNodeContents(heading);r.collapse(false);getSelection().removeAllRanges();getSelection().addRange(r)}else save()
 return p}
 function newPractice(){let t=todayPractice();if(t){openPage(t);toast('Today’s practice page is already started, so it’s open now.');return}makePractice(true)}
@@ -450,10 +495,10 @@ $('practice').onclick=newPractice
 $('hometab').onclick=()=>show('home')
 $('nbtab').onclick=()=>notebookMenu($('nbtab'))
 $('star').onclick=()=>{cur.fav=!cur.fav;nav();save()}
-heading.oninput=()=>{cur.name=heading.textContent;touch(cur);nav();save()}
+heading.oninput=()=>{cur.name=heading.textContent;touch(cur);nav();save();clearTimeout(sync.f);sync.f=setTimeout(()=>renderFinish(cur),400)}
 heading.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ed.focus()}}
 function serial(){let d=ed.cloneNode(true);serializeBlocks(d);d.querySelectorAll("img").forEach(i=>i.removeAttribute("src"));return clean(d.innerHTML)}
-function sync(){if(!canEdit(cur))return;let h=serial();if(h!==lastHtml){lastHtml=h;touch(cur);edited()}cur.html=h;save()}
+function sync(){if(!canEdit(cur))return;let h=serial();if(h!==lastHtml){lastHtml=h;touch(cur);edited()}cur.html=h;save();clearTimeout(sync.f);sync.f=setTimeout(()=>renderFinish(cur),400)}
 ed.oninput=e=>{if(!e.target.closest('.codebox'))sync()};ed.onchange=e=>{if(e.target.type!=='checkbox')return;e.target.toggleAttribute('checked',e.target.checked);sync()}
 ed.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
 function dialog(name){modal.replaceChildren();let h=document.createElement('b');h.textContent=name;modal.append(h);btn(modal,'',()=>modal.close(),'close').innerHTML=ic('x',14);if(!modal.open)modal.showModal()}
@@ -492,13 +537,13 @@ return {...p,id:ids.get(p.id),parent:ids.get(p.parent)||'',html:t.innerHTML}})
 let first=pages.find(p=>!p.trash&&!p.parent&&!p.system);if(!first)throw Error();db.pages.push(...pages);openPage(first)}catch{alert('Could not read this notebook backup.')}};i.click()})
 if(session||demo){modal.append(Object.assign(document.createElement('small'),{textContent:'Account'}));let x=btn(modal,'',openChangePassword);x.innerHTML=ic('pkey',15);x.append('Change password')}
 let note=document.createElement('p');note.textContent=session?'Signed in as '+who+'. Team pages sync to Supabase.':'The local notebook is saved in this browser only. Export before clearing browser data.';modal.append(note)}
-$('ws').onclick=()=>menu($('ws'),[['My work',()=>board(false),{icon:'check',desc:'Your assignments'}],['Team assignments',()=>board(true),{icon:'users',desc:'Everyone\'s work'}],['Trash',openBin,{icon:'trash',desc:'Restore pages'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password'}],...((session||demo)&&who==='Archer'?[['Invite teammate',openInvite,{icon:'uplus',desc:'Send or copy a sign-up link'}]]:[]),[session?'Sync & account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?who+' · Supabase':'Team notebook'}]])
+$('ws').onclick=()=>menu($('ws'),[['My work',()=>board(false),{icon:'check',desc:'Your assignments'}],['Team assignments',()=>board(true),{icon:'users',desc:'Everyone\'s work'}],['Trash',openBin,{icon:'trash',desc:'Restore pages'}],['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password'}],...((session||demo)&&who==='Archer'?[['Invite teammate',openInvite,{icon:'uplus',desc:'Send or copy a sign-up link'}]]:[]),[session?'Sync & account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?who+' · Supabase':'Team notebook'}]])
 function command(cmd,value){ed.focus();let s=getSelection();s.removeAllRanges();s.addRange(range);document.execCommand(cmd,false,value);sync()}
 pop.onmousedown=e=>e.preventDefault()
 ed.onmouseup=()=>{if(!canEdit(cur))return;let s=getSelection();if(s.isCollapsed||!s.rangeCount)return;range=s.getRangeAt(0).cloneRange();menu(range,[['B',()=>command('bold')],['I',()=>command('italic')],['U',()=>command('underline')],['H2',()=>command('formatBlock','h2')],['List',()=>command('insertUnorderedList')],['Clear',()=>command('removeFormat')]],true);let [b,i,u]=pop.children;b.style.fontWeight=700;i.style.fontStyle='italic';u.style.textDecoration='underline'}
 const testTable='<table><tbody><tr><th>Trial</th><th>Load</th><th>Result</th><th>Notes</th></tr><tr><td>1</td><td><br></td><td><br></td><td><br></td></tr><tr><td>2</td><td><br></td><td><br></td><td><br></td></tr><tr><td>3</td><td><br></td><td><br></td><td><br></td></tr></tbody></table><p><br></p>'
 ed.onkeydown=e=>{if(e.target?.closest('.codebox'))return;if(e.key!=='/'||e.ctrlKey||e.metaKey)return;e.preventDefault();range=getSelection().getRangeAt(0).cloneRange()
-menu(range,[...Object.keys(colors).map(k=>[k,()=>insertGroup(k),{group:'Notebook sections',dot:colors[k],desc:sectionInfo[k]}]),['Text',()=>command('formatBlock','p'),{group:'Blocks',icon:'text',desc:'Plain paragraph'}],['Heading 2',()=>command('formatBlock','h2'),{group:'Blocks',icon:'heading',desc:'Section heading'}],['Toggle heading 2',toggleHeading,{group:'Blocks',icon:'toggle',desc:'Collapsible heading'}],['Bulleted list',()=>command('insertUnorderedList'),{group:'Blocks',icon:'list',desc:'Simple list'}],['Numbered list',()=>command('insertOrderedList'),{group:'Blocks',icon:'numlist',desc:'Ordered steps'}],['To-do',()=>command('insertHTML','<p>'+check+' </p>'),{group:'Blocks',icon:'todo',desc:'Checkbox item'}],['Quote',()=>command('formatBlock','blockquote'),{group:'Blocks',icon:'quote',desc:'Call out a note'}],['Code',()=>insertCode(),{group:'Blocks',icon:'code',desc:'Program with a language',alias:'program python c++'}],['Photo',()=>insertPhotoHere(),{group:'Blocks',icon:'camera',desc:'Take or choose photos',alias:'image picture camera'}],['Test table',()=>command('insertHTML',testTable),{group:'Blocks',icon:'table',desc:'Trials, load, result',alias:'data'}],['Insert /',()=>command('insertText','/'),{group:'Blocks',icon:'slash',desc:'Type a slash'}]])
+menu(range,[...Object.keys(colors).map(k=>[k,()=>insertGroup(k),{group:'Notebook sections',dot:colors[k],desc:sectionInfo[k]}]),['Task heading',()=>insertTask(),{group:'Blocks',icon:'heading',desc:'One big heading per major task',alias:'heading 1 h1 goal'}],['Text',()=>command('formatBlock','p'),{group:'Blocks',icon:'text',desc:'Plain paragraph'}],['Heading 2',()=>command('formatBlock','h2'),{group:'Blocks',icon:'heading',desc:'Section heading'}],['Toggle heading 2',toggleHeading,{group:'Blocks',icon:'toggle',desc:'Collapsible heading'}],['Bulleted list',()=>command('insertUnorderedList'),{group:'Blocks',icon:'list',desc:'Simple list'}],['Numbered list',()=>command('insertOrderedList'),{group:'Blocks',icon:'numlist',desc:'Ordered steps'}],['To-do',()=>command('insertHTML','<p>'+check+' </p>'),{group:'Blocks',icon:'todo',desc:'Checkbox item'}],['Quote',()=>command('formatBlock','blockquote'),{group:'Blocks',icon:'quote',desc:'Call out a note'}],['Code',()=>insertCode(),{group:'Blocks',icon:'code',desc:'Program with a language',alias:'program python c++'}],['Photo',()=>insertPhotoHere(),{group:'Blocks',icon:'camera',desc:'Take or choose photos',alias:'image picture camera'}],['Test table',()=>command('insertHTML',testTable),{group:'Blocks',icon:'table',desc:'Trials, load, result',alias:'data'}],['Insert /',()=>command('insertText','/'),{group:'Blocks',icon:'slash',desc:'Type a slash'}]])
 pop.querySelector('button').focus({preventScroll:true})}
 function popButtons(){return [...pop.querySelectorAll('button')].filter(b=>!b.hidden)}
 function filterPop(q){let box=pop.querySelector('.q');box.hidden=!q;box.textContent='/'+q;for(let b of pop.querySelectorAll('button'))b.hidden=!!q&&!q.toLowerCase().split(/\s+/).every(w=>b.dataset.k?.includes(w));for(let g of pop.querySelectorAll('.g')){let n=g.nextElementSibling,any=false;while(n&&!n.matches('.g')){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any}let vis2=popButtons(),f=vis2.find(b=>q&&b.querySelector('b')?.textContent.toLowerCase().startsWith(q.toLowerCase()))||vis2[0];if(f)f.focus({preventScroll:true});pop.dataset.q=q;place()}
@@ -530,7 +575,7 @@ function decorate(p){arrange();if(!ed.querySelector('.codebox'))initBlocks();
 for(let i of ed.querySelectorAll('img[data-photo]')){i.loading='lazy';if(photos[i.dataset.photo])i.src=photos[i.dataset.photo];else if(session&&/^\d+$/.test(i.dataset.photo))loadPhoto(i)}
 renderProps(p);let s=$('sub');s.replaceChildren()
 for(let x of kids(p.id).filter(vis)){let b=btn(s,'',()=>{let book=tabs.active==='notebook';if(book)folderId=p.id;openPage(x,book)});b.title=x.name||'Untitled';b.innerHTML=ic(iconOf(x),17);let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t)}
-applyLock(p)}
+applyLock(p);renderFinish(p)}
 /* page properties */
 function renderProps(p){let el=$('props'),pr=p.props||{};el.replaceChildren()
 function row(icon,label,fn,fill){let k=document.createElement('div');k.className='k';k.innerHTML=ic(icon,15);k.append(label);let v=document.createElement(fn instanceof URL?'a':'button');v.className='v';if(fn instanceof URL){v.href=fn.href;v.target='_blank';v.rel='noopener'}else if(canEdit(p))v.onclick=fn;else v.disabled=true;if(!fill(v)){v.classList.add('none');v.textContent='Empty'}el.append(k,v)}
@@ -863,7 +908,7 @@ let mine=todos.filter(t=>t.owner===who),myOpen=mine.filter(t=>!t.done),myDone=mi
 let teamOpen=todos.filter(t=>!t.done)
 checkList=checks();let flagged=new Set(checkList.flatMap(c=>c.pages.map(p=>p.id))).size
 let mp=pages.filter(p=>p.fav||p.owner===who||p.by===who).sort((a,b)=>(!!b.fav-!!a.fav)||stamp(b)-stamp(a))
-let recent=[...pages].sort((a,b)=>stamp(b)-stamp(a)).slice(0,8)
+let recent=[...pages].sort((a,b)=>stamp(b)-stamp(a)).slice(0,8),cont=pages.filter(p=>p.by===who&&canEdit(p)).sort((a,b)=>stamp(b)-stamp(a))[0]
 let practices=pages.filter(p=>{if(!isPractice(p))return false;let d=pageDate(p);return d&&d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}).length
 let tops=kids('').filter(vis),count=id=>{let n=0;for(let k of kids(id).filter(vis))n+=1+count(k.id);return n}
 let days=Math.round((new Date(EVENT.start+'T00:00')-day0(now))/864e5),endDays=Math.round((new Date(EVENT.end+'T00:00')-day0(now))/864e5)
@@ -877,12 +922,12 @@ $('home').innerHTML='<div class=grid>'
 +'<div class=hacts><button class=pri data-act=practice>'+ic('cal',14)+(todayPractice()?'Today’s practice':'New practice')+'</button><button data-act=snap>'+ic('camera',14)+'Add photo</button><button data-act=page>'+ic('plus',14)+'New page</button><button data-act=pdf>'+ic('print',14)+'Export PDF</button></div></section>'
 +'<section class=box style="grid-area:d"><h3>'+ic('hist',15)+'Recent changes <span>Everyone</span></h3>'+check+(recent.map(p=>{let by=p.by===who?'You':p.by;return '<button class=rc data-open="'+esc(p.id)+'">'+av(p.by||'·')+'<span class=w>'+(by?'<b>'+esc(by)+'</b> edited ':'')+'<b>'+esc(p.name||'Untitled')+'</b>'+(by?'':' was added')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>'}).join('')||'<div class=empty>No changes yet.</div>')+'</section>'
 +'<section class=box style="grid-area:e"><h3 data-act=team>'+ic('users',15)+'Team jobs <span>'+teamOpen.length+' open</span></h3>'+(teamOpen.map(t=>todoRow(t,true)).join('')||'<div class=empty>No open team jobs.</div>')+'<div class=addwrap>'+ic('plus',14)+'<input class=addtodo data-owner=team placeholder="'+(isAdmin()?'Assign: @Kyle wire the intake':'Add a team job, @name to assign')+'" aria-label="Add a team job"><input type=date class=duein required aria-label="Due date (optional)" title="Due date (optional)"></div></section>'
-+'<section class=box style="grid-area:f"><h3>'+ic('file',15)+'Jump back in <span>'+mp.length+'</span></h3>'+(mp.slice(0,8).map(p=>'<button class=pg data-open="'+esc(p.id)+'">'+ic(p.fav?'star':lockOf(p)?'lock':iconOf(p),15)+'<span class=n>'+esc(p.name||'Untitled')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>').join('')||'<div class=empty>Pages you edit, own or favorite show here.</div>')+'<button class=morel data-act=notebook>'+ic('book',14)+'Browse notebook · '+tops.length+' section'+(tops.length===1?'':'s')+'</button></section></div>'
++'<section class=box style="grid-area:f"><h3>'+ic('file',15)+'Jump back in <span>'+mp.length+'</span></h3>'+quickPicks()+(cont?'<button class="pg cont" data-open="'+esc(cont.id)+'">'+ic('arrow',15)+'<span class=n>'+esc(cont.name||'Untitled')+'</span><small>Continue</small></button>':'')+(mp.filter(p=>p!==cont).slice(0,7).map(p=>'<button class=pg data-open="'+esc(p.id)+'">'+ic(p.fav?'star':lockOf(p)?'lock':iconOf(p),15)+'<span class=n>'+esc(p.name||'Untitled')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>').join('')||'<div class=empty>Pages you edit, own or favorite show here.</div>')+'<button class=morel data-act=notebook>'+ic('book',14)+'Browse notebook · '+tops.length+' section'+(tops.length===1?'':'s')+'</button></section></div>'
 let grid=$('home').querySelector('.grid'),boxes=[...grid.querySelectorAll('.box')],switcher=document.createElement('div')
 switcher.className='switcher';grid.append(switcher)
 function choose(i){homePanel=i;boxes.forEach((b,j)=>{b.classList.toggle('chosen',i===j);switcher.children[j].setAttribute('aria-pressed',String(i===j))})}
 ;['Messages','My jobs','Recent','Team','Pages'].forEach((name,i)=>btn(switcher,name,()=>choose(i)))
-choose(homePanel);drawSky()}
+choose(homePanel);drawSky();maybeTour()}
 const TEMPLATES=[{name:'Practice log',icon:'cal',secs:['Problem','Build','Test','Reflection']},{name:'Design iteration',icon:'bulb',secs:['Problem','Brainstorm','Solution'],home:/ideation|design|brainstorm/i},{name:'Test report',icon:'chart',secs:['Problem','Test','Reflection'],home:/test|optimi/i},{name:'Code notes',icon:'code',secs:['Program','Test','Reflection'],home:/program|code/i}]
 function makeTemplate(t){if(t.name==='Practice log')return newPractice()
 let d=new Date(),parent=db.pages.find(p=>vis(p)&&!p.parent&&t.home.test(p.name||''))
@@ -987,8 +1032,9 @@ if(j>=3)for(let [x,y] of pts){let t=(.1+r()**2)*h*[0,0,0,.04,.105,.22][j]*(.23+M
 })
 if(!night&&c.clientWidth>520){g.strokeStyle='#284e71';g.lineWidth=2;for(let [x,y,l] of [[.13,.5,13],[.18,.46,9],[.215,.52,7],[.88,.47,9]]){g.beginPath();g.moveTo(x*w-l,y*h);g.quadraticCurveTo(x*w-3,y*h,x*w,y*h+5);g.quadraticCurveTo(x*w+3,y*h-3,x*w+l,y*h-3);g.stroke()}}
 }
-$('home').onclick=e=>{let t=e.target.closest('[data-open],[data-act],[data-todo],[data-del],[data-check],[data-tpl],[data-edit],[data-seen],[data-delmsg]');if(!t)return
+$('home').onclick=e=>{let t=e.target.closest('[data-open],[data-act],[data-todo],[data-del],[data-check],[data-tpl],[data-edit],[data-seen],[data-delmsg],[data-quick]');if(!t)return
 if(t.dataset.edit){let x=todoIndex.get(t.dataset.edit);if(x)editTodo(x);return}
+if(t.dataset.quick){runQuick(t.dataset.quick);return}
 if(t.dataset.seen){markSeen([t.dataset.seen]);return}
 if(t.dataset.delmsg){if(confirm('Delete this message for everyone?'))deleteMessage(t.dataset.delmsg);return}
 if(t.dataset.todo){let x=todoIndex.get(t.dataset.todo);if(x)toggleTodo(x);return}
@@ -1113,6 +1159,71 @@ modal.append(Object.assign(document.createElement('small'),{textContent:'Due dat
 btn(modal,'Save',()=>{x.text=i.value.trim()||x.text;x.owner=o.value==='Anyone'?'':o.value;if(dd.value)x.due=dd.value;else delete x.due;touch(t.store);save();modal.close();renderHome()},'primary')
 btn(modal,'Delete job',()=>{removeTodo(t);modal.close()},'secondary').style.color='var(--red)'}
 function pageMenu(anchor){menu(anchor,[['Blank page',()=>add(),{icon:'file',desc:'Start from nothing'}],...TEMPLATES.map(x=>[x.name,()=>makeTemplate(x),{icon:x.icon,desc:x.secs.join(' · ')}])])}
+/* phase 2: task headings, finish checklist, help page, first-login tour, quick picks */
+function insertTask(){let n=range&&blockOf(range.startContainer);while(n&&n.parentNode!==ed)n=n.parentNode
+let h=document.createElement('h1');h.innerHTML='<br>'
+if(n&&n.matches('p')&&!n.textContent.trim()&&!n.querySelector('img'))n.replaceWith(h);else if(n)n.after(h);else ed.append(h)
+caret(h);sync()}
+function finishChecks(p){let a=analyze(p),el=a.el,secs=a.secs,out=[],t=(x)=>(x?.textContent||'').trim()
+out.push([/^\d{1,2}\/\d{1,2}\/\d{2,4}\s*-\s*\S.{2,}/.test((p.name||'').trim()),'Title has the date and the day’s goals','e.g. 12/19/2026 - Finish odom pod'])
+out.push([!!el.querySelector('h1')&&(!!t(el.querySelector('h1'))),'Each major task has a task heading','Type / then Task heading'])
+out.push([secs.length>0&&secs.every(x=>t(x.body).length>15||x.body?.querySelector('img,table,pre')),'Every section says what actually happened','Empty sections: '+secs.filter(x=>!(t(x.body).length>15||x.body?.querySelector('img,table,pre'))).map(x=>x.k).join(', ')])
+let imgs=[...el.querySelectorAll('img')]
+out.push([imgs.length>0,'At least one photo','Use the camera button to add one'])
+if(imgs.length)out.push([imgs.every(i=>{let n=i.nextElementSibling;while(n&&n.tagName==='IMG')n=n.nextElementSibling;return (n&&n.matches('p.cap'))||(i.alt&&i.alt!=='Photo')}),'Photos have captions','Say what part or change each photo shows'])
+let tests=secs.filter(x=>x.k==='Test');if(tests.length)out.push([tests.every(x=>x.body?.querySelector('table')||/\d/.test(t(x.body))),'Test results have real numbers','Setup, measurements, units, number of tries'])
+out.push([secs.some(x=>x.k==='Reflection'&&t(x.body).length>10),'The result or next step is clear','Add a Reflection: what was learned, what’s next'])
+if(secs.some(x=>x.k==='Program'))out.push([secs.filter(x=>x.k==='Program').some(x=>/github|version|commit|branch|v\d/i.test(t(x.body))),'Program work names the code version','Mention the GitHub version or commit'])
+return out}
+function renderFinish(p){let f=$('finish');if(!f)return;if(!p||view!=='page'||!isPractice(p)||!canEdit(p)){f.hidden=true;return}
+let c=finishChecks(p),n=c.filter(x=>x[0]).length,open=f.dataset.init?f.open:n<c.length;f.dataset.init=1
+f.innerHTML='<summary>'+ic('check',15)+'Before you finish <span'+(n===c.length?' class=done':'')+'>'+(n===c.length?'All done':n+' of '+c.length)+'</span></summary><ul>'+c.map(([ok,label,hint])=>'<li class="'+(ok?'ok':'')+'">'+ic(ok?'check':'alert',15)+'<span><b>'+esc(label)+'</b>'+(ok?'':'<br>'+esc(hint))+'</span></li>').join('')+'</ul>';f.open=open;f.hidden=false}
+function openHelp(){dialog('How the notebook works');modal.classList.add('help');modal.addEventListener('close',()=>modal.classList.remove('help'),{once:true})
+let h=(tag,html)=>{let e=document.createElement(tag);e.innerHTML=html;modal.append(e);return e}
+h('p','Ridge Paper is the team’s engineering notebook. Everyone can read every page. Write what actually happened, in your own words.')
+h('h4','Where things go')
+let tops=kids('').filter(vis),secs=h('div','');secs.className='secs'
+let n=id=>{let c=0;for(let k of kids(id).filter(vis))c+=1+n(k.id);return c}
+for(let t of tops)secs.insertAdjacentHTML('beforeend','<div>'+ic(lockOf(t)?'lock':iconOf(t),15)+'<b>'+esc(t.name||'Untitled')+'</b>'+(n(t.id)?' · '+n(t.id)+(n(t.id)===1?' page':' pages'):'')+(lockOf(t)?' · locked, read only':'')+'</div>')
+let ph=get(practiceHome());h('p','New practice pages go in <b>'+esc(ph?.name||'the notebook')+'</b> automatically, next to the latest practices. Use Move to… in the page menu if something belongs somewhere else.')
+h('h4','Writing a practice entry')
+h('ul','<li><b>Title</b> = date + the day’s goals, e.g. <i>12/19/2026 - Finish odom pod</i>.</li><li><b>Task heading</b> for each major task (type / then Task heading). Keep each task’s work together, in the order it happened.</li><li>Inside a task, add colored <b>labels</b> (type /). They can repeat; there’s no fixed order.</li><li>The <b>Before you finish</b> box at the bottom of the page checks the basics for you.</li>')
+let l=h('div','');l.className='lbls'
+for(let k of Object.keys(colors))l.insertAdjacentHTML('beforeend','<i class="pill k-'+colors[k]+(['Prototyping','Drive','Strategy'].includes(k)?' o':'')+'">'+k+'</i><span>'+esc(sectionInfo[k])+'</span>')
+h('h4','Photos')
+h('p','Tap the camera button, pick the page and the part of the page, add a caption, then take or choose photos. Put photos next to what they show and say what changed.')
+h('h4','Jobs and messages')
+h('p','Messages from '+ADMIN+' show first on Home; tap Got it once you’ve read one. Your jobs are under My jobs. Late jobs turn red. Tick the box when a job is done.')
+h('h4','Locked pages')
+h('p','A lock means '+ADMIN+' has finished that page or section. You can read it and print it, but not change it or add pages inside it. If something needs fixing, message '+ADMIN+'.')
+h('h4','Notebook rules')
+h('ul','<li>Write what actually happened, and why. Not just “we worked on the robot.”</li><li>Keep failures and unfinished work. They explain why the next version exists.</li><li>Show real test results: setup, measurements, units, number of tries.</li><li>Credit other teams’ videos, research or ideas.</li><li>Write entries yourself. No AI-written text in the judged notebook, and don’t rewrite old entries after the fact.</li>')
+btn(modal,'Show me the quick tour',()=>{modal.close();show('home');setTimeout(()=>startTour(),150)},'secondary')}
+const TOUR=[['#msgbox','Messages','Notes from '+'Archer'+' show up here first. Tap Got it once you’ve read one.'],
+['.grid>.box[style*="grid-area:b"]','Your jobs','What you’re assigned, with due dates. Late jobs turn red. Tick the box when it’s done.'],
+['#snap','Add photos','Take a photo of what you built. Pick the page and the section, and it goes straight into the notebook.'],
+['#practice','Today’s practice','Starts today’s page with the date in the title. Add the day’s goals after the dash.'],
+['#nbtab','The notebook','Every section of the notebook. A lock means the page is finished and read only.'],
+['#ws','Help any time','This menu has How the notebook works, your jobs, Trash and settings.']]
+function maybeTour(){if(document.body.classList.contains('signedout')||!$('tour').hidden)return;let q=new URLSearchParams(location.search).get('tour');if(demo&&q!=='1')return;let k='ridge.tour.'+who;try{if(localStorage.getItem(k)&&q!=='1')return;}catch{}setTimeout(()=>{if(view!=='home'||document.body.classList.contains('signedout'))return;try{if(!demo)localStorage.setItem(k,'1')}catch{}startTour()},500)}
+function startTour(){let t=$('tour'),i=0;t.hidden=false
+function end(){t.hidden=true;t.replaceChildren();removeEventListener('resize',draw)}
+function draw(){if(t.hidden)return;let [sel,title,text]=TOUR[i],el=document.querySelector(sel)
+if(el&&mobile()){let g=$('home').querySelector('.grid'),bx=el.closest('.grid>.box');if(bx){let j=[...g.querySelectorAll('.box')].indexOf(bx);g.querySelector('.switcher')?.children[j]?.click()}}
+let r=el?.getBoundingClientRect(),vis2=r&&r.width>0&&r.height>0
+t.replaceChildren();t.className=vis2?'':'dim';let s=document.createElement('div');s.className='spot'+(vis2?'':' none');t.append(s)
+if(vis2){let pad=6;Object.assign(s.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'})}
+let c=document.createElement('div');c.className='card';c.setAttribute('role','dialog');c.setAttribute('aria-label',title);t.append(c)
+let b=document.createElement('b');b.textContent=title;let p=document.createElement('div');p.textContent=text;let row=document.createElement('div');row.className='row';c.append(b,p,row)
+let st=document.createElement('small');st.textContent=(i+1)+' of '+TOUR.length;row.append(st);btn(row,'Skip',end);btn(row,i===TOUR.length-1?'Done':'Next',()=>{i++;if(i>=TOUR.length)end();else draw()},'next').focus()
+let cw=c.offsetWidth,chh=c.offsetHeight,x,y
+if(vis2){x=Math.min(innerWidth-cw-12,Math.max(12,r.left+r.width/2-cw/2));y=r.bottom+14+chh<innerHeight?r.bottom+14:r.top-14-chh;if(y<12)y=Math.min(innerHeight-chh-12,r.top+20)}else{x=(innerWidth-cw)/2;y=(innerHeight-chh)/2}
+c.style.left=x+'px';c.style.top=y+'px'}
+addEventListener('resize',draw);t.onclick=e=>{if(e.target===t)end()};t.onkeydown=e=>{if(e.key==='Escape')end()};draw()}
+const ROLES={Kyle:'build',Daniel:'code',Micah:'code',Archer:'lead'}
+function quickPicks(){let r=ROLES[who],items=r==='build'?[['snap','camera','Add photo'],['practice','cal','Today’s practice']]:r==='code'?[['code','code','Code notes'],['practice','cal','Today’s practice']]:[['help','book','How it works'],['practice','cal','Today’s practice']]
+return '<div class=quick>'+items.map(([k,i,l])=>'<button data-quick="'+k+'">'+ic(i,13)+esc(l)+'</button>').join('')+'</div>'}
+function runQuick(k){if(k==='snap')snap();if(k==='practice')newPractice();if(k==='help')openHelp();if(k==='code')makeTemplate(TEMPLATES.find(t=>t.name==='Code notes'))}
 /* search */
 let sq={k:'All',by:'Anyone',when:'Any date'}
 function renderSearch(){let f=$('filters');f.replaceChildren();$('qi').innerHTML=ic('search',18)

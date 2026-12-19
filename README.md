@@ -40,7 +40,7 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 
 - **Top bar:** just the notebook name, search, one **+ New** button (today's practice, add photo, blank page, templates), a small sync dot (green synced, amber saving, grey offline) and your avatar. Everything else lives in the **R menu**, now grouped into Notebook, Team and You.
 - **Home:** one main button (Start or Continue today's practice) plus Add photo, "Pick up where you left off", messages from Archer (hidden when there are none), jobs with a Mine / Team switch, a readiness ring for the next competition, and recent pages.
-- **Pages:** empty properties stay tucked away behind "+ Add a property". Under each page an **Add section** row offers Problem, Build, Test and Reflection, with the rest under More. On phones, a back button replaces the breadcrumb.
+- **Pages:** empty properties stay tucked away behind "+ Add a property". Under each page an **Add section** row offers Problem, Design, Build, Test and Reflection, with the rest under More. Design is for figuring out how to build something: measurements, angles and sketches. On phones, a back button replaces the breadcrumb.
 - **Motion:** pages fade in, ticked jobs and read messages fold away, photos pulse while they upload, and dialogs slide up as a sheet on phones. All of it switches off when the device is set to reduce motion.
 
 ## Writing in pages (blocks)

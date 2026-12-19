@@ -5,10 +5,10 @@
 *{box-sizing:border-box}
 :root{color-scheme:light}
 body{margin:0;--bg:#fff;--ink:#37352f;--ink2:#787774;--ink3:#a5a4a0;--line:#e9e9e7;--hover:#f1f1ef;--soft:#f7f7f5;--pop:#fff;--red:#e03e3e;--accent:#2383e2;
---s-problem:#e03e3e;--s-build:#0b6e99;--s-brainstorm:#64473a;--s-solution:#ad1a72;--s-test:#d9730d;--s-reflection:#9b9a97;--s-program:#0f7b6c;--s-cad:#6940a5;--s-research:#b8860b;--s-prototyping:#0b6e99;--s-drive:#787774;--s-strategy:#6940a5;--gray:#9b9a97;
+--s-problem:#e03e3e;--s-build:#0b6e99;--s-brainstorm:#64473a;--s-solution:#ad1a72;--s-test:#d9730d;--s-reflection:#9b9a97;--s-program:#0f7b6c;--s-cad:#6940a5;--s-research:#b8860b;--s-design:#5f8f1a;--s-prototyping:#0b6e99;--s-drive:#787774;--s-strategy:#6940a5;--gray:#9b9a97;
 font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 body.dark{color-scheme:dark;--bg:#191919;--ink:rgba(255,255,255,.86);--ink2:rgba(255,255,255,.5);--ink3:rgba(255,255,255,.32);--line:rgba(255,255,255,.09);--hover:rgba(255,255,255,.055);--soft:#202020;--pop:#252525;--red:#ff7369;
---s-problem:#ff7369;--s-build:#529cca;--s-brainstorm:#b9917a;--s-solution:#e255a1;--s-test:#ffa344;--s-reflection:#979a9b;--s-program:#4dab9a;--s-cad:#9a6dd7;--s-research:#e0b84a;--s-prototyping:#529cca;--s-drive:#9b9a97;--s-strategy:#9a6dd7}
+--s-problem:#ff7369;--s-build:#529cca;--s-brainstorm:#b9917a;--s-solution:#e255a1;--s-test:#ffa344;--s-reflection:#979a9b;--s-program:#4dab9a;--s-cad:#9a6dd7;--s-research:#e0b84a;--s-design:#9ccf5a;--s-prototyping:#529cca;--s-drive:#9b9a97;--s-strategy:#9a6dd7}
 button,input,select{font:inherit;color:inherit;background:none;border:0;outline-offset:2px}
 button{cursor:pointer;display:flex;gap:8px;align-items:center;text-align:left;border-radius:5px;padding:5px 8px;white-space:nowrap}
 button:hover{background:var(--hover)}
@@ -17,7 +17,7 @@ button:hover{background:var(--hover)}
 a{color:inherit}
 .av{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;font-weight:600;color:var(--ink2);background:var(--hover);border:1px solid var(--line);flex:none;line-height:1}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--gray));display:inline-block;flex:none}
-.k-problem{--c:var(--s-problem)}.k-build{--c:var(--s-build)}.k-brainstorm{--c:var(--s-brainstorm)}.k-solution{--c:var(--s-solution)}.k-test{--c:var(--s-test)}.k-reflection{--c:var(--s-reflection)}.k-program{--c:var(--s-program)}.k-cad{--c:var(--s-cad)}.k-research{--c:var(--s-research)}.k-prototyping{--c:var(--s-prototyping)}.k-drive{--c:var(--s-drive)}.k-strategy{--c:var(--s-strategy)}
+.k-problem{--c:var(--s-problem)}.k-build{--c:var(--s-build)}.k-brainstorm{--c:var(--s-brainstorm)}.k-solution{--c:var(--s-solution)}.k-test{--c:var(--s-test)}.k-reflection{--c:var(--s-reflection)}.k-program{--c:var(--s-program)}.k-cad{--c:var(--s-cad)}.k-research{--c:var(--s-research)}.k-design{--c:var(--s-design)}.k-prototyping{--c:var(--s-prototyping)}.k-drive{--c:var(--s-drive)}.k-strategy{--c:var(--s-strategy)}
 /* top bar */
 .top{position:sticky;top:0;z-index:5;height:46px;display:flex;align-items:center;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--bg)}
 .ws{font-weight:600;font-size:14px;padding:4px 8px;margin-right:6px;gap:8px}
@@ -240,7 +240,7 @@ body,body.dark{background:#fff!important;color:#111;--ink3:#888}
 .pp .badge{display:inline-block;background:var(--c,#555);color:#fff;font-size:9.5px;font-weight:600;padding:3px 12px;border-radius:999px;margin-left:-18px;position:relative;z-index:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pp .badge[data-by]:after{content:"· " attr(data-by);font-weight:400;opacity:.9;margin-left:6px}
 .pp .body{position:relative;z-index:1}
-.pp .k-problem{--c:#c8102e}.pp .k-build{--c:#0b57d0}.pp .k-brainstorm{--c:#6b4a3a}.pp .k-solution{--c:#b0186f}.pp .k-test{--c:#c75a00}.pp .k-reflection{--c:#555}.pp .k-program{--c:#0f7a3d}.pp .k-cad{--c:#5b2fa0}.pp .k-research{--c:#8a6500}.pp .k-prototyping{--c:#0b57d0}.pp .k-drive{--c:#444}.pp .k-strategy{--c:#5b2fa0}
+.pp .k-problem{--c:#c8102e}.pp .k-build{--c:#0b57d0}.pp .k-brainstorm{--c:#6b4a3a}.pp .k-solution{--c:#b0186f}.pp .k-test{--c:#c75a00}.pp .k-reflection{--c:#555}.pp .k-program{--c:#0f7a3d}.pp .k-cad{--c:#5b2fa0}.pp .k-research{--c:#8a6500}.pp .k-design{--c:#4a6e10}.pp .k-prototyping{--c:#0b57d0}.pp .k-drive{--c:#444}.pp .k-strategy{--c:#5b2fa0}
 .pp table{border-collapse:collapse;font-size:10.5px;margin-top:7px;width:auto;min-width:60%}
 .pp th,.pp td{border:1px solid #bbb;padding:4px 8px;text-align:left}.pp th{background:#f1f1f1;font-weight:600}
 .pp pre{font:10px/1.55 ui-monospace,"DejaVu Sans Mono",monospace;background:#f4f4f5;border:1px solid #ddd;border-radius:5px;padding:8px 10px;margin-top:7px;white-space:pre-wrap}
@@ -649,8 +649,8 @@ const ICONS=['file','cal','book','gear','wrench','code','bulb','chart','ruler','
 function iconOf(p){if(!p)return 'file';if(P[p.icon])return p.icon;let e=(p.icon||'').replace(/\uFE0F/g,'');return EMOJI[e]||((p.kind==='practice'||/practice/i.test(p.name||''))?'cal':'file')}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const av=n=>'<span class="av" title="'+esc(n)+'">'+esc((n||'?').trim().charAt(0).toUpperCase()||'?')+'</span>'
-const colors={Problem:'problem',Build:'build',Brainstorm:'brainstorm',Solution:'solution',Test:'test',Reflection:'reflection',Program:'program',CAD:'cad',Research:'research',Prototyping:'prototyping',Drive:'drive',Strategy:'strategy'}
-const sectionInfo={Problem:'What went wrong or needs improvement',Build:'Assembly or a physical change',Brainstorm:'Ideas and alternatives',Solution:'The selected fix and the reason',Test:'What was tried and the result',Reflection:'What was learned and what comes next',Program:'Software and algorithms',CAD:'Models and design revisions',Research:'Rules, references and investigations',Prototyping:'Early versions of a design',Drive:'Driving the robot',Strategy:'Match and game strategy'}
+const colors={Problem:'problem',Design:'design',Build:'build',Brainstorm:'brainstorm',Solution:'solution',Test:'test',Reflection:'reflection',Program:'program',CAD:'cad',Research:'research',Prototyping:'prototyping',Drive:'drive',Strategy:'strategy'}
+const sectionInfo={Problem:'What went wrong or needs improvement',Design:'Figuring out how to build it: measurements, angles, sketches',Build:'Assembly or a physical change',Brainstorm:'Ideas and alternatives',Solution:'The selected fix and the reason',Test:'What was tried and the result',Reflection:'What was learned and what comes next',Program:'Software and algorithms',CAD:'Models and design revisions',Research:'Rules, references and investigations',Prototyping:'Early versions of a design',Drive:'Driving the robot',Strategy:'Match and game strategy'}
 const EVENT={name:'UND Signature Event',when:'Jan 15–16',place:'Alerus Center',start:'2027-01-15',end:'2027-01-16',leadDays:75}
 const check='<input type=checkbox>'
 const key='ridge.paper.client.2',mobile=()=>innerWidth<=760
@@ -1066,7 +1066,7 @@ box.append(bar,area);requestAnimationFrame(size);return box
 function serializeBlocks(d){
 let originals=ed.querySelectorAll('.codebox')
 d.querySelectorAll('.codebox').forEach((b,i)=>{let src=originals[i],pre=document.createElement('pre');pre.dataset.lang=src.querySelector('select').value;pre.textContent=src.querySelector('textarea').value;b.replaceWith(pre)})
-d.querySelectorAll('.blockHover,.target,.sel,.dropa,.dropb,.dropl,.dropr').forEach(n=>n.classList.remove('blockHover','target','sel','dropa','dropb','dropl','dropr'));d.querySelectorAll('[class=""]').forEach(n=>n.removeAttribute('class'))
+d.querySelectorAll('.blockHover,.target,.sel,.dropa,.dropb,.dropl,.dropr,.born,.ticking').forEach(n=>n.classList.remove('blockHover','target','sel','dropa','dropb','dropl','dropr','born','ticking'));d.querySelectorAll('[class=""]').forEach(n=>n.removeAttribute('class'))
 }
 function initBlocks(){
 for(let pre of ed.querySelectorAll('pre'))pre.replaceWith(codeBox(pre.textContent,pre.dataset.lang||'Plain text'))
@@ -1455,7 +1455,7 @@ function mark(){for(let b of chips.children)b.classList.toggle('on',where.i>=0?b
 function draw(){chips.replaceChildren();let p=get(sel.value),secs=p?analyze(p).secs:[],kinds=secs.map(x=>x.k)
 where=p?{i:kinds.lastIndexOf('Build'),kind:'Build'}:{i:-1,kind:'Build'}
 secs.forEach((x,i)=>{let b=btn(chips,'',()=>{where={i};mark()});b.dataset.i=i;b.innerHTML='<i class="dot k-'+(colors[x.k]||'')+'"></i>';let txt=(x.body?.textContent||'').trim().replace(/\s+/g,' ').slice(0,28);b.append((x.k||'Section')+(txt?' · '+txt:''));b.title=(x.k||'')+(txt?': '+txt:'')})
-let addNew=()=>{for(let k of p?['Problem','Build','Test','Solution']:['Problem','Build','Test']){let b=btn(chips,'',()=>{where={i:-1,kind:k};mark()},'add');b.dataset.k=k;b.innerHTML=ic('plus',13);b.append((p?'New ':'')+k)}}
+let addNew=()=>{for(let k of p?['Problem','Design','Build','Test','Solution']:['Problem','Design','Build','Test']){let b=btn(chips,'',()=>{where={i:-1,kind:k};mark()},'add');b.dataset.k=k;b.innerHTML=ic('plus',13);b.append((p?'New ':'')+k)}}
 if(secs.length&&where.i>=0){let m=btn(chips,'',()=>{m.remove();addNew();mark()},'add');m.innerHTML=ic('plus',13);m.append('New section')}else addNew()
 mark()}
 sel.onchange=draw;draw()
@@ -1592,7 +1592,7 @@ if(secs.some(x=>x.k==='Program'))out.push([secs.filter(x=>x.k==='Program').some(
 return out}
 
 /* phase 5: add a section without knowing about / */
-const MAIN_SECS=['Problem','Build','Test','Reflection']
+const MAIN_SECS=['Problem','Design','Build','Test','Reflection']
 function renderAddSec(p){let b=$('addsec');b.replaceChildren();if(!canEdit(p)||!analyze(p).secs.length&&!isPractice(p))return
 let l=document.createElement('span');l.className='al';l.textContent='Add a section';b.append(l)
 for(let k of MAIN_SECS){let x=btn(b,'',()=>appendSection(k),'as k-'+colors[k]);x.innerHTML='<i></i>'+k}

@@ -4,11 +4,207 @@
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light}
-body{margin:0;--bg:#fff;--ink:#37352f;--ink2:#787774;--ink3:#a5a4a0;--line:#e9e9e7;--hover:#f1f1ef;--soft:#f7f7f5;--pop:#fff;--red:#e03e3e;--accent:#2383e2;
---s-problem:#e03e3e;--s-build:#0b6e99;--s-brainstorm:#64473a;--s-solution:#ad1a72;--s-test:#d9730d;--s-reflection:#9b9a97;--s-program:#0f7b6c;--s-cad:#6940a5;--s-research:#b8860b;--s-prototyping:#0b6e99;--s-drive:#787774;--s-strategy:#6940a5;--gray:#9b9a97;
-font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-body.dark{color-scheme:dark;--bg:#191919;--ink:rgba(255,255,255,.86);--ink2:rgba(255,255,255,.5);--ink3:rgba(255,255,255,.32);--line:rgba(255,255,255,.09);--hover:rgba(255,255,255,.055);--soft:#202020;--pop:#252525;--red:#ff7369;
---s-problem:#ff7369;--s-build:#529cca;--s-brainstorm:#b9917a;--s-solution:#e255a1;--s-test:#ffa344;--s-reflection:#979a9b;--s-program:#4dab9a;--s-cad:#9a6dd7;--s-research:#e0b84a;--s-prototyping:#529cca;--s-drive:#9b9a97;--s-strategy:#9a6dd7}
+/* tokens: design/tokens.css */
+body, .rp-light {
+  color-scheme: light;
+  /* surfaces and text */
+  --bg: #ffffff;
+  --soft: #f7f7f5;
+  --hover: #f1f1ef;
+  --pop: #ffffff;
+  --line: #e9e9e7;
+  --line-strong: var(--ink3);
+  --ink: #37352f;
+  --ink2: #6b6a66;
+  --ink3: #8b8a85;
+  /* accent */
+  --accent: #1a71c7;
+  --accent-soft: #eef5fc;
+  --accent-bg: #1a71c7;
+  --on-accent: #ffffff;
+  --accent-bg-hover: #155ea6;
+  --focus: var(--accent);
+  /* states */
+  --red: #da2323;
+  --danger-soft: #fef4f4;
+  --success: #0f7b6c;
+  --success-soft: #ecf6f3;
+  --warning: #946200;
+  --warning-soft: #fbf3db;
+  --on-label: #ffffff;
+  /* section labels (screen) */
+  --s-problem: #da2323;
+  --s-build: #0b6e99;
+  --s-brainstorm: #64473a;
+  --s-solution: #ad1a72;
+  --s-test: #ab5b0a;
+  --s-reflection: #71706d;
+  --s-program: #0f7b6c;
+  --s-cad: #6940a5;
+  --s-research: #8f6809;
+  --s-prototyping: #0b6e99;
+  --s-drive: #706f6c;
+  --s-strategy: #6940a5;
+  /* toast and scrim */
+  --inverse-bg: #2f2f2d;
+  --inverse-ink: #ffffff;
+  --inverse-accent: #9cc9ff;
+  --scrim: rgba(15,15,15,0.45);
+  /* ridge art (hero, sign-in) */
+  --art-sky-1: #91c6ef;
+  --art-sky-2: #d9eefc;
+  --art-sky-3: #fff4dc;
+  --art-sky-4: #c2dcef;
+  --art-sun: #fffbe8;
+  --art-band-1: #b9d3e6;
+  --art-band-2: #8fb6d4;
+  --art-band-3: #6393b9;
+  --art-band-4: #3d7099;
+  --art-band-5: #1d4e76;
+  --art-band-6: #113650;
+  --hero-ink: #122f50;
+  --hero-chip-bg: rgba(255,255,255,0.78);
+  --hero-chip-ink: #1d3a57;
+  --hero-btn-bg: #ffffff;
+  --hero-btn-ink: #16324d;
+  --hero-ghost-bg: rgba(9,21,38,0.35);
+  /* shadows */
+  --sh-1: 0 1px 2px rgba(15,15,15,0.08);
+  --sh-2: 0 0 0 1px rgba(15,15,15,0.05), 0 4px 8px rgba(15,15,15,0.08), 0 12px 32px rgba(15,15,15,0.16);
+  /* print (theme-independent) */
+  --p-paper: #ffffff;
+  --p-ink: #111111;
+  --p-meta: #666666;
+  --p-line: #bbbbbb;
+  --p-problem: #c8102e;
+  --p-build: #0b57d0;
+  --p-brainstorm: #6b4a3a;
+  --p-solution: #b0186f;
+  --p-test: #b35000;
+  --p-reflection: #555555;
+  --p-program: #0f7a3d;
+  --p-cad: #5b2fa0;
+  --p-research: #8a6500;
+  --p-prototyping: #0b57d0;
+  --p-drive: #444444;
+  --p-strategy: #5b2fa0;
+  /* spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  /* radii */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+  /* type */
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-base: 14px;
+  --t-md: 16px;
+  --t-lg: 20px;
+  --t-xl: 24px;
+  --t-2xl: 28px;
+  --t-3xl: 40px;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --w-bold: 700;
+  /* controls */
+  --c-sm: 28px;
+  --c-md: 32px;
+  --c-lg: 40px;
+  --c-tap: 44px;
+  /* motion */
+  --dur-fast: 150ms;
+  --dur: 200ms;
+  --dur-slow: 250ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  /* legacy alias kept for old code */
+  --gray: var(--s-reflection);
+}
+
+body.dark, .rp-dark {
+  color-scheme: dark;
+  /* surfaces and text */
+  --bg: #191919;
+  --soft: #202020;
+  --hover: rgba(255,255,255,0.055);
+  --pop: #252525;
+  --line: rgba(255,255,255,0.09);
+  --line-strong: var(--ink3);
+  --ink: rgba(255,255,255,0.86);
+  --ink2: rgba(255,255,255,0.5);
+  --ink3: rgba(255,255,255,0.4);
+  /* accent */
+  --accent: #3c91e5;
+  --accent-soft: #1b2733;
+  --accent-bg: #1a71c7;
+  --on-accent: #ffffff;
+  --accent-bg-hover: #155ea6;
+  --focus: var(--accent);
+  /* states */
+  --red: #ff7369;
+  --danger-soft: #3b1d1d;
+  --success: #4dab9a;
+  --success-soft: #1b2e2a;
+  --warning: #f0c75e;
+  --warning-soft: #3a2f12;
+  --on-label: #191919;
+  /* section labels (screen) */
+  --s-problem: #ff7369;
+  --s-build: #529cca;
+  --s-brainstorm: #b9917a;
+  --s-solution: #e35ca5;
+  --s-test: #ffa344;
+  --s-reflection: #979a9b;
+  --s-program: #4dab9a;
+  --s-cad: #a47bdb;
+  --s-research: #e0b84a;
+  --s-prototyping: #529cca;
+  --s-drive: #9b9a97;
+  --s-strategy: #a47bdb;
+  /* toast and scrim */
+  --inverse-bg: #ebebea;
+  --inverse-ink: #191919;
+  --inverse-accent: #0f5fb0;
+  --scrim: rgba(0,0,0,0.6);
+  /* ridge art (hero, sign-in) */
+  --art-sky-1: #0b1628;
+  --art-sky-2: #16294a;
+  --art-sky-3: #2a3f66;
+  --art-sky-4: #1c2f4d;
+  --art-sun: #f3f1e4;
+  --art-band-1: #3b5175;
+  --art-band-2: #2e4466;
+  --art-band-3: #223755;
+  --art-band-4: #172a44;
+  --art-band-5: #0f1f34;
+  --art-band-6: #091526;
+  --hero-ink: #eef3fa;
+  --hero-chip-bg: rgba(15,31,51,0.8);
+  --hero-chip-ink: #dfe8f3;
+  --hero-btn-bg: #eef3fa;
+  --hero-btn-ink: #0d1a2b;
+  --hero-ghost-bg: rgba(9,21,38,0.5);
+  /* shadows */
+  --sh-1: 0 1px 2px rgba(0,0,0,0.4);
+  --sh-2: 0 0 0 1px rgba(255,255,255,0.08), 0 4px 8px rgba(0,0,0,0.3), 0 12px 32px rgba(0,0,0,0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .rp-light, .rp-dark { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}
+body{margin:0;font:var(--t-base)/1.5 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit;background:none;border:0;outline-offset:2px}
 button{cursor:pointer;display:flex;gap:8px;align-items:center;text-align:left;border-radius:5px;padding:5px 8px;white-space:nowrap}
 button:hover{background:var(--hover)}
@@ -605,6 +801,45 @@ dialog .snapnote{font-size:12.5px;color:var(--ink3);margin:10px 2px 0}
 .nbtile .lk{position:absolute;top:19px;right:46px;color:var(--ink3)}.nbdir section .lk svg{background:none;padding:0;width:15px;height:15px;color:var(--ink3)}.nbtile{position:relative}
 .tab .lk{color:var(--ink3);flex:none;margin-left:-2px}
 #pagesnap{gap:5px;font-size:13px;color:var(--ink2);padding:4px 8px}
+/* ===== design system v2: the "must" changes in design/spec.md ===== */
+/* 3 one primary style, in blue */
+#signin .go,dialog button.primary,dialog .cbtns button.primary,dialog .snapbtns button.primary,dialog .trow button.tinv.pri,#tour .card button.next,.sendmsg{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg)}
+#signin .go:hover,dialog button.primary:hover,dialog .cbtns button.primary:hover,dialog .snapbtns button.primary:hover,dialog .trow button.tinv.pri:hover,#tour .card button.next:hover,.sendmsg:hover{background:var(--accent-bg-hover);border-color:var(--accent-bg-hover);opacity:1}
+:is(#signin .go,dialog button.primary,.sendmsg):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* 4 + New is secondary */
+.newb{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.newb:hover{background:var(--hover);opacity:1}
+/* 5 meta text readable */
+.box h3 span,.tp small,.td .w,.pg small,.rc small,.res .path,.res .when,#edited,.empty,#status,.lbl,.props .v.none,.props button.v.none:disabled,.props .addprop{color:var(--ink2)}
+/* 6 pill text on label colours */
+#edit .bracket>.badge,dialog.help .lbls i.pill{color:var(--on-label)}
+#edit .bracket.k-prototyping>.badge,#edit .bracket.k-drive>.badge,#edit .bracket.k-strategy>.badge,dialog.help .lbls i.pill.o{color:var(--c)}
+/* 8 camera button */
+#bnav button.cam{width:64px;height:52px;background:var(--accent-bg);color:var(--on-accent)}#bnav button.cam:hover{background:var(--accent-bg-hover)}
+/* 11 sync dot: shape + word, never colour alone */
+#status::before{background:var(--success)}
+#status[data-state=busy]::before{background:var(--accent);animation:pulse 1.2s ease-in-out infinite}
+#status[data-state=off]::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink2)}
+#status[data-state=warn]::before{background:var(--red);border-radius:1px;width:7px;height:7px;transform:rotate(45deg)}
+#status[data-state=demo]::before{background:var(--ink2)}
+@media(max-width:760px){#status[data-state=off],#status[data-state=warn]{gap:6px}#status[data-state=off]::after,#status[data-state=warn]::after{font-size:var(--t-xs);color:var(--ink2);white-space:nowrap}#status[data-state=off]::after{content:'Offline'}#status[data-state=warn]::after{content:'Not saved'}.newb{box-shadow:none}}
+/* 7 44px tap targets on touch */
+@media(pointer:coarse){
+.ib,.me,.nbdir .nbtile .nbdots,#popup button,.props .v,.props .addprop,.seg button,.tab{min-height:var(--c-tap)}
+.ib,.me,.nbdir .nbtile .nbdots{min-width:var(--c-tap);justify-content:center}
+.props .k{min-height:var(--c-tap)}
+.tab .x{position:relative;width:28px;height:28px}.tab .x::after{content:'';position:absolute;inset:-8px}
+.cb::before{content:'';position:absolute;inset:-12px}
+.td .del{min-width:var(--c-tap);min-height:var(--c-tap);display:grid;place-items:center;margin:-10px -8px -10px 0}
+.codebar button{min-height:36px;padding:4px 10px}
+.evchip,.nbc .lbl .seeall{min-height:36px}
+.ws,.newb{min-width:var(--c-tap);min-height:var(--c-tap);justify-content:center}
+#signin .go{min-height:var(--c-tap)}#signin .link,#signin .alt{min-height:var(--c-tap)}
+.backFolder,#addsec .as,#tour button{min-height:36px;position:relative}
+:is(.backFolder,#addsec .as,#tour button)::after{content:'';position:absolute;inset:-4px 0}
+}
+/* 9 hover-only controls are always shown on touch */
+@media(hover:none){.td .del,.codebar button{opacity:1}}
+@media(prefers-reduced-motion:reduce){#status[data-state=busy]::before{animation:none}}
 </style>
 <body class=signedout>
 <div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -733,7 +968,7 @@ document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)){if(!pop.
 document.onkeydown=e=>{if(e.key==='Escape'){pop.hidden=true;clearSel()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.body.classList.contains('signedout')){e.preventDefault();show('search')}}
 $('icon').onclick=()=>canEdit(cur)&&menu($('icon'),ICONS.map(s=>[s,()=>{cur.icon=s;touch(cur);openPage(cur)},{icon:s,iconOnly:true}]),true)
 $('more').onclick=()=>{let ok=canEdit(cur),items=[],stripLock=({locked,lockedBy,lockedAt,...x})=>x
-if(ok)items.push(['New subpage',()=>add(cur)],['Add photos',()=>snap(cur)],['Move to…',()=>{dialog('Move page to');for(let p of [{id:'',name:'Notebook root'},...db.pages])if(!p.trash&&!p.system&&!chain(p).includes(cur)&&(!p.id||canEdit(p)))btn(modal,p.name||'Untitled',()=>{cur.parent=p.id;touch(cur);openPage(cur)})}],['Duplicate',()=>{let copy={...stripLock(cur),id:crypto.randomUUID(),name:cur.name+' (copy)',fav:false};touch(copy);db.pages.push(copy);openPage(copy)}])
+if(ok)items.push(['New subpage',()=>add(cur)],['Add photo',()=>snap(cur)],['Move to…',()=>{dialog('Move page to');for(let p of [{id:'',name:'Notebook root'},...db.pages])if(!p.trash&&!p.system&&!chain(p).includes(cur)&&(!p.id||canEdit(p)))btn(modal,p.name||'Untitled',()=>{cur.parent=p.id;touch(cur);openPage(cur)})}],['Duplicate',()=>{let copy={...stripLock(cur),id:crypto.randomUUID(),name:cur.name+' (copy)',fav:false};touch(copy);db.pages.push(copy);openPage(copy)}])
 items.push(['Print or save as PDF',()=>printDialog('page')])
 if(ok)items.push([cur.noprint?'Include in print':'Don’t print (internal page)',()=>{if(cur.noprint)delete cur.noprint;else cur.noprint=true;touch(cur);save();nav();toast(cur.noprint?'“'+(cur.name||'Untitled')+'” and its subpages won’t be printed.':'“'+(cur.name||'Untitled')+'” will be printed again.')}])
 if(isAdmin()){let l=lockOf(cur);if(!l||l===cur)items.push([cur.locked?'Unlock page':'Lock page',()=>setLock(cur,!cur.locked)])}
@@ -904,7 +1139,7 @@ async function startLive(){
  }catch{$('cloud').textContent=who+' · Periodic sync'}
 }
 function pending(){return db.pages.filter(p=>payload(p)!==base[p.id])}
-function cacheCloud(){let edits=pending();localStorage.setItem('ridge.pending.'+config.url+who,JSON.stringify(edits));$('status').textContent=edits.length?(offlineMode||navigator.onLine===false?'Offline · saved on this device':'Pending sync'):'Saved';if(edits.length)queueCloud();snapshot()}
+function cacheCloud(){let edits=pending();localStorage.setItem('ridge.pending.'+config.url+who,JSON.stringify(edits));$('status').textContent=edits.length?(offlineMode||navigator.onLine===false?'Offline · saved on this device':'Saving…'):'Saved';if(edits.length)queueCloud();snapshot()}
 async function runCloud(){
 if(!session||busy)return;busy=true
 try{
@@ -1396,7 +1631,7 @@ async function flushPhotos(){if(!session||demo||flushPhotos.busy||!photoQueue.si
 try{for(let [id,blob] of [...photoQueue]){let r=await storageRequest(id,blob).catch(()=>null),txt=r&&!r.ok?await r.text().catch(()=>''):''
 if(r?.ok||/duplicate|already exists/i.test(txt)){photoQueue.delete(id);pq.del(id);markUploads();continue}
 $('status').textContent=r&&(r.status===403||/row-level|policy|unauthorized/i.test(txt))?'Photo upload blocked · tell '+ADMIN:'Photos waiting to upload';$('status').title=txt;return}
-$('status').textContent=pending().length?'Pending sync':'Saved'}
+$('status').textContent=pending().length?'Saving…':'Saved'}
 finally{flushPhotos.busy=false;if(photoQueue.size){clearTimeout(flushPhotos.t);flushPhotos.t=setTimeout(flushPhotos,20000)}}}
 addEventListener('beforeunload',e=>{if(photoQueue.size&&!pq.ok){e.preventDefault();e.returnValue=''}})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)flushPhotos()})
@@ -1414,7 +1649,7 @@ if(n&&n.matches('p')&&!n.textContent.trim()&&!n.querySelector('img'))n.replaceWi
 for(let i of ed.querySelectorAll('img[data-photo]'))if(photos[i.dataset.photo]&&!i.getAttribute('src'))i.src=photos[i.dataset.photo]
 sync();flushPhotos()}catch(e){toast(e.message||'Could not add that photo.')}}
 function snap(pre){if(pre&&!canEdit(pre)){toast('“'+(pre.name||'Untitled')+'” is locked, so photos can’t be added to it.');pre=null}
-dialog('Add photos');const NEW='__new',lab=t=>modal.append(Object.assign(document.createElement('small'),{textContent:t}))
+dialog('Add photo');const NEW='__new',lab=t=>modal.append(Object.assign(document.createElement('small'),{textContent:t}))
 let list=db.pages.filter(p=>vis(p)&&canEdit(p)&&isPractice(p)).sort((a,b)=>(pageDate(b)||0)-(pageDate(a)||0)).slice(0,30)
 if(pre&&!list.includes(pre))list.unshift(pre)
 let today=todayPractice(),start=pre||today
@@ -1525,7 +1760,7 @@ h('ul','<li>Write what actually happened, and why. Not just “we worked on the 
 btn(modal,'Show me the quick tour',()=>{modal.close();show('home');setTimeout(()=>startTour(),150)},'secondary')}
 const TOUR=[['#msgbox','Messages','Notes from '+'Archer'+' show up here first. Tap Got it once you’ve read one.'],
 ['#jobsbox','Your jobs','What you’re assigned, with due dates. Late jobs turn red. Tick the box when it’s done. Team shows everyone’s jobs.'],
-['#bnav [data-b=snap]|.hacts [data-act=snap]','Add photos','Take a photo of what you built. Pick the page and the section, and it goes straight into the notebook.'],
+['#bnav [data-b=snap]|.hacts [data-act=snap]','Add photo','Take a photo of what you built. Pick the page and the section, and it goes straight into the notebook.'],
 ['#newbtn','Start something new','Today’s practice, photos and new pages all start here. Today’s practice gets the date in the title: add the day’s goals after the dash.'],
 ['#nbtab|#bnav [data-b=notebook]','The notebook','Every section of the notebook. A lock means the page is finished and read only.'],
 ['#ws','Help any time','This menu has How the notebook works, the competition check, printing, the team and settings.']]

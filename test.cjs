@@ -160,3 +160,11 @@ assert(/if\(secs\.length&&where\.i>=0\)\{let m=btn\(chips,'',\(\)=>\{m\.remove\(
 assert(/v\.textContent=canEdit\(p\)\?'Add':'—'/.test(src)&&!/'Empty'/.test(src))
 console.log('Practice refinements: simpler photo sheet, clear empty properties')
 }
+
+// Goals and subheadings change the line you are on, in place; nothing is pushed down
+{
+assert(/function setBlock\(tag\)\{tidyEditor\(\)/.test(src)&&/function tidyEditor\(/.test(src)&&/ed\.addEventListener\('input',\(\)=>\{if\(tidyEditor\(\)\)sync\(\);/.test(src))
+assert(/\['Goal',\(\)=>setBlock\('h1'\)/.test(src)&&/\['Subheading',\(\)=>setBlock\('h2'\)/.test(src)&&!/Heading 2|Task heading/.test(src))
+assert(!/formatBlock','h2'/.test(src)&&/function changeBlock\(n,tag\)\{range=document\.createRange\(\)/.test(src))
+console.log('Editing: Goal and Subheading convert in place, stray blank lines tidied')
+}

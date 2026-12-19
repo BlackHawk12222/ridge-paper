@@ -12,3 +12,9 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke execute on function public.ridge_team() from public, anon;
 grant execute on function public.ridge_team() to authenticated;
+
+-- The ridge-invite Edge Function runs as service_role. It must read
+-- ridge_members to confirm the caller is Archer and add the new teammate.
+-- Without these grants its lookup fails and every invite says
+-- "Only Archer can invite teammates."
+grant select, insert, update on table public.ridge_members to service_role;

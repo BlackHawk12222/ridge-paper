@@ -1469,7 +1469,13 @@ s.innerHTML='<div class=pk>Team Ridge · Engineering Notebook</div><h1>Attendanc
 
 const photoQueue=new Map()
 const newPhotoId=()=>String(Date.now())+String(Math.floor(Math.random()*1e4)).padStart(4,'0')
+// iPhone photos (HEIC/HEIF): Safari opens them, most other browsers don't, so convert with heic-to (loaded only when needed)
+const HEIC_LIB='https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/heic-to.js'
+async function isHeicFile(f){if(/hei[cf]/i.test(f.type||'')||/\.(heic|heif|hif)$/i.test(f.name||''))return true;try{return /^ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)/.test(new TextDecoder().decode(await f.slice(4,12).arrayBuffer()))}catch{return false}}
+async function heicBitmap(file){let st=$('status'),was=st.textContent;st.textContent='Converting iPhone photo…';try{const {heicTo}=await import(HEIC_LIB);return await heicTo({blob:file,type:'bitmap',options:{imageOrientation:'from-image'}})}catch{throw Error('Couldn’t open that iPhone photo. Check your connection and try again, or on the iPhone set Settings → Camera → Formats → Most Compatible.')}finally{st.textContent=was}}
 async function shrink(file){let src=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>null)
+if(!src&&await isHeicFile(file))src=await heicBitmap(file)
+if(!src&&/\.dng$/i.test(file.name||''))throw Error('That’s a RAW photo. Turn off ProRAW for notebook photos, or export it as a JPEG first.')
 if(!src){let u=URL.createObjectURL(file);try{src=await new Promise((ok,no)=>{let i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}catch{throw Error('That file isn’t a photo this browser can open.')}}
 let W=src.naturalWidth||src.width,H=src.naturalHeight||src.height
 for(let [max,q] of [[1600,.82],[1600,.7],[1280,.68],[1024,.62],[800,.55]]){let k=Math.min(1,max/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));let g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height)
@@ -1483,7 +1489,7 @@ $('status').textContent=pending().length?'Pending sync':'Saved'}
 finally{flushPhotos.busy=false;if(photoQueue.size){clearTimeout(flushPhotos.t);flushPhotos.t=setTimeout(flushPhotos,20000)}}}
 addEventListener('beforeunload',e=>{if(photoQueue.size&&!pq.ok){e.preventDefault();e.returnValue=''}})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)flushPhotos()})
-function pickFiles(camera){return new Promise(ok=>{let i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=!camera;if(camera)i.setAttribute('capture','environment');i.onchange=()=>ok([...i.files]);i.addEventListener('cancel',()=>ok([]));i.click()})}
+function pickFiles(camera){return new Promise(ok=>{let i=document.createElement('input');i.type='file';i.accept='image/*,.heic,.heif';i.multiple=!camera;if(camera)i.setAttribute('capture','environment');i.onchange=()=>ok([...i.files]);i.addEventListener('cancel',()=>ok([]));i.click()})}
 async function photosToHtml(files,cap){let out='',n=0;for(let f of files){let b=await shrink(f),id=newPhotoId();photos[id]=URL.createObjectURL(b);if(session&&!demo){photoQueue.set(id,b);pq.put(id,b)}out+='\n<img data-photo="'+id+'" alt="'+esc(cap||'Photo')+'">';n++}
 let imgs=out.split('\n').filter(Boolean),per=imgs.length===3?3:2;out='';for(let i=0;i<imgs.length;i+=per){let g=imgs.slice(i,i+per);out+=g.length>1?'<div class="cols">'+g.map(x=>'<div class="col">'+x+'</div>').join('')+'</div>':g[0]}
 if(cap&&n)out+='<p class="cap">'+esc(cap)+'</p>';return out}

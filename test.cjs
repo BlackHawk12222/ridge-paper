@@ -234,3 +234,8 @@ console.log('Code coloring: editor overlay, dark mode and print')
 
 // Section author is stored (data-by) but never shown
 {const html=require('node:fs').readFileSync('index.html','utf8');assert(!/attr\(data-by\)/.test(html));console.log('Sections: no author label')}
+
+// iPhone photos: HEIC/HEIF converted with heic-to when the browser can't open them
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/const HEIC_LIB='https:\/\/cdn\.jsdelivr\.net\/npm\/heic-to@1\.6\.7\/dist\/heic-to\.js'/.test(html)&&/if\(!src&&await isHeicFile\(file\)\)src=await heicBitmap\(file\)/.test(html)&&/ftyp\(heic\|heix\|hevc\|hevx\|heim\|heis\|mif1\|msf1\)/.test(html)&&/i\.accept='image\/\*,\.heic,\.heif'/.test(html))
+console.log('Photos: iPhone HEIC converted, RAW explained')}

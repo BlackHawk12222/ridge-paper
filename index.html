@@ -346,8 +346,8 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px 18px;border-radius:
 /* notebook sections: pill + L bracket */
 #edit .bracket{position:relative;margin:14px 0 18px;padding:0 0 12px 22px;display:flow-root}
 #edit .bracket:before{content:"";position:absolute;left:6px;top:14px;bottom:0;width:180px;max-width:70%;border-left:2px solid var(--c,var(--gray));border-bottom:2px solid var(--c,var(--gray));border-bottom-left-radius:12px;pointer-events:none}
-#edit .bracket>.badge{display:inline-block;position:relative;z-index:1;margin:0 0 4px -22px;background:var(--c,var(--gray));color:var(--bg);padding:3px 14px;border-radius:999px;font-size:var(--t-sm);font-weight:600;line-height:18px;cursor:pointer;user-select:none;-webkit-user-select:none}
-#edit .badge[data-by]:after{content:attr(data-by);position:absolute;left:100%;top:3px;margin-left:8px;color:var(--ink3);font-weight:400;white-space:nowrap}
+#edit .bracket>.badge{display:inline-block;position:relative;z-index:1;margin:0 0 4px -22px;background:var(--c,var(--gray));color:var(--bg);padding:3px 14px;border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:600;line-height:18px;cursor:pointer;user-select:none;-webkit-user-select:none}
+#edit .badge[data-by]:after{content:'by ' attr(data-by);position:absolute;left:100%;top:4px;margin-left:8px;color:var(--ink3);font-size:var(--t-xs);font-weight:400;white-space:nowrap}
 #edit .bracket>.body{position:relative;z-index:1;min-height:26px}
 #edit .blockHover,#edit .sel{background:rgba(35,131,226,.12);border-radius:var(--r-xs);box-shadow:0 0 0 3px rgba(35,131,226,.12)}
 .target{box-shadow:0 -2px var(--accent)!important}
@@ -525,8 +525,8 @@ dialog .row2{display:flex;gap:8px}dialog .row2>*{flex:1}
 #edit .bracket.k-prototyping>.badge,#edit .bracket.k-drive>.badge,#edit .bracket.k-strategy>.badge{background:var(--bg);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
 .pp .k-prototyping>.badge,.pp .k-drive>.badge,.pp .k-strategy>.badge{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
 #edit>h1,#edit h1{font-size:var(--t-2xl);font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:34px 0 10px;padding:2px 0}
-#edit>h1:first-child{margin-top:8px}
-#edit h1:empty::before,#edit h1:has(>br:only-child)::before{content:'Task, e.g. Finish odom pod';color:var(--ink3);font-weight:600;pointer-events:none}
+#edit>h1:first-child,#edit>h2:first-child{margin-top:8px}#edit>p:first-child{margin-top:0}
+#edit h1:empty::before,#edit h1:has(>br:only-child)::before{content:'Goal, e.g. Finish odom pod';color:var(--ink3);font-weight:600;pointer-events:none}
 .pp h1+h1,.pp .content h1{font-size:18px;margin:18px 0 6px}
 .tab.search{min-width:0}.tab.search kbd{margin-left:14px;padding-left:0}
 #finish{margin:34px 0 0;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;font-size:var(--t-base)}
@@ -746,6 +746,7 @@ dialog button.primary,dialog button.secondary{min-height:40px;border-radius:var(
 
 /* phase 5: consistency fixes */
 .res .path{display:block;margin:1px 0 0}.res .path:empty{display:none}
+#pagetabs .tab .nm{padding-right:0;mask-image:none;-webkit-mask-image:none;text-overflow:ellipsis}
 /* phase 5: one back button */
 .crumb .backFolder,.nbdir nav .backFolder{display:inline-flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0;max-width:min(55%,320px);padding:4px 10px 4px 6px;border-radius:var(--r-md);font-size:var(--t-base);font-weight:500;color:var(--accent);background:var(--soft);mask-image:none;-webkit-mask-image:none;transition:background var(--dur-fast)}
 .nbdir nav .backFolder{max-width:100%}
@@ -1034,10 +1035,10 @@ let note=document.createElement('p');note.textContent=session?'Signed in as '+wh
 $('ws').onclick=()=>menu($('ws'),[['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks',group:'Notebook'}],['Competition check',openComp,{icon:'trophy',desc:'What’s missing, hours, attendance',group:'Notebook'}],['Print or save as PDF',()=>printDialog('all'),{icon:'print',desc:'Whole notebook, a section or dates',group:'Notebook'}],['Trash',openBin,{icon:'trash',desc:'Restore deleted pages',group:'Notebook'}],...(session||demo?[['Team',openTeam,{icon:'users',desc:isAdmin()?'Who has joined · invite teammates':'Who is on the team',group:'Team'}]]:[]),['Assigned pages',()=>board(true),{icon:'user',desc:'Pages given to each person',group:'Team'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password',group:'You'}],[session?'Account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?'Signed in as '+who:'Team notebook',group:'You'}]])
 function command(cmd,value){ed.focus();let s=getSelection();s.removeAllRanges();s.addRange(range);document.execCommand(cmd,false,value);sync()}
 pop.onmousedown=e=>e.preventDefault()
-ed.onmouseup=()=>{if(!canEdit(cur))return;let s=getSelection();if(s.isCollapsed||!s.rangeCount)return;range=s.getRangeAt(0).cloneRange();menu(range,[['B',()=>command('bold')],['I',()=>command('italic')],['U',()=>command('underline')],['H2',()=>command('formatBlock','h2')],['List',()=>command('insertUnorderedList')],['Clear',()=>command('removeFormat')]],true);let [b,i,u]=pop.children;b.style.fontWeight=700;i.style.fontStyle='italic';u.style.textDecoration='underline'}
+ed.onmouseup=()=>{if(!canEdit(cur))return;let s=getSelection();if(s.isCollapsed||!s.rangeCount)return;range=s.getRangeAt(0).cloneRange();menu(range,[['B',()=>command('bold')],['I',()=>command('italic')],['U',()=>command('underline')],['H2',()=>setBlock('h2')],['List',()=>command('insertUnorderedList')],['Clear',()=>command('removeFormat')]],true);let [b,i,u]=pop.children;b.style.fontWeight=700;i.style.fontStyle='italic';u.style.textDecoration='underline'}
 const testTable='<table><tbody><tr><th>Trial</th><th>Load</th><th>Result</th><th>Notes</th></tr><tr><td>1</td><td><br></td><td><br></td><td><br></td></tr><tr><td>2</td><td><br></td><td><br></td><td><br></td></tr><tr><td>3</td><td><br></td><td><br></td><td><br></td></tr></tbody></table><p><br></p>'
 ed.onkeydown=e=>{if(e.target?.closest('.codebox'))return;if(e.key!=='/'||e.ctrlKey||e.metaKey)return;e.preventDefault();range=getSelection().getRangeAt(0).cloneRange()
-menu(range,[...MAIN_SECS.map(k=>[k,()=>insertGroup(k),{group:'Most used',dot:colors[k],desc:sectionInfo[k]}]),['Photo',()=>insertPhotoHere(),{group:'Most used',icon:'camera',desc:'Take or choose photos',alias:'image picture camera'}],['Task heading',()=>insertTask(),{group:'Most used',icon:'heading',desc:'One big heading per major task',alias:'heading 1 h1 goal'}],...Object.keys(colors).filter(k=>!MAIN_SECS.includes(k)).map(k=>[k,()=>insertGroup(k),{group:'More sections',dot:colors[k],desc:sectionInfo[k]}]),['Text',()=>command('formatBlock','p'),{group:'Blocks',icon:'text',desc:'Plain paragraph'}],['Heading 2',()=>command('formatBlock','h2'),{group:'Blocks',icon:'heading',desc:'Section heading'}],['Toggle heading 2',toggleHeading,{group:'Blocks',icon:'toggle',desc:'Collapsible heading'}],['Bulleted list',()=>command('insertUnorderedList'),{group:'Blocks',icon:'list',desc:'Simple list'}],['Numbered list',()=>command('insertOrderedList'),{group:'Blocks',icon:'numlist',desc:'Ordered steps'}],['To-do',()=>command('insertHTML','<p>'+check+' </p>'),{group:'Blocks',icon:'todo',desc:'Checkbox item'}],['Quote',()=>command('formatBlock','blockquote'),{group:'Blocks',icon:'quote',desc:'Call out a note'}],['Code',()=>insertCode(),{group:'Blocks',icon:'code',desc:'Program with a language',alias:'program python c++'}],['Test table',()=>command('insertHTML',testTable),{group:'Blocks',icon:'table',desc:'Trials, load, result',alias:'data'}],['Insert /',()=>command('insertText','/'),{group:'Blocks',icon:'slash',desc:'Type a slash'}]])
+menu(range,[...MAIN_SECS.map(k=>[k,()=>insertGroup(k),{group:'Most used',dot:colors[k],desc:sectionInfo[k]}]),['Photo',()=>insertPhotoHere(),{group:'Most used',icon:'camera',desc:'Take or choose photos',alias:'image picture camera'}],['Goal',()=>setBlock('h1'),{group:'Most used',icon:'heading',desc:'Big heading for each goal or task',alias:'heading 1 h1 task title'}],...Object.keys(colors).filter(k=>!MAIN_SECS.includes(k)).map(k=>[k,()=>insertGroup(k),{group:'More sections',dot:colors[k],desc:sectionInfo[k]}]),['Text',()=>setBlock('p'),{group:'Blocks',icon:'text',desc:'Plain paragraph'}],['Subheading',()=>setBlock('h2'),{group:'Blocks',icon:'heading',desc:'Smaller heading inside a goal',alias:'heading 2 h2'}],['Toggle subheading',toggleHeading,{group:'Blocks',icon:'toggle',desc:'Collapsible heading'}],['Bulleted list',()=>command('insertUnorderedList'),{group:'Blocks',icon:'list',desc:'Simple list'}],['Numbered list',()=>command('insertOrderedList'),{group:'Blocks',icon:'numlist',desc:'Ordered steps'}],['To-do',()=>command('insertHTML','<p>'+check+' </p>'),{group:'Blocks',icon:'todo',desc:'Checkbox item'}],['Quote',()=>command('formatBlock','blockquote'),{group:'Blocks',icon:'quote',desc:'Call out a note'}],['Code',()=>insertCode(),{group:'Blocks',icon:'code',desc:'Program with a language',alias:'program python c++'}],['Test table',()=>command('insertHTML',testTable),{group:'Blocks',icon:'table',desc:'Trials, load, result',alias:'data'}],['Insert /',()=>command('insertText','/'),{group:'Blocks',icon:'slash',desc:'Type a slash'}]])
 pop.querySelector('button').focus({preventScroll:true})}
 function popButtons(){return [...pop.querySelectorAll('button')].filter(b=>!b.hidden)}
 function filterPop(q){let box=pop.querySelector('.q');box.hidden=!q;box.textContent='/'+q;for(let b of pop.querySelectorAll('button'))b.hidden=!!q&&!q.toLowerCase().split(/\s+/).every(w=>b.dataset.k?.includes(w));for(let g of pop.querySelectorAll('.g')){let n=g.nextElementSibling,any=false;while(n&&!n.matches('.g')){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any}let vis2=popButtons(),f=vis2.find(b=>q&&b.querySelector('b')?.textContent.toLowerCase().startsWith(q.toLowerCase()))||vis2[0];if(f)f.focus({preventScroll:true});pop.dataset.q=q;place()}
@@ -1072,7 +1073,7 @@ for(let x of kids(p.id).filter(vis)){let b=btn(s,'',()=>{let book=tabs.active===
 applyLock(p);renderFinish(p);renderAddSec(p)}
 /* page properties */
 function renderProps(p){let el=$('props'),pr=p.props||{};el.replaceChildren()
-function row(icon,label,fn,fill){let k=document.createElement('div');k.className='k';k.innerHTML=ic(icon,15);k.append(label);let v=document.createElement(fn instanceof URL?'a':'button');v.className='v';if(fn instanceof URL){v.href=fn.href;v.target='_blank';v.rel='noopener'}else if(canEdit(p))v.onclick=fn;else v.disabled=true;if(!fill(v)){v.classList.add('none');v.textContent='Empty';if(!(isPractice(p)&&['Date','Duration','Attending'].includes(label))){k.classList.add('emp');v.classList.add('emp')}}el.append(k,v)}
+function row(icon,label,fn,fill){let k=document.createElement('div');k.className='k';k.innerHTML=ic(icon,15);k.append(label);let v=document.createElement(fn instanceof URL?'a':'button');v.className='v';if(fn instanceof URL){v.href=fn.href;v.target='_blank';v.rel='noopener'}else if(canEdit(p))v.onclick=fn;else v.disabled=true;if(!fill(v)){v.classList.add('none');v.textContent=canEdit(p)?'Add':'—';if(!(isPractice(p)&&['Date','Duration','Attending'].includes(label))){k.classList.add('emp');v.classList.add('emp')}}el.append(k,v)}
 row('cal','Date',()=>editProp(p,'date'),v=>{let d=pageDate(p);v.textContent=d?d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):p.source?'Imported Dec 17, 2026':'';return v.textContent})
 row('clock','Duration',()=>editProp(p,'duration'),v=>(v.textContent=pr.duration||''))
 row('users','Attending',()=>editAttending(p),v=>{let a=pr.attending||[];v.innerHTML=a.map(n=>av(n)+esc(n)).join(' ');return a.length})
@@ -1088,7 +1089,7 @@ function comments(p){dialog('Page comments');if(!session)pick('Comment as',membe
 let i=document.createElement('input');i.placeholder='Leave a note for the team';modal.append(i);btn(modal,'Add comment',()=>{if(!i.value.trim())return;(p.notes??=[]).push({by:who,text:i.value,at:Date.now()});touch(p);save();decorate(p);comments(p)},'primary')}
 function blockOf(n){if(!n||n===ed||!ed.contains(n))return null;if(n.nodeType===3)n=n.parentElement;if(n===ed)return null;let box=n.closest('.codebox,table');if(box)return box;if(n.closest('summary'))return n.closest('details');if(n.closest('.badge'))return n.closest('.bracket');let item=n.closest('li');if(item)return item;while(n.parentNode!==ed&&!n.parentNode.matches?.('.body,details'))n=n.parentNode;return n.nodeType===1?n:null}
 function caret(n){let s=getSelection();range=document.createRange();range.selectNodeContents(n);range.collapse(false);s.removeAllRanges();s.addRange(range);ed.focus()}
-function toggleHeading(){let n=blockOf(range.startContainer);if(n&&!n.matches('p,h2,div:not(.bracket)')){let blank=document.createElement('p');n.after(blank);n=blank}let d=document.createElement('details'),h=document.createElement('summary'),p=document.createElement('p');h.textContent=n?.textContent.trim()||'Heading 2';p.innerHTML='<br>';d.append(h,p);d.open=true;if(n)n.replaceWith(d);else{range.deleteContents();range.insertNode(d)}caret(h);getSelection().selectAllChildren(h);sync()}
+function toggleHeading(){let n=blockOf(range.startContainer);if(n&&!n.matches('p,h2,div:not(.bracket)')){let blank=document.createElement('p');n.after(blank);n=blank}let d=document.createElement('details'),h=document.createElement('summary'),p=document.createElement('p');h.textContent=n?.textContent.trim()||'Subheading';p.innerHTML='<br>';d.append(h,p);d.open=true;if(n)n.replaceWith(d);else{range.deleteContents();range.insertNode(d)}caret(h);getSelection().selectAllChildren(h);sync()}
 ed.addEventListener('toggle',()=>sync(),true)
 ed.addEventListener('keydown',e=>{let n=getSelection().anchorNode;if(n?.nodeType===3)n=n.parentNode;if(e.key==='Enter'&&n?.closest('summary')){e.preventDefault();let d=n.closest('details');d.open=true;if(!d.children[1])d.append(document.createElement('p'));caret(d.children[1])}})
 function handles(n){if(!n||drag)return;block=n;let r=n.getBoundingClientRect(),h=$('handles');h.style.display='flex';h.style.left=Math.max(0,r.left+scrollX-(n.matches('.bracket')?50:48))+'px';h.style.top=(r.top+scrollY+(n.matches('h2,summary,details')?6:2))+'px'}
@@ -1353,10 +1354,10 @@ let copy=n.cloneNode(true),sources=[...(n.matches('.codebox')?[n]:n.querySelecto
 if(n.matches('.codebox'))copy=codeBox(n.querySelector('textarea').value,n.querySelector('select').value)
 else copy.querySelectorAll('.codebox').forEach((b,i)=>b.replaceWith(codeBox(sources[i].querySelector('textarea').value,sources[i].querySelector('select').value)))
 copy.classList.remove('sel','blockHover');n.after(copy);sync();handles(copy)}
-function changeBlock(n,tag){if(n.matches('p,h2,h3,blockquote,div:not(.bracket,.codebox)')){let x=document.createElement(tag);x.append(...n.childNodes);n.replaceWith(x);caret(x);sync();handles(x)}}
+function changeBlock(n,tag){range=document.createRange();range.selectNodeContents(n);range.collapse(false);setBlock(tag)}
 function optionsFor(n){
 let items=[['Insert below',()=>$('plus').click(),{icon:'plus'}],['Duplicate',()=>duplicateBlock(n),{icon:'copy'}]]
-if(n.matches('p,h2,h3,blockquote,div:not(.bracket,.codebox)')&&!n.querySelector('img'))items.push(['Text',()=>changeBlock(n,'p'),{icon:'text'}],['Heading 2',()=>changeBlock(n,'h2'),{icon:'heading'}],['Toggle heading 2',()=>{caret(n);toggleHeading()},{icon:'toggle'}],['Code',()=>insertCode(n),{icon:'code'}])
+if(n.matches('p,h2,h3,blockquote,div:not(.bracket,.codebox)')&&!n.querySelector('img'))items.push(['Text',()=>changeBlock(n,'p'),{icon:'text'}],...(n.parentNode===ed?[['Goal',()=>changeBlock(n,'h1'),{icon:'heading'}]]:[]),['Subheading',()=>changeBlock(n,'h2'),{icon:'heading'}],['Toggle subheading',()=>{caret(n);toggleHeading()},{icon:'toggle'}],['Code',()=>insertCode(n),{icon:'code'}])
 if(n.previousElementSibling&&!n.previousElementSibling.matches('summary,.badge'))items.push(['Move up',()=>{n.previousElementSibling.before(n);sync();handles(n)},{icon:'up'}])
 if(n.nextElementSibling)items.push(['Move down',()=>{n.nextElementSibling.after(n);sync();handles(n)},{icon:'down'}])
 items.push(['Delete block',()=>{let marker=document.createComment('restore');n.replaceWith(marker);sync();$('handles').style.display='none';let b=btn(document.body,'Block deleted · Undo',()=>{marker.replaceWith(n);sync();b.remove()},'toast');setTimeout(()=>{b.remove();marker.remove()},8000)},{icon:'trash'}])
@@ -1374,7 +1375,7 @@ let n=blockOf(s.anchorNode);if(n?.matches('h2,h3')&&s.anchorOffset===s.anchorNod
 document.execCommand('defaultParagraphSeparator',false,'p')
 function blankBlock(){if(!ed.childNodes.length){let p=document.createElement('p');p.innerHTML='<br>';ed.append(p);return p}}
 ed.addEventListener('focus',()=>{let p=blankBlock();if(p){let s=getSelection();s.collapse(p,0);handles(p)}})
-ed.addEventListener('input',()=>{if(ed.firstChild?.nodeType===3){let n=ed.firstChild,p=document.createElement('p');n.replaceWith(p);p.append(n);getSelection().collapse(n,n.length);sync()}let n=blockOf(getSelection().anchorNode);if(n)handles(n)})
+ed.addEventListener('input',()=>{if(tidyEditor())sync();let n=blockOf(getSelection().anchorNode);if(n)handles(n)})
 ed.addEventListener('pointerdown',e=>{if(e.target===ed&&!ed.childNodes.length&&canEdit(cur)){e.preventDefault();ed.focus();blankBlock();getSelection().collapse(ed.firstChild,0);handles(ed.firstChild)}})
 ed.addEventListener('pointermove',e=>{if(e.target===ed&&ed.firstElementChild)handles(ed.lastElementChild)})
 
@@ -1708,7 +1709,8 @@ function mark(){for(let b of chips.children)b.classList.toggle('on',where.i>=0?b
 function draw(){chips.replaceChildren();let p=get(sel.value),secs=p?analyze(p).secs:[],kinds=secs.map(x=>x.k)
 where=p?{i:kinds.lastIndexOf('Build'),kind:'Build'}:{i:-1,kind:'Build'}
 secs.forEach((x,i)=>{let b=btn(chips,'',()=>{where={i};mark()});b.dataset.i=i;b.innerHTML='<i class="dot k-'+(colors[x.k]||'')+'"></i>';let txt=(x.body?.textContent||'').trim().replace(/\s+/g,' ').slice(0,28);b.append((x.k||'Section')+(txt?' · '+txt:''));b.title=(x.k||'')+(txt?': '+txt:'')})
-for(let k of p?['Build','Test','Problem','Solution']:['Build','Test','Problem']){let b=btn(chips,'',()=>{where={i:-1,kind:k};mark()},'add');b.dataset.k=k;b.innerHTML=ic('plus',13);b.append((p?'New ':'')+k)}
+let addNew=()=>{for(let k of p?['Problem','Build','Test','Solution']:['Problem','Build','Test']){let b=btn(chips,'',()=>{where={i:-1,kind:k};mark()},'add');b.dataset.k=k;b.innerHTML=ic('plus',13);b.append((p?'New ':'')+k)}}
+if(secs.length&&where.i>=0){let m=btn(chips,'',()=>{m.remove();addNew();mark()},'add');m.innerHTML=ic('plus',13);m.append('New section')}else addNew()
 mark()}
 sel.onchange=draw;draw()
 lab('Caption (optional)')
@@ -1752,13 +1754,28 @@ btn(modal,'Save',()=>{x.text=i.value.trim()||x.text;x.owner=o.value==='Anyone'?'
 btn(modal,'Delete job',()=>{removeTodo(t);modal.close()},'secondary').style.color='var(--red)'}
 function pageMenu(anchor){menu(anchor,[['Blank page',()=>add(),{icon:'file',desc:'Start from nothing'}],...TEMPLATES.map(x=>[x.name,()=>makeTemplate(x),{icon:x.icon,desc:x.secs.join(' · ')}])])}
 /* phase 2: task headings, finish checklist, help page, first-login tour, quick picks */
-function insertTask(){let n=range&&blockOf(range.startContainer);while(n&&n.parentNode!==ed)n=n.parentNode
-let h=document.createElement('h1');h.innerHTML='<br>'
-if(n&&n.matches('p')&&!n.textContent.trim()&&!n.querySelector('img'))n.replaceWith(h);else if(n)n.after(h);else ed.append(h)
-caret(h);sync()}
+/* blocks change in place: the line you are on becomes the Goal, Subheading or Text */
+const INLINE=/^(B|I|U|S|EM|STRONG|SPAN|A|CODE|MARK|SUB|SUP|FONT)$/
+function tidyEditor(){let s=getSelection(),a=s.anchorNode,o=s.anchorOffset,changed=false,run=null,first=true,caretP=null
+for(let n of [...ed.childNodes]){let inl=n.nodeType===3?!!(n.textContent.trim()||run):n.nodeType===1&&INLINE.test(n.tagName)
+if(n.nodeType===3&&!inl)continue
+if(inl){if(!run){run=document.createElement('p');n.before(run)}run.append(n);changed=true;first=false;continue}
+run=null;if(n.nodeType!==1)continue
+if(n.tagName==='BR'){changed=true;let nx=n.nextElementSibling;if(first&&nx&&nx.tagName!=='BR'){n.remove();continue}let p=document.createElement('p');p.innerHTML='<br>';n.replaceWith(p);if(a===ed)caretP=p;first=false;continue}
+first=false}
+if(changed){if(a&&a!==ed&&ed.contains(a))s.collapse(a,Math.min(o,a.nodeType===3?a.length:a.childNodes.length));else if(caretP)s.collapse(caretP,0)}
+return changed}
+function blockAt(r){if(!r)return null;let c=r.startContainer;if(c===ed)c=ed.childNodes[r.startOffset]||ed.childNodes[r.startOffset-1]||null;return c&&blockOf(c.nodeType===1&&c.parentNode===ed?(c.firstChild||c):c)||(c?.parentNode===ed&&c.nodeType===1?c:null)}
+function setBlock(tag){tidyEditor();let n=blockAt(range)
+if(tag==='h1')while(n&&n.parentNode!==ed)n=n.parentNode
+let x=document.createElement(tag)
+if(n&&n.matches('p,h1,h2,h3,blockquote,div:not(.bracket,.codebox)')&&!n.querySelector('img,table,.codebox,.bracket')){if(n.tagName.toLowerCase()===tag){caret(n);return n}x.append(...n.childNodes);if(!x.textContent&&!x.querySelector('br'))x.innerHTML='<br>';n.replaceWith(x)}
+else{x.innerHTML='<br>';if(n)n.after(x);else ed.append(x)}
+caret(x);sync();handles(x);return x}
+function insertTask(){return setBlock('h1')}
 function finishChecks(p){let a=analyze(p),el=a.el,secs=a.secs,out=[],t=(x)=>(x?.textContent||'').trim()
 out.push([/^\d{1,2}\/\d{1,2}\/\d{2,4}\s*-\s*\S.{2,}/.test((p.name||'').trim()),'Title has the date and the day’s goals','e.g. 12/19/2026 - Finish odom pod'])
-out.push([!!el.querySelector('h1')&&(!!t(el.querySelector('h1'))),'Each major task has a task heading','Type / then Task heading'])
+out.push([!!el.querySelector('h1')&&(!!t(el.querySelector('h1'))),'Each goal has a Goal heading','Type / then Goal'])
 out.push([secs.length>0&&secs.every(x=>t(x.body).length>15||x.body?.querySelector('img,table,pre')),'Every section says what actually happened','Empty sections: '+secs.filter(x=>!(t(x.body).length>15||x.body?.querySelector('img,table,pre'))).map(x=>x.k).join(', ')])
 let imgs=[...el.querySelectorAll('img')]
 out.push([imgs.length>0,'At least one photo','Use the camera button to add one'])
@@ -1789,7 +1806,7 @@ let n=id=>{let c=0;for(let k of kids(id).filter(vis))c+=1+n(k.id);return c}
 for(let t of tops)secs.insertAdjacentHTML('beforeend','<div>'+ic(lockOf(t)?'lock':iconOf(t),15)+'<span><b>'+esc(t.name||'Untitled')+'</b>'+(n(t.id)?' · '+n(t.id)+(n(t.id)===1?' page':' pages'):'')+(lockOf(t)?' · locked, read only':'')+'</span></div>')
 let ph=get(practiceHome());h('p','New practice pages go in <b>'+esc(ph?.name||'the notebook')+'</b> automatically, next to the latest practices. Use Move to… in the page menu if something belongs somewhere else.')
 h('h4','Writing a practice entry')
-h('ul','<li><b>Title</b> = date + the day’s goals, e.g. <i>12/19/2026 - Finish odom pod</i>.</li><li><b>Task heading</b> for each major task (type / then Task heading). Keep each task’s work together, in the order it happened.</li><li>Inside a task, add colored <b>labels</b> (type /). They can repeat; there’s no fixed order.</li><li>The <b>Before you finish</b> box at the bottom of the page checks the basics for you.</li>')
+h('ul','<li><b>Title</b> = date + the day’s goals, e.g. <i>12/19/2026 - Finish odom pod</i>.</li><li>A <b>Goal</b> heading for each goal (type / then Goal). Keep each goal’s work together, in the order it happened.</li><li>Inside a task, add colored <b>labels</b> (type /). They can repeat; there’s no fixed order.</li><li>The <b>Before you finish</b> box at the bottom of the page checks the basics for you.</li>')
 let l=h('div','');l.className='lbls'
 for(let k of Object.keys(colors))l.insertAdjacentHTML('beforeend','<i class="pill k-'+colors[k]+(['Prototyping','Drive','Strategy'].includes(k)?' o':'')+'">'+k+'</i><span>'+esc(sectionInfo[k])+'</span>')
 h('h4','Photos')

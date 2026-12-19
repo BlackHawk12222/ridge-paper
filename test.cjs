@@ -153,3 +153,18 @@ assert(/function dialog\(name\)\{modal\.replaceChildren\(\);modal\.className='';
 assert(/contains\('rich'\)\?640:380/.test(src)&&/dialog\('Settings & backup'\)/.test(src))
 console.log('Phase 5 consistency: one back button, icon Home tab, clean dialogs, full menus')
 }
+
+// Practice-day refinements: one New section chip in the photo sheet, "Add" on empty properties, tidy page tabs
+{
+assert(/if\(secs\.length&&where\.i>=0\)\{let m=btn\(chips,'',\(\)=>\{m\.remove\(\);addNew\(\);mark\(\)\},'add'\)/.test(src)&&/\['Problem','Build','Test','Solution'\]/.test(src))
+assert(/v\.textContent=canEdit\(p\)\?'Add':'—'/.test(src)&&!/'Empty'/.test(src))
+console.log('Practice refinements: simpler photo sheet, clear empty properties')
+}
+
+// Goals and subheadings change the line you are on, in place; nothing is pushed down
+{
+assert(/function setBlock\(tag\)\{tidyEditor\(\)/.test(src)&&/function tidyEditor\(/.test(src)&&/ed\.addEventListener\('input',\(\)=>\{if\(tidyEditor\(\)\)sync\(\);/.test(src))
+assert(/\['Goal',\(\)=>setBlock\('h1'\)/.test(src)&&/\['Subheading',\(\)=>setBlock\('h2'\)/.test(src)&&!/Heading 2|Task heading/.test(src))
+assert(!/formatBlock','h2'/.test(src)&&/function changeBlock\(n,tag\)\{range=document\.createRange\(\)/.test(src))
+console.log('Editing: Goal and Subheading convert in place, stray blank lines tidied')
+}

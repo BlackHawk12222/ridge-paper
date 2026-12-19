@@ -188,3 +188,28 @@ assert(/@page art\{margin:0\}/.test(html)&&/#print \.pp\.art img\{[^}]*max-heigh
 for(const f of ['ridge','build','experts','ideation','innovate','program','refinement'])assert(fs.existsSync(require('path').join(__dirname,'covers',f+'.png')),f)
 console.log('Print: section cover art and Ridge front cover')
 }
+
+// ridge-join: one-use team invite link
+{
+const fs=require('node:fs'),ts=fs.readFileSync('supabase/functions/ridge-join/index.ts','utf8'),html=fs.readFileSync('index.html','utf8'),sql=fs.readFileSync('supabase/phase7.sql','utf8')
+const m=require('node:module')
+if(m.stripTypeScriptTypes){
+const block=ts.split('// pure:start')[1].split('// pure:end')[0].split('\n').slice(1).join('\n')
+const fn=new Function(m.stripTypeScriptTypes(block)+';return {allowOrigin,checkJoin,newCode}')()
+const c='a'.repeat(64)
+assert.deepEqual(fn.checkJoin({code:c,name:'Micah',email:' M@X.io ',password:'12345678'}),{code:c,name:'Micah',email:'m@x.io',password:'12345678'})
+assert(fn.checkJoin({code:'abc',name:'Micah',email:'m@x.io',password:'12345678'}).error)
+assert(fn.checkJoin({code:c,name:'Archer',email:'m@x.io',password:'12345678'}).error)
+assert(fn.checkJoin({code:c,name:'Micah',email:'nope',password:'12345678'}).error)
+assert(fn.checkJoin({code:c,name:'Micah',email:'m@x.io',password:'short'}).error)
+assert(fn.checkJoin(null).error)
+assert(/^[0-9a-f]{64}$/.test(fn.newCode())&&fn.newCode()!==fn.newCode())
+assert(!fn.allowOrigin('https://evil.example')&&fn.allowOrigin('https://blackhawk12222.github.io'))}
+// the code is swapped in one conditional update before the account is made, and restored on failure
+assert(/\.update\(\{ code: fresh[\s\S]{0,80}?\}\)\.eq\('id', 1\)\.eq\('code', code\)\.select\('id'\)/.test(ts)&&ts.indexOf("eq('code', code).select")<ts.indexOf('createUser(')&&/await restore\(\)/.test(ts)&&/deleteUser\(made\.user\.id\)/.test(ts))
+assert(!/sb_secret_|eyJhbGci/.test(ts))
+assert(/revoke all on table public\.ridge_invite from public, anon, authenticated/.test(sql)&&/name = 'Archer'/.test(sql)&&/grant execute on function public\.ridge_invite_check\(text\) to anon/.test(sql)&&!/grant execute on function public\.ridge_invite_code\(boolean\) to anon/.test(sql))
+assert(/async function handleJoin\(\)/.test(html)&&/if\(await handleJoin\(\)\)return;if\(await handleAuthLink\(\)\)return;/.test(html)&&/#join=\(\[0-9a-f\]\{64\}\)/.test(html)&&/history\.replaceState\(null,'',location\.pathname\);let code=m\[1\]/.test(html))
+assert(/id=joincard hidden/.test(html)&&/rpc\/ridge_invite_code','POST',\{fresh:!!f\}/.test(html)&&/functions\/v1\/ridge-join/.test(html)&&!/functions\/v1\/ridge-invite/.test(html))
+console.log('ridge-join: one-use invite link, own email and password')
+}

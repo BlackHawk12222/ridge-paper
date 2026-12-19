@@ -76,19 +76,17 @@ Every account must exist in Supabase Auth and have a row in ridge_members (its U
 
 ## Invites
 
-Archer (checked against ridge_members) gets Invite teammate in the R menu. Pick Kyle, Micah or Daniel and enter their email, then:
+Archer opens Invite teammates in the R menu (or Invite on the Team screen) and taps Copy invite link. The link looks like `…/ridge-paper/#join=<code>`. Archer texts it to one teammate, who opens it, picks their name (Kyle, Micah or Daniel, whichever are still open), and makes an account with their own email and password. They are signed in and added to ridge_members.
 
-- Copy invite link (recommended): creates a one-time sign-up link and copies it so Archer can text it. This avoids the free plan's very low Auth email limit. If that person already has an account, the link is a password-reset link instead.
-- Send invite email instead: Supabase emails the invite.
+The link works once. The moment someone joins, the code changes, so a forwarded or screenshotted link stops working. Archer opens Invite teammates again to copy the new link for the next person. Make a new link replaces the code at any time (use it if a link was shared by mistake).
 
-Either way the teammate is added to ridge_members with that first name. The teammate opens the link, sets a password, and lands in the notebook.
+How it works:
 
-The app calls the `ridge-invite` Edge Function (supabase/functions/ridge-invite/index.ts) with the signed-in user's token. The function checks the caller's JWT and that their ridge_members name is Archer (otherwise 403), validates the name and email, invites (`auth.admin.inviteUserByEmail`) or creates a link (`auth.admin.generateLink`, `action: "link"`), finds the account if it already exists, refuses to reassign a name that belongs to another account, and upserts ridge_members. CORS allows https://blackhawk12222.github.io and localhost. It uses `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, which Supabase provides to Edge Functions automatically; the service key never reaches the browser or this repository.
+- supabase/phase7.sql adds `ridge_invite` (one row, the current code; no access for browsers), `ridge_invite_code(fresh)` (Archer only: read or replace the code) and `ridge_invite_check(invite)` (anyone: returns the open names, or null for a wrong or used code).
+- The `ridge-join` Edge Function (supabase/functions/ridge-join/index.ts, deployed with Verify JWT off because the person has no account yet) checks the code and the name, swaps the code for a new one in a single update so only one person can use it, creates the account with `auth.admin.createUser` (email already confirmed), and adds the ridge_members row. If account setup fails it puts the old code back so the same person can try again.
+- Names are limited to Archer, Kyle, Micah and Daniel by the ridge_members check constraint.
 
-Deploy it once:
-
-- Dashboard: Edge Functions → Deploy a new function → Via editor, name it `ridge-invite`, paste index.ts, deploy. Leave Verify JWT on.
-- Or CLI: `supabase functions deploy ridge-invite --project-ref qlrbfpwucvetevtdrcki` (JWT verification is on by default; do not pass `--no-verify-jwt`).
+The older `ridge-invite` function (invite by typed email) is still deployed but the app no longer uses it.
  The approved Archer account seeds the initial content from the separate private Ridge-Team-Cloud.html file. Other members open index.html and sign in on the start screen.
 
 ## Sync

@@ -552,6 +552,7 @@ dialog button.primary,dialog button.secondary{min-height:40px;border-radius:9px}
 
 /* phase 5: consistency fixes */
 .res .path{display:block;margin:1px 0 0}.res .path:empty{display:none}
+#pagetabs .tab .nm{padding-right:0;mask-image:none;-webkit-mask-image:none;text-overflow:ellipsis}
 /* phase 5: one back button */
 .crumb .backFolder,.nbdir nav .backFolder{display:inline-flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0;max-width:min(55%,320px);padding:4px 10px 4px 6px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--accent);background:var(--soft);mask-image:none;-webkit-mask-image:none;transition:background .15s}
 .nbdir nav .backFolder{max-width:100%}
@@ -792,7 +793,7 @@ for(let x of kids(p.id).filter(vis)){let b=btn(s,'',()=>{let book=tabs.active===
 applyLock(p);renderFinish(p);renderAddSec(p)}
 /* page properties */
 function renderProps(p){let el=$('props'),pr=p.props||{};el.replaceChildren()
-function row(icon,label,fn,fill){let k=document.createElement('div');k.className='k';k.innerHTML=ic(icon,15);k.append(label);let v=document.createElement(fn instanceof URL?'a':'button');v.className='v';if(fn instanceof URL){v.href=fn.href;v.target='_blank';v.rel='noopener'}else if(canEdit(p))v.onclick=fn;else v.disabled=true;if(!fill(v)){v.classList.add('none');v.textContent='Empty';if(!(isPractice(p)&&['Date','Duration','Attending'].includes(label))){k.classList.add('emp');v.classList.add('emp')}}el.append(k,v)}
+function row(icon,label,fn,fill){let k=document.createElement('div');k.className='k';k.innerHTML=ic(icon,15);k.append(label);let v=document.createElement(fn instanceof URL?'a':'button');v.className='v';if(fn instanceof URL){v.href=fn.href;v.target='_blank';v.rel='noopener'}else if(canEdit(p))v.onclick=fn;else v.disabled=true;if(!fill(v)){v.classList.add('none');v.textContent=canEdit(p)?'Add':'—';if(!(isPractice(p)&&['Date','Duration','Attending'].includes(label))){k.classList.add('emp');v.classList.add('emp')}}el.append(k,v)}
 row('cal','Date',()=>editProp(p,'date'),v=>{let d=pageDate(p);v.textContent=d?d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):p.source?'Imported Dec 17, 2026':'';return v.textContent})
 row('clock','Duration',()=>editProp(p,'duration'),v=>(v.textContent=pr.duration||''))
 row('users','Attending',()=>editAttending(p),v=>{let a=pr.attending||[];v.innerHTML=a.map(n=>av(n)+esc(n)).join(' ');return a.length})
@@ -1426,7 +1427,8 @@ function mark(){for(let b of chips.children)b.classList.toggle('on',where.i>=0?b
 function draw(){chips.replaceChildren();let p=get(sel.value),secs=p?analyze(p).secs:[],kinds=secs.map(x=>x.k)
 where=p?{i:kinds.lastIndexOf('Build'),kind:'Build'}:{i:-1,kind:'Build'}
 secs.forEach((x,i)=>{let b=btn(chips,'',()=>{where={i};mark()});b.dataset.i=i;b.innerHTML='<i class="dot k-'+(colors[x.k]||'')+'"></i>';let txt=(x.body?.textContent||'').trim().replace(/\s+/g,' ').slice(0,28);b.append((x.k||'Section')+(txt?' · '+txt:''));b.title=(x.k||'')+(txt?': '+txt:'')})
-for(let k of p?['Build','Test','Problem','Solution']:['Build','Test','Problem']){let b=btn(chips,'',()=>{where={i:-1,kind:k};mark()},'add');b.dataset.k=k;b.innerHTML=ic('plus',13);b.append((p?'New ':'')+k)}
+let addNew=()=>{for(let k of p?['Problem','Build','Test','Solution']:['Problem','Build','Test']){let b=btn(chips,'',()=>{where={i:-1,kind:k};mark()},'add');b.dataset.k=k;b.innerHTML=ic('plus',13);b.append((p?'New ':'')+k)}}
+if(secs.length&&where.i>=0){let m=btn(chips,'',()=>{m.remove();addNew();mark()},'add');m.innerHTML=ic('plus',13);m.append('New section')}else addNew()
 mark()}
 sel.onchange=draw;draw()
 lab('Caption (optional)')

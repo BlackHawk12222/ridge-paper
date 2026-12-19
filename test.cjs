@@ -153,3 +153,10 @@ assert(/function dialog\(name\)\{modal\.replaceChildren\(\);modal\.className='';
 assert(/contains\('rich'\)\?640:380/.test(src)&&/dialog\('Settings & backup'\)/.test(src))
 console.log('Phase 5 consistency: one back button, icon Home tab, clean dialogs, full menus')
 }
+
+// Practice-day refinements: one New section chip in the photo sheet, "Add" on empty properties, tidy page tabs
+{
+assert(/if\(secs\.length&&where\.i>=0\)\{let m=btn\(chips,'',\(\)=>\{m\.remove\(\);addNew\(\);mark\(\)\},'add'\)/.test(src)&&/\['Problem','Build','Test','Solution'\]/.test(src))
+assert(/v\.textContent=canEdit\(p\)\?'Add':'—'/.test(src)&&!/'Empty'/.test(src))
+console.log('Practice refinements: simpler photo sheet, clear empty properties')
+}

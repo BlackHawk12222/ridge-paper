@@ -1,4 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ridge Paper</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ridge Paper</title>
+<link rel=manifest href=manifest.webmanifest><link rel=icon type=image/png sizes=32x32 href=icons/favicon-32.png><link rel=apple-touch-icon href=icons/apple-touch-icon.png><meta name=theme-color content="#ffffff" media="(prefers-color-scheme: light)"><meta name=theme-color content="#191919" media="(prefers-color-scheme: dark)"><meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Ridge Paper"><meta name=apple-mobile-web-app-status-bar-style content=default>
 <link rel=preconnect href="https://fonts.googleapis.com"><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -305,6 +306,27 @@ dialog.pageChoices{position:fixed;inset:auto;margin:0;width:238px;max-height:90v
 .nbdir .nbtile .nbdots{width:38px;height:38px;place-content:center}
 .crumb .backFolder{padding-right:19px;max-width:40%}.crumb button{overflow:hidden}.crumb button span{min-width:0}
 .crumb button span:not(.of){padding-right:0;mask-image:none}
+/* phase 3: print dialog, cover, contents, phone bottom bar */
+#bnav{display:none}
+@media(max-width:760px){
+body:not(.signedout) #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:1px solid var(--line);padding:3px 4px calc(3px + env(safe-area-inset-bottom));justify-content:space-around;align-items:center}
+#bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:500;color:var(--ink3);padding:6px 0 4px;position:relative;border-radius:10px;min-height:50px;justify-content:center}
+#bnav button.on{color:var(--ink)}
+#bnav button.cam{flex:0 0 auto;width:58px;height:46px;min-height:0;border-radius:14px;background:var(--ink);color:var(--bg);margin:0 4px;padding:0}
+#bnav .bd{position:absolute;top:2px;left:calc(50% + 5px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;line-height:17px;font-weight:600;text-align:center}
+body:not(.signedout){padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+#home{height:calc(100dvh - 46px - 58px - env(safe-area-inset-bottom))}
+#snap,#find,#nbtab,#hometab{display:none!important}
+body #toast{bottom:calc(70px + env(safe-area-inset-bottom))}
+.top{padding-top:env(safe-area-inset-top)}
+}
+@media(pointer:coarse){.cb{width:20px;height:20px;margin-top:1px}.td{padding:7px 2px;gap:11px}.addtodo{padding-top:9px;padding-bottom:9px;font-size:15px}.msg .got{padding:6px 12px}}
+dialog .chips.big button{padding:8px 13px;font-size:13.5px}
+dialog label.opt{display:flex;align-items:center;gap:8px;font-size:14px;padding:5px 2px;color:var(--ink)}
+dialog .pcount{font-size:13px;color:var(--ink2);margin:14px 2px 2px}
+dialog .row2{display:flex;gap:8px}dialog .row2>*{flex:1}
+
+
 /* phase 2: labels, task headings, finish checklist, help, tour */
 #edit .bracket.k-prototyping>.badge,#edit .bracket.k-drive>.badge,#edit .bracket.k-strategy>.badge{background:var(--bg);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
 .pp .k-prototyping>.badge,.pp .k-drive>.badge,.pp .k-strategy>.badge{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
@@ -350,6 +372,25 @@ dialog.help .secs b{color:var(--ink);font-weight:500}
 .box .pg.cont{background:var(--soft);border-radius:8px;margin-bottom:4px}
 .box .pg.cont small{color:var(--accent)}
 
+}
+@media print{
+#print .pp .pk{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.09em;margin-bottom:5px}
+#print .pp.cover{height:9.2in;display:flex;flex-direction:column;justify-content:space-between}
+#print .pp.cover .cv{margin-top:2.1in}
+#print .pp.cover .mark{width:56px;height:56px;border-radius:13px;background:#37352f;color:#fff;font:700 31px/56px Inter,sans-serif;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print .pp.cover h1{font-size:46px;letter-spacing:-.04em;margin:30px 0 4px}
+#print .pp.cover h2{font-size:20px;font-weight:500;color:#555;margin:0 0 30px}
+#print .pp.cover p{font-size:12.5px;color:#333;margin:4px 0}
+#print .pp.cover .gen{font-size:9.5px;color:#999}
+#print .pp.toc h1{font-size:24px;margin-bottom:16px}
+#print .pp.toc ol{list-style:none;padding:0;margin:0;font-size:10.5px}
+#print .pp.toc li{display:flex;gap:10px;padding:3px 0;border-bottom:1px dotted #d4d4d4;break-inside:avoid}
+#print .pp.toc li.d0{font-weight:700;font-size:11.5px;margin-top:12px;border-bottom:1px solid #aaa}
+#print .pp.toc li.d2{padding-left:16px}.pp.toc li.d3{padding-left:30px}
+#print .pp.toc li span{flex:1}.pp.toc li b{font-weight:400;color:#888;min-width:26px;text-align:right}
+#print .pp.toc .note{font-size:9.5px;color:#888;margin-top:14px}
+#print .pp .k-prototyping>.badge,#print .pp .k-drive>.badge,#print .pp .k-strategy>.badge{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+#print .pp .content h1{font-size:18px;margin:18px 0 6px}
 }
 /* phase 1: locks, photos, messages, jobs */
 #lockbar{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:0 0 18px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
@@ -413,7 +454,7 @@ dialog .snapnote{font-size:12.5px;color:var(--ink3);margin:10px 2px 0}
 <main id=search class=view><div class=sbox><label class=sin><span id=qi></span><input id=q placeholder="Search notebook" autocomplete=off spellcheck=false aria-label="Search notebook"></label><div class=filters id=filters></div><div id=results></div></div></main>
 <main id=pageview class=view><div class=sub><div class=crumb id=crumb></div><div class=r><span id=edited></span><button class=ib id=pagesnap title="Add photos to this page"></button><button class=ib id=star title=Favorite></button><button class=ib id=more title="Page options"></button></div></div>
 <article class=page><div id=lockbar hidden role=note></div><button id=icon title="Change page icon"></button><h1 id=title contenteditable=plaintext-only data-tip=Untitled></h1><div class=props id=props></div><hr><div id=sub></div><div id=edit contenteditable=true data-tip="Type '/' for commands"></div><details id=finish hidden open></details></article></main>
-<div id=handles contenteditable=false><button id=plus title="Click to add below"></button><button draggable=true id=grip title="Drag to move, click for options"></button></div><div id=popup hidden></div><dialog id=modal></dialog><div id=toast hidden role=status aria-live=polite></div><div id=tour hidden></div><div id=print></div>
+<div id=handles contenteditable=false><button id=plus title="Click to add below"></button><button draggable=true id=grip title="Drag to move, click for options"></button></div><div id=popup hidden></div><dialog id=modal></dialog><div id=toast hidden role=status aria-live=polite></div><div id=tour hidden></div><nav id=bnav aria-label="Main"><button data-b=home></button><button data-b=notebook></button><button data-b=snap class=cam aria-label="Add photo"></button><button data-b=jobs></button><button data-b=search></button></nav><div id=print></div>
 <script>
 const $=id=>document.getElementById(id)
 const P={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',file:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',print:'<path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',wrench:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4M12 8v4l3 2"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>',ruler:'<path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',table:'<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M3.5 15h17M10 4.5v15"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -465,7 +506,7 @@ function show(v){pop.hidden=true;$('handles').style.display='none';if(v!=='home'
 view=tabs.active=v;document.body.dataset.view=v;theme();if(v==='home')renderHome();else if(v==='notebook')drawDirectory($('directory'),folderId);else renderSearch();nav();storeTabs();scrollTo(0,0);if(v==='search')$('q').focus()}
 function closeTab(id){let i=tabs.open.indexOf(id);if(i<0)return;tabs.open.splice(i,1);if(tabs.active===id)show(tabs.open[Math.min(i,tabs.open.length-1)]||'home');else{nav();storeTabs()}}
 function renderTabs(){let a=tabs.active;$('nbtab').classList.toggle('on',a==='notebook');$('hometab').classList.toggle('on',a==='home');$('hometab').querySelector('span').hidden=a!=='home';$('find').classList.toggle('on',a==='search')
-let box=$('pagetabs');box.replaceChildren()
+renderBnav();let box=$('pagetabs');box.replaceChildren()
 for(let id of tabs.open){let p=get(id);if(!vis(p))continue
 let b=document.createElement('button');b.dataset.pagechoice=id;b.className='tab'+(a===id?' on':'');b.innerHTML=ic(iconOf(p),15);let n=document.createElement('span');n.className='nm';n.textContent=p.name||'Untitled';b.append(n);b.title=(p.name||'Untitled')+(lockOf(p)?' · locked':'');if(lockOf(p)){let k=document.createElement('span');k.className='lk';k.innerHTML=ic('lock',12);b.append(k)}
 if(presence[id]?.some(x=>x!==who)){let d=document.createElement('span');d.className='dotl';d.title='A teammate is here';b.append(d)}
@@ -475,7 +516,7 @@ const presence={}
 function nav(){renderTabs();if(view!=='page'||!cur){document.title=(view==='search'?'Search':view==='notebook'?'Notebook':'Home')+' · Ridge Paper';return}
 let c=$('crumb');c.replaceChildren();if(tabs.active==='notebook')btn(c,'← '+(get(folderId)?.name||'Notebook'),()=>show('notebook'),'backFolder');(tabs.active==='notebook'?[cur]:chain(cur)).forEach((x,i,a)=>{if(i){let s=document.createElement('span');s.className='sl';s.textContent='/';c.append(s)}let b=btn(c,'',()=>{if(tabs.active==='notebook'&&kids(x.id).some(vis)){folderId=x.name==='Notebook'?'':x.id;show('notebook')}else openPage(x,tabs.active==='notebook')});b.title=x.name||'Untitled';let t=document.createElement('span');t.textContent=x.name||'Untitled';b.append(t);if(i===a.length-1)b.style.color='var(--ink)'});fadeCrumbs()
 $('star').innerHTML=ic('star',16);$('star').classList.toggle('fav',!!cur.fav);$('star').title=cur.fav?'Remove from favorites':'Add to favorites';edited();document.title=(cur.name||'Untitled')+' · Ridge Paper'}
-function edited(){if(cur)$('edited').textContent='Edited '+rel(stamp(cur))+(cur.by?' by '+(cur.by===who?'you':cur.by):'')}
+function edited(){if(cur)$('edited').textContent=(cur&&!printable(cur)?'Not printed · ':'')+'Edited '+rel(stamp(cur))+(cur.by?' by '+(cur.by===who?'you':cur.by):'')}
 function openPage(p,inBook=false){cur=p;db.id=p.id;view='page';if(!inBook&&!tabs.open.includes(p.id))tabs.open.push(p.id);tabs.active=inBook?'notebook':p.id;document.body.dataset.view='page'
 theme();heading.textContent=p.name;ed.innerHTML=clean(p.html);decorate(p);$('icon').innerHTML=ic(iconOf(p),24,1.5)
 nav();storeTabs();$('handles').style.display='none';save();scrollTo(0,0);pop.hidden=true;modal.close();lastHtml=serial()}
@@ -521,7 +562,8 @@ document.onkeydown=e=>{if(e.key==='Escape'){pop.hidden=true;clearSel()}if((e.met
 $('icon').onclick=()=>canEdit(cur)&&menu($('icon'),ICONS.map(s=>[s,()=>{cur.icon=s;touch(cur);openPage(cur)},{icon:s,iconOnly:true}]),true)
 $('more').onclick=()=>{let ok=canEdit(cur),items=[],stripLock=({locked,lockedBy,lockedAt,...x})=>x
 if(ok)items.push(['New subpage',()=>add(cur)],['Add photos',()=>snap(cur)],['Move to…',()=>{dialog('Move page to');for(let p of [{id:'',name:'Notebook root'},...db.pages])if(!p.trash&&!p.system&&!chain(p).includes(cur)&&(!p.id||canEdit(p)))btn(modal,p.name||'Untitled',()=>{cur.parent=p.id;touch(cur);openPage(cur)})}],['Duplicate',()=>{let copy={...stripLock(cur),id:crypto.randomUUID(),name:cur.name+' (copy)',fav:false};touch(copy);db.pages.push(copy);openPage(copy)}])
-items.push(['Export PDF',()=>exportPDF(false)])
+items.push(['Print or save as PDF',()=>printDialog('page')])
+if(ok)items.push([cur.noprint?'Include in print':'Don’t print (internal page)',()=>{if(cur.noprint)delete cur.noprint;else cur.noprint=true;touch(cur);save();nav();toast(cur.noprint?'“'+(cur.name||'Untitled')+'” and its subpages won’t be printed.':'“'+(cur.name||'Untitled')+'” will be printed again.')}])
 if(isAdmin()){let l=lockOf(cur);if(!l||l===cur)items.push([cur.locked?'Unlock page':'Lock page',()=>setLock(cur,!cur.locked)])}
 if(ok)items.push(['Move to trash',()=>{if(!isAdmin()&&db.pages.some(p=>!p.trash&&p.locked&&chain(p).includes(cur)))return toast('A page inside this one is locked. Ask '+ADMIN+' to move it.');let batch=Date.now(),gone=[];for(let p of db.pages)if(!p.trash&&chain(p).includes(cur)){p.trash=batch;gone.push(p.id)}save();tabs.open=tabs.open.filter(id=>!gone.includes(id));show(tabs.open.at(-1)||'home')}])
 menu($('more'),items)}
@@ -925,9 +967,9 @@ $('home').innerHTML='<div class=grid>'
 +'<section class=box style="grid-area:f"><h3>'+ic('file',15)+'Jump back in <span>'+mp.length+'</span></h3>'+quickPicks()+(cont?'<button class="pg cont" data-open="'+esc(cont.id)+'">'+ic('arrow',15)+'<span class=n>'+esc(cont.name||'Untitled')+'</span><small>Continue</small></button>':'')+(mp.filter(p=>p!==cont).slice(0,7).map(p=>'<button class=pg data-open="'+esc(p.id)+'">'+ic(p.fav?'star':lockOf(p)?'lock':iconOf(p),15)+'<span class=n>'+esc(p.name||'Untitled')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>').join('')||'<div class=empty>Pages you edit, own or favorite show here.</div>')+'<button class=morel data-act=notebook>'+ic('book',14)+'Browse notebook · '+tops.length+' section'+(tops.length===1?'':'s')+'</button></section></div>'
 let grid=$('home').querySelector('.grid'),boxes=[...grid.querySelectorAll('.box')],switcher=document.createElement('div')
 switcher.className='switcher';grid.append(switcher)
-function choose(i){homePanel=i;boxes.forEach((b,j)=>{b.classList.toggle('chosen',i===j);switcher.children[j].setAttribute('aria-pressed',String(i===j))})}
+function choose(i){homePanel=i;setTimeout(renderBnav);boxes.forEach((b,j)=>{b.classList.toggle('chosen',i===j);switcher.children[j].setAttribute('aria-pressed',String(i===j))})}
 ;['Messages','My jobs','Recent','Team','Pages'].forEach((name,i)=>btn(switcher,name,()=>choose(i)))
-choose(homePanel);drawSky();maybeTour()}
+choose(homePanel);drawSky();maybeTour();renderBnav();setTimeout(maybeInstallTip,1500)}
 const TEMPLATES=[{name:'Practice log',icon:'cal',secs:['Problem','Build','Test','Reflection']},{name:'Design iteration',icon:'bulb',secs:['Problem','Brainstorm','Solution'],home:/ideation|design|brainstorm/i},{name:'Test report',icon:'chart',secs:['Problem','Test','Reflection'],home:/test|optimi/i},{name:'Code notes',icon:'code',secs:['Program','Test','Reflection'],home:/program|code/i}]
 function makeTemplate(t){if(t.name==='Practice log')return newPractice()
 let d=new Date(),parent=db.pages.find(p=>vis(p)&&!p.parent&&t.home.test(p.name||''))
@@ -1002,7 +1044,7 @@ function drawDirectory(host,id){
   tile.oncontextmenu=options
   let dots=node(tile,'button','•••',options);dots.className='nbdots';dots.title='Options for '+(q.name||'Untitled')
   card.title=q.name||'Untitled';node(card,'strong',card.title)
-  node(card,'small',(lockOf(q)?'Locked · ':'')+(n?n+(n===1?' page':' pages')+' →':'Open page →'))
+  node(card,'small',(lockOf(q)?'Locked · ':'')+(q.noprint?'Not printed · ':'')+(n?n+(n===1?' page':' pages')+' →':'Open page →'))
   if(q.locked){let lk=d.createElement('span');lk.className='lk';lk.title='Locked by '+(q.lockedBy||ADMIN);lk.innerHTML=ic('lock',14);tile.append(lk)}
  }
  if(!rows.length&&canEdit(p||root))node(box,'button','New page',()=>{add(p||root)}).className='nbnotes'
@@ -1042,7 +1084,7 @@ if(t.dataset.del){let x=todoIndex.get(t.dataset.del);if(x)removeTodo(x);return}
 if(t.dataset.open){openPage(get(t.dataset.open));return}
 if(t.dataset.tpl){let x=TEMPLATES[+t.dataset.tpl];if(x)makeTemplate(x);return}
 if(t.dataset.check){let c=checkList[+t.dataset.check];if(!c)return;if(c.pages.length===1)return openPage(c.pages[0]);dialog(c.many(c.pages.length));for(let p of c.pages)btn(modal,p.name||'Untitled',()=>openPage(p));return}
-let a=t.dataset.act;if(a==='practice')newPractice();if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')exportPDF(true);if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t)}
+let a=t.dataset.act;if(a==='practice')newPractice();if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t)}
 $('home').onkeydown=e=>{let i=e.target;if(i.matches('.msgin')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFromHome();return}if(!i.matches('.addtodo')||e.key!=='Enter'||!i.value.trim())return;let text=i.value.trim(),owner=who,which=i.dataset.owner,due=i.parentNode.querySelector('.duein')?.value||''
 if(which==='team'){let m=/@(\w+)/.exec(text),n=m&&members.find(x=>x.toLowerCase()===m[1].toLowerCase());owner=n||'';if(n)text=text.replace(m[0],'').replace(/\s+/g,' ').trim()}
 addTodo(text||i.value.trim(),owner,due);$('home').querySelector('.addtodo[data-owner='+which+']')?.focus()}
@@ -1196,19 +1238,23 @@ h('h4','Jobs and messages')
 h('p','Messages from '+ADMIN+' show first on Home; tap Got it once you’ve read one. Your jobs are under My jobs. Late jobs turn red. Tick the box when a job is done.')
 h('h4','Locked pages')
 h('p','A lock means '+ADMIN+' has finished that page or section. You can read it and print it, but not change it or add pages inside it. If something needs fixing, message '+ADMIN+'.')
+h('h4','On your phone')
+h('p','Put Ridge Paper on your home screen so it opens like an app. iPhone: open it in Safari, tap Share, then Add to Home Screen. Android: open the Chrome menu, then Install app or Add to Home screen. The bar at the bottom has Home, Notebook, the camera, your jobs and search.')
+h('h4','Printing')
+h('p','Export PDF on Home lets you print the whole notebook, one section or a date range, with a cover page and table of contents. Pages marked Don’t print (internal page) in the page menu are left out.')
 h('h4','Notebook rules')
 h('ul','<li>Write what actually happened, and why. Not just “we worked on the robot.”</li><li>Keep failures and unfinished work. They explain why the next version exists.</li><li>Show real test results: setup, measurements, units, number of tries.</li><li>Credit other teams’ videos, research or ideas.</li><li>Write entries yourself. No AI-written text in the judged notebook, and don’t rewrite old entries after the fact.</li>')
 btn(modal,'Show me the quick tour',()=>{modal.close();show('home');setTimeout(()=>startTour(),150)},'secondary')}
 const TOUR=[['#msgbox','Messages','Notes from '+'Archer'+' show up here first. Tap Got it once you’ve read one.'],
 ['.grid>.box[style*="grid-area:b"]','Your jobs','What you’re assigned, with due dates. Late jobs turn red. Tick the box when it’s done.'],
-['#snap','Add photos','Take a photo of what you built. Pick the page and the section, and it goes straight into the notebook.'],
+['#snap|#bnav [data-b=snap]','Add photos','Take a photo of what you built. Pick the page and the section, and it goes straight into the notebook.'],
 ['#practice','Today’s practice','Starts today’s page with the date in the title. Add the day’s goals after the dash.'],
-['#nbtab','The notebook','Every section of the notebook. A lock means the page is finished and read only.'],
+['#nbtab|#bnav [data-b=notebook]','The notebook','Every section of the notebook. A lock means the page is finished and read only.'],
 ['#ws','Help any time','This menu has How the notebook works, your jobs, Trash and settings.']]
 function maybeTour(){if(document.body.classList.contains('signedout')||!$('tour').hidden)return;let q=new URLSearchParams(location.search).get('tour');if(demo&&q!=='1')return;let k='ridge.tour.'+who;try{if(localStorage.getItem(k)&&q!=='1')return;}catch{}setTimeout(()=>{if(view!=='home'||document.body.classList.contains('signedout'))return;try{if(!demo)localStorage.setItem(k,'1')}catch{}startTour()},500)}
 function startTour(){let t=$('tour'),i=0;t.hidden=false
 function end(){t.hidden=true;t.replaceChildren();removeEventListener('resize',draw)}
-function draw(){if(t.hidden)return;let [sel,title,text]=TOUR[i],el=document.querySelector(sel)
+function draw(){if(t.hidden)return;let [sel,title,text]=TOUR[i],el=sel.split('|').map(x=>document.querySelector(x)).find(x=>x&&x.getBoundingClientRect().width>0)||document.querySelector(sel.split('|')[0])
 if(el&&mobile()){let g=$('home').querySelector('.grid'),bx=el.closest('.grid>.box');if(bx){let j=[...g.querySelectorAll('.box')].indexOf(bx);g.querySelector('.switcher')?.children[j]?.click()}}
 let r=el?.getBoundingClientRect(),vis2=r&&r.width>0&&r.height>0
 t.replaceChildren();t.className=vis2?'':'dim';let s=document.createElement('div');s.className='spot'+(vis2?'':' none');t.append(s)
@@ -1224,6 +1270,21 @@ const ROLES={Kyle:'build',Daniel:'code',Micah:'code',Archer:'lead'}
 function quickPicks(){let r=ROLES[who],items=r==='build'?[['snap','camera','Add photo'],['practice','cal','Today’s practice']]:r==='code'?[['code','code','Code notes'],['practice','cal','Today’s practice']]:[['help','book','How it works'],['practice','cal','Today’s practice']]
 return '<div class=quick>'+items.map(([k,i,l])=>'<button data-quick="'+k+'">'+ic(i,13)+esc(l)+'</button>').join('')+'</div>'}
 function runQuick(k){if(k==='snap')snap();if(k==='practice')newPractice();if(k==='help')openHelp();if(k==='code')makeTemplate(TEMPLATES.find(t=>t.name==='Code notes'))}
+/* phase 3: phone bottom bar and home-screen install */
+function renderBnav(){let b=$('bnav');if(!b||document.body.classList.contains('signedout'))return
+if(!b.dataset.init){b.dataset.init=1;let L={home:['home','Home'],notebook:['book','Notebook'],snap:['camera',''],jobs:['check','Jobs'],search:['search','Search']}
+for(let x of b.children){let [i,l]=L[x.dataset.b];x.innerHTML=ic(i,x.dataset.b==='snap'?22:20)+(l?'<span>'+l+'</span>':'')}
+b.onclick=e=>{let x=e.target.closest('button');if(!x)return;let k=x.dataset.b
+if(k==='home')show('home');if(k==='notebook')notebookMenu();if(k==='search')show('search');if(k==='snap')snap(view==='page'&&cur?cur:null)
+if(k==='jobs'){show('home');let g=$('home').querySelector('.grid');g?.querySelector('.switcher')?.children[1]?.click()}}}
+let un=unread().length,jobs=allTodos().filter(t=>t.owner===who&&!t.done).length,on=view==='home'?(homePanel===1?'jobs':'home'):view==='notebook'||(view==='page'&&tabs.active==='notebook')?'notebook':view==='search'?'search':''
+for(let x of b.children){x.classList.toggle('on',x.dataset.b===on);x.querySelector('.bd')?.remove();let n=x.dataset.b==='home'?un:x.dataset.b==='jobs'?jobs:0;if(n){let d=document.createElement('span');d.className='bd';d.textContent=n>9?'9+':n;x.append(d)}}}
+let installEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e})
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
+function maybeInstallTip(){if(!mobile()||standalone()||view!=='home'||!$('tour').hidden||document.body.classList.contains('signedout'))return;if(demo&&new URLSearchParams(location.search).get('tip')!=='1')return
+try{if(localStorage.getItem('ridge.installTip')||(!demo&&!localStorage.getItem('ridge.tour.'+who)))return;if(!demo)localStorage.setItem('ridge.installTip','1')}catch{return}
+let ios=/iPhone|iPad|iPod/.test(navigator.userAgent)
+toast(ios?'Tip: put Ridge Paper on your home screen. Tap Share, then Add to Home Screen.':'Tip: install Ridge Paper so it opens like an app.',installEvt?'Install':'Got it',()=>{if(installEvt){installEvt.prompt();installEvt=null}})}
 /* search */
 let sq={k:'All',by:'Anyone',when:'Any date'}
 function renderSearch(){let f=$('filters');f.replaceChildren();$('qi').innerHTML=ic('search',18)
@@ -1254,14 +1315,39 @@ $('q').oninput=renderResults
 $('q').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('.res')?.click()}
 /* print and PDF export (Letter) */
 function orderedPages(){let out=[],walk=id=>{for(let p of kids(id).filter(vis)){out.push(p);walk(p.id)}};walk('');return out}
-function renderPrint(list){let root=$('print');root.replaceChildren()
-for(let p of list){let s=document.createElement('section');s.className='pp';let h=document.createElement('h1');h.textContent=p.name||'Untitled';let m=document.createElement('div');m.className='meta';let pr=p.props||{};m.textContent=[longDate(pageDate(p)),pr.duration,(pr.attending||[]).join(', ')].filter(Boolean).join(' · ')
-let c=document.createElement('div');c.className='content';c.innerHTML=clean(p.html||'');arrange(c);c.querySelectorAll('details').forEach(d=>d.open=true);c.querySelectorAll('img[data-photo]').forEach(i=>{if(photos[i.dataset.photo])i.src=photos[i.dataset.photo];else i.remove()});c.querySelectorAll('.bracket>.body').forEach(b=>{if(!b.textContent.trim()&&!b.querySelector('img,table'))b.innerHTML='<p>&nbsp;</p>'})
-s.append(h);if(m.textContent)s.append(m);s.append(c);root.append(s)}}
+const printable=p=>!chain(p).some(x=>x.noprint)
+const datedPage=p=>!!(p.props?.date||/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(p.name||''))
+const topOf=p=>chain(p)[0]
+function renderPrint(list,opt={}){let root=$('print');root.replaceChildren();let num=new Map();list.forEach((p,i)=>num.set(p.id,i+1))
+if(opt.cover){let ds=list.filter(datedPage).map(pageDate).filter(Boolean).sort((a,b)=>a-b),fmt=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})
+let c=document.createElement('section');c.className='pp cover';c.innerHTML='<div class=cv><div class=mark>R</div><h1>Team Ridge</h1><h2>Engineering Notebook</h2>'+(opt.label?'<p><b>'+esc(opt.label)+'</b></p>':'')+(ds.length?'<p>'+esc(fmt(ds[0]))+(ds.length>1?' – '+esc(fmt(ds.at(-1))):'')+'</p>':'')+'<p>'+members.map(esc).join(' · ')+'</p></div><div class=gen>Printed '+esc(fmt(new Date()))+' · '+list.length+' page'+(list.length===1?'':'s')+'</div>';root.append(c)}
+if(opt.toc&&list.length>1){let t=document.createElement('section');t.className='pp toc';let base=Math.min(...list.map(p=>chain(p).length))
+t.innerHTML='<h1>Contents</h1><ol>'+list.map(p=>{let d=Math.min(3,chain(p).length-base),top=d===0&&kids(p.id).some(x=>list.includes(x));return '<li class="d'+(top?0:Math.max(1,d))+'"><span>'+esc(p.name||'Untitled')+'</span><b>'+num.get(p.id)+'</b></li>'}).join('')+'</ol><p class=note>Numbers are entry numbers. Each printed page shows its entry number at the top.</p>';root.append(t)}
+for(let p of list){let s=document.createElement('section');s.className='pp';let k=document.createElement('div');k.className='pk';let top=topOf(p);k.textContent='Entry '+num.get(p.id)+(top&&top!==p?' · '+(top.name||''):'');let h=document.createElement('h1');h.textContent=p.name||'Untitled';let m=document.createElement('div');m.className='meta';let pr=p.props||{};m.textContent=[longDate(datedPage(p)?pageDate(p):null),pr.duration,(pr.attending||[]).join(', ')].filter(Boolean).join(' · ')
+let c=document.createElement('div');c.className='content';c.innerHTML=clean(p.html||'');arrange(c);c.querySelectorAll('details').forEach(d=>d.open=true);c.querySelectorAll('img[data-photo]').forEach(i=>{if(opt.photos!==false&&photos[i.dataset.photo])i.src=photos[i.dataset.photo];else i.remove()});if(opt.photos===false)c.querySelectorAll('p.cap').forEach(x=>x.remove());c.querySelectorAll('.bracket>.body').forEach(b=>{if(!b.textContent.trim()&&!b.querySelector('img,table'))b.innerHTML='<p>&nbsp;</p>'})
+if(list.length>1||opt.cover)s.append(k);s.append(h);if(m.textContent)s.append(m);s.append(c);root.append(s)}}
+function printDialog(start){dialog('Print or save as PDF');const lab=t=>modal.append(Object.assign(document.createElement('small'),{textContent:t}))
+let tops=kids('').filter(vis),dated=orderedPages().filter(p=>printable(p)&&datedPage(p)).map(pageDate).filter(Boolean).sort((a,b)=>a-b)
+let st={what:start||(view==='page'&&cur?'page':'all'),sec:(cur&&topOf(cur)?.id)||tops[0]?.id,from:dated[0]?iso(dated[0]):iso(new Date()),to:iso(new Date())}
+lab('What to print');let ch=document.createElement('div');ch.className='chips big';modal.append(ch)
+let opts=[['all','Whole notebook'],['section','One section'],['range','Dates']];if(cur&&view==='page')opts.push(['page','This page'])
+for(let [k,l] of opts){let b=btn(ch,l,()=>{st.what=k;draw()});b.dataset.k=k}
+let secBox=document.createElement('div');modal.append(secBox);let sel=document.createElement('select');sel.setAttribute('aria-label','Section');for(let t of tops)sel.add(new Option(t.name||'Untitled',t.id));sel.value=st.sec;sel.onchange=()=>{st.sec=sel.value;draw()};secBox.append(sel)
+let rangeBox=document.createElement('div');rangeBox.className='row2';modal.append(rangeBox);let fr=document.createElement('input'),to=document.createElement('input');fr.type=to.type='date';fr.value=st.from;to.value=st.to;fr.setAttribute('aria-label','From');to.setAttribute('aria-label','To');fr.onchange=()=>{st.from=fr.value;draw()};to.onchange=()=>{st.to=to.value;draw()};rangeBox.append(fr,to)
+lab('Include');let cb=(l,v)=>{let w=document.createElement('label');w.className='opt';let c=document.createElement('input');c.type='checkbox';c.checked=v;c.onchange=draw;w.append(c,l);modal.append(w);return c}
+let cover=cb('Cover page',true),toc=cb('Table of contents',true),pics=cb('Photos',true)
+let count=document.createElement('p');count.className='pcount';modal.append(count)
+let go=btn(modal,'',()=>{let l=list();if(!l.length)return;modal.close();exportPDF(l,{cover:cover.checked&&st.what!=='page',toc:toc.checked&&st.what!=='page',photos:pics.checked,label:label()})},'primary')
+function list(){if(st.what==='page')return [cur];let all=orderedPages().filter(printable);if(st.what==='section'){let t=get(st.sec);return all.filter(p=>chain(p).includes(t))}if(st.what==='range'){let a=new Date(st.from+'T00:00'),b=new Date(st.to+'T23:59');return all.filter(p=>{if(!datedPage(p))return false;let d=pageDate(p);return d&&d>=a&&d<=b})}return all}
+function label(){if(st.what==='section')return get(st.sec)?.name||'';if(st.what==='range')return new Date(st.from+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' – '+new Date(st.to+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});if(st.what==='page')return '';return 'Full notebook'}
+function draw(){for(let b of ch.children)b.classList.toggle('on',b.dataset.k===st.what);secBox.hidden=st.what!=='section';rangeBox.hidden=st.what!=='range';for(let c of [cover,toc])c.parentNode.hidden=st.what==='page'
+let l=list(),ph=l.reduce((n,p)=>n+analyze(p).photos,0),skipped=db.pages.filter(p=>vis(p)&&p.noprint).length
+count.textContent=l.length?l.length+' page'+(l.length===1?'':'s')+(pics.checked&&ph?' · '+ph+' photo'+(ph===1?'':'s'):'')+(skipped&&st.what!=='page'?' · '+skipped+' internal page'+(skipped===1?'':'s')+' left out':''):'Nothing to print for that choice.';go.textContent=l.length?'Print or save as PDF':'Nothing to print';go.disabled=!l.length}
+draw()}
 let printing=false
-async function exportPDF(all){let list=all?orderedPages():[cur];if(session){let need=new Set();for(let p of list)for(let i of analyze(p).el.querySelectorAll('img[data-photo]'))if(!photos[i.dataset.photo]&&/^\d+$/.test(i.dataset.photo))need.add(i.dataset.photo);let ids=[...need];$('status').textContent=ids.length?'Preparing photos…':$('status').textContent;for(let j=0;j<ids.length;j+=4)await Promise.all(ids.slice(j,j+4).map(id=>loadPhoto({dataset:{photo:id}})))}
-renderPrint(list);printing=true;print();printing=false}
-addEventListener('beforeprint',()=>{if(!printing)renderPrint(view==='page'&&cur?[cur]:orderedPages())})
+async function exportPDF(all,opt={}){let list=Array.isArray(all)?all:all?orderedPages().filter(printable):[cur];if(session&&opt.photos!==false){let need=new Set();for(let p of list)for(let i of analyze(p).el.querySelectorAll('img[data-photo]'))if(!photos[i.dataset.photo]&&/^\d+$/.test(i.dataset.photo))need.add(i.dataset.photo);let ids=[...need];$('status').textContent=ids.length?'Preparing photos…':$('status').textContent;for(let j=0;j<ids.length;j+=4)await Promise.all(ids.slice(j,j+4).map(id=>loadPhoto({dataset:{photo:id}})))}
+renderPrint(list,opt);printing=true;print();printing=false}
+addEventListener('beforeprint',()=>{if(!printing){let one=view==='page'&&cur;renderPrint(one?[cur]:orderedPages().filter(printable),one?{}:{cover:true,toc:true,label:'Full notebook'})}})
 
 /* start */
 theme();renderAvatars()

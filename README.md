@@ -21,6 +21,14 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 - **Jobs.** Add a job with the + line in My jobs or Team jobs; in Team jobs `@Kyle` assigns it, and the calendar icon sets an optional due date. Late jobs turn red, today/tomorrow turn yellow. Click a job to edit, reassign or delete it. Page assignments (the Assigned property) also take a due date.
 - **New practice** opens today's practice if it already exists; otherwise it creates `MM/DD/YYYY - ` in the section where the latest practices live, with the cursor ready for the day's goals.
 
+## Phone and printing (Phase 3)
+
+- **On a phone** there is a bar at the bottom: Home, Notebook, camera, Jobs and Search. Red numbers show unread messages and open jobs. The camera button opens Add photo.
+- **Install it like an app:** on iPhone open the site in Safari, tap Share, then Add to Home Screen. On Android, Chrome offers Install. It then opens full screen with the Ridge Paper icon. Phones show this tip once.
+- **Printing:** use Export PDF on Home or "Print or save as PDF" in a page's menu. Choose the whole notebook, one section, a date range or this page, and turn the cover page, contents and photos on or off. Pick "Save as PDF" as the printer to get a file.
+- Every printed page shows its entry number and section at the top, and the contents list those numbers, so judges can find things.
+- **Internal pages:** in a page's menu choose "Don't print (internal page)". That page and its subpages are left out of every printout, and the page shows "Not printed". Choose "Include in print" to undo.
+
 ## Data
 
 Everything lives in `ridge_pages.body` (no schema changes). Page bodies may carry `props`, `kind: "practice"`, `updated`, and `by` (member name of the last editor). Free-form team to-dos live in a hidden system page with id `ridge-todos` (`system: "todos"`, `todos: [...]`, each with an optional `due` date). Archer's messages live in `ridge-news` (`posts: [...]`), and each member's read receipts in `ridge-seen-<Name>`. Locks are `locked`, `lockedBy` and `lockedAt` on a page body. Page assignments also appear as to-dos.

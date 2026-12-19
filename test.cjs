@@ -86,3 +86,19 @@ for(const k of ['cad','research','prototyping','drive','strategy'])assert(html.i
 assert(/function finishChecks\(/.test(src)&&/function openHelp\(/.test(src)&&/const TOUR=\[/.test(src)&&/<h1><br><\/h1>/.test(src))
 console.log('Phase 2: 12 labels styled for screen and print, checklist, help, tour')
 }
+
+// Phase 3: installable app, bottom bar, print dialog, print CSS outside screen-only blocks
+{
+const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
+const man=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'))
+assert(man.display==='standalone'&&man.start_url==='./'&&man.icons.length>=2)
+for(const i of man.icons)assert(fs.existsSync(i.src),i.src)
+assert(html.includes('rel=manifest')||html.includes('rel="manifest"'))
+assert(fs.existsSync('icons/apple-touch-icon.png')&&/<nav id=bnav/.test(html))
+assert(/function printDialog\(/.test(src)&&/function renderPrint\(/.test(src)&&/const printable=/.test(src)&&/noprint/.test(src))
+// every rule for printed pages must sit in a block the browser uses when printing
+const css=html.slice(html.indexOf('<style>'),html.indexOf('</style>'));let st=[],bad=[]
+for(let k=0;k<css.length;k++){if(css[k]==='{'){let j=Math.max(css.lastIndexOf('}',k-1),css.lastIndexOf(';',k-1),css.lastIndexOf('\n',k-1));st.push(css.slice(j+1,k).trim())}else if(css[k]==='}'){let sel=st.pop();if(/#print \.pp|\.pp\.cover|\.pp\.toc/.test(sel)&&st.includes('@media screen'))bad.push(sel)}}
+assert.deepEqual(bad,[],'print rules inside @media screen')
+console.log('Phase 3: manifest and icons, bottom bar, print dialog, print CSS reachable')
+}

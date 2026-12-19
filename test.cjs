@@ -215,3 +215,22 @@ assert(/id=joincard hidden/.test(html)&&/rpc\/ridge_invite_code','POST',\{fresh:
 assert(/primary tbig/.test(html)&&/async function copyInvite\(b\)/.test(html)&&/new ClipboardItem/.test(html)&&!/openInvite\(n\)/.test(html)&&/text:'Not joined yet'/.test(html))
 console.log('ridge-join: one-use invite link, own email and password, one big Team button')
 }
+
+// Code coloring: tokenizer used by the editor overlay and print
+{
+const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
+const a=html.indexOf('/* code coloring'),b=html.indexOf('function codeBox(')
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+const {codeHl}=new Function('esc',html.slice(a,b)+';return {codeHl}')(esc)
+const py=codeHl('def go(x=5):\n  # hi\n  return "a<b"','Python')
+assert(py.includes('<span class="tk-k">def</span>')&&py.includes('<span class="tk-f">go</span>')&&py.includes('<span class="tk-n">5</span>')&&py.includes('<span class="tk-c"># hi</span>')&&py.includes('<span class="tk-s">"a&lt;b"</span>'))
+const cc=codeHl('#include "vex.h"\n/* a\nb */ int x = 0x1F;','C++')
+assert(cc.includes('<span class="tk-k">#include</span>')&&cc.includes('<span class="tk-c">/* a\nb */</span>')&&cc.includes('<span class="tk-n">0x1F</span>'))
+assert.equal(codeHl('<b>x</b>','Plain text'),'&lt;b&gt;x&lt;/b&gt;')
+for(const l of ['Python','C++','C','Java','JavaScript','TypeScript','JSON','SQL','Shell','CSS','HTML'])codeHl('x = "y" // z # w -- v\n1','Python'),codeHl('x = "y" // z # w -- v\n1',l)
+assert(/function initBlocks\(\)\{\nfor\(let pre of ed\.querySelectorAll\('pre:not\(\.codeshade\)'\)\)/.test(html)&&/shade\.innerHTML=codeHl\(area\.value,sel\.value\)/.test(html)&&/x\.innerHTML=codeHl\(x\.textContent/.test(html)&&/\.codewrap textarea\{color:transparent!important/.test(html)&&/body\.dark \.tk-k/.test(html))
+console.log('Code coloring: editor overlay, dark mode and print')
+}
+
+// Section author is stored (data-by) but never shown
+{const html=require('node:fs').readFileSync('index.html','utf8');assert(!/attr\(data-by\)/.test(html));console.log('Sections: no author label')}

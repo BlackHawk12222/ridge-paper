@@ -810,6 +810,23 @@ body #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 @media(pointer:coarse){#edit .body p[data-ph]::before{content:'Write, or use the mic'}}
 .wherelist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.wherelist button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border-radius:16px;background:var(--soft);text-align:left;white-space:normal;justify-content:flex-start}.wherelist button span{display:flex;flex-direction:column;min-width:0}.wherelist b{font-size:15px;line-height:1.3;margin:0;padding:0;flex:none;overflow-wrap:anywhere}.wherelist small{margin:0;font-size:12px;color:var(--ink3)}.wherelist button.on{background:var(--ink);color:var(--bg)}.wherelist button.on small{color:inherit;opacity:.7}
 .wherelist[hidden]{display:none}dialog input.wherefind{width:100%;box-sizing:border-box;margin-top:10px;padding:12px 16px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font-size:16px}
+/* phone home: today's tasks come first */
+@media screen and (max-width:760px){
+.v5 .hin{padding:0 2px}.v5 .hero h1{font-size:24px;margin:2px 0 0}
+.v5 .evcard{margin-top:10px;padding:6px 12px 6px 6px;gap:10px;border-radius:999px;min-height:48px}
+.v5 .evn{width:auto;height:36px;border-radius:999px;padding:0 12px;display:flex;align-items:baseline;justify-content:center;align-content:center;gap:4px;line-height:36px}.v5 .evn b{font-size:16px}.v5 .evn small{margin:0}
+.v5 .evt b{font-size:14px}.v5 .evt small{display:none}
+.v5 .chips2 .evchip.newmsg{display:none}.v5 .chips2:not(:has(.evchip:not(.newmsg))){display:none}
+.v5 #todaybox{background:none;border-radius:0;padding:0}
+.v5 #todaybox h3{font-size:17px;padding:0 2px}.v5 #todaybox h3 .ic{display:none}
+.v5 #todaybox .goals{order:-1;display:flex;flex-direction:column;gap:8px}
+.v5 #todaybox .task{background:var(--soft);border-radius:22px;padding:10px 8px 10px 6px;min-height:68px}
+.v5 #todaybox .task button.tbtn{background:var(--bg);min-width:48px;min-height:48px}
+.v5 #todaybox .tname b{font-size:17px}
+.v5 #todaybox .goalrow{background:var(--soft);border:0;border-radius:999px;padding:4px 8px 4px 18px;min-height:52px}
+.v5 #todaybox .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.v5 #todaybox .tiles [data-act=cam]{display:none}
+.v5 #todaybox .tiles button{background:var(--soft);flex-direction:row;justify-content:center;gap:8px;min-height:48px}
+}
 </style>
 <body class=signedout>
 <div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -1803,14 +1820,15 @@ if(at.made&&p!==at.p){db.pages=db.pages.filter(x=>x!==at.p);save()}else{at.p.htm
 let next={p,task,before:p.html||'',made:false};placeAtEnd(p,html,task);next.after=p.html;return next}
 function whereTo(at,html,what){let name=p=>(p.name||'').replace(/\s*[-–—]\s*$/,'').trim()||'Untitled'
 dialog(what+' added');modal.className='where'
-let note=document.createElement('small');note.textContent='It’s at the bottom of “'+name(at.p)+'”. Send it somewhere else?';modal.append(note)
+let note=document.createElement('small');note.textContent=(at.task>=0?'It’s under “'+(goalEls(pageBody(at.p))[at.task]?.textContent.trim()||'your task')+'”':'It’s at the bottom of “'+name(at.p)+'”')+'. Send it somewhere else?';modal.append(note)
 let find=document.createElement('input');find.type='search';find.className='wherefind';find.placeholder='Search for a page';find.setAttribute('aria-label','Search for a page');find.enterKeyHint='search';modal.append(find)
 let list=document.createElement('div');list.className='wherelist';modal.append(list)
 let found=document.createElement('div');found.className='wherelist';found.hidden=true;modal.append(found)
 const row=(icon,title,desc,go,on,into=list)=>{let b=btn(into,'',()=>{let now=go();if(now)at=now;modal.close();toast(what+' is in '+name(at.p),'Open',()=>openPage(at.p))},on?'on':'');b.innerHTML=ic(icon,18)+'<span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span>';return b}
 row('check','Keep it here',name(at.p),()=>at,true)
 let tasks=p=>goalEls(pageBody(p)).map(h=>h.textContent.trim())
-tasks(at.p).forEach((t,i,all)=>{if(all.length>1&&i<all.length-1)row('flag',t,'Under this task',()=>moveShot(at,html,at.p,i))})
+tasks(at.p).forEach((t,i,all)=>{if(all.length>1&&i!==(at.task>=0?at.task:all.length-1))row('flag',t,'Under this task',()=>moveShot(at,html,at.p,i))})
+if(at.task>=0&&at.task<tasks(at.p).length-1)row('file','Bottom of the page',name(at.p),()=>moveShot(at,html,at.p,-1))
 let today=todayPractice();if(today!==at.p&&!at.made)row('cal',today?name(today):'New page for today','Today',()=>moveShot(at,html,today,-1))
 db.pages.filter(p=>p!==at.p&&p!==today&&vis(p)&&canEdit(p)&&p.parent&&(p.name||'').trim()).sort((a,b)=>stamp(b)-stamp(a)).slice(0,4).forEach(p=>row('file',name(p),get(p.parent)?.name||'Notebook',()=>moveShot(at,html,p,-1)))
 find.oninput=()=>{let q=find.value.trim().toLowerCase();list.hidden=!!q;found.hidden=!q;found.replaceChildren();if(!q)return
@@ -2316,8 +2334,12 @@ function ensureSub(root,i,kind){let list=taskBlocks(root,i),w=list.find(x=>x.mat
 if(!w){w=wrap(kind);w.lastChild.innerHTML='<p><br></p>';let last=list.at(-1)||root.lastElementChild
 if(last?.matches('p')&&blank(last)){last.replaceWith(w)}else if(last)last.after(w);else root.append(w)}
 return w}
+function taskSummary(list){let rest=list.slice(1),has=(x,q)=>x.matches(q)?1:x.querySelectorAll(q).length
+let subs=rest.filter(x=>x.matches('.bracket')&&!blank(x.lastElementChild||x)).map(badgeOf)
+let notes=rest.filter(x=>!x.matches('.bracket,.cap')&&x.textContent.trim()&&!has(x,'img')).length,shots=rest.reduce((n,x)=>n+has(x,'img'),0)
+if(notes)subs.push(notes+' note'+(notes===1?'':'s'));if(shots)subs.push(shots+' photo'+(shots===1?'':'s'));return subs}
 function goalsHtml(tp){let body=tp&&pageBody(tp),gs=body?goalEls(body):[]
-return '<div class=goals>'+gs.map((h,i)=>{let subs=taskBlocks(body,i).filter(x=>x.matches('.bracket')&&!blank(x.lastElementChild||x)).map(badgeOf),name=esc(h.textContent.trim())
+return '<div class=goals>'+gs.map((h,i)=>{let subs=taskSummary(taskBlocks(body,i)),name=esc(h.textContent.trim())
 return '<div class="task'+(h.classList.contains('done')?' done':'')+'"><button class=tick data-act=goaltick data-i='+i+' aria-pressed='+h.classList.contains('done')+' aria-label="Done: '+name+'"><i>'+ic('check',13,2.4)+'</i></button>'
 +'<button class=tname data-act=taskopen data-i='+i+'><b>'+name+'</b><small>'+esc(subs.join(' · ')||'Nothing added yet')+'</small></button>'
 +'<button class=tbtn data-act=taskcam data-i='+i+' aria-label="Photo for '+name+'">'+ic('camera',19)+'</button><button class=tbtn data-act=taskadd data-i='+i+' aria-label="Write under '+name+'">'+ic('plus',19,2)+'</button></div>'}).join('')
@@ -2331,7 +2353,8 @@ function addUnder(anchor,i){menu(anchor,SUBS.map(k=>[k,()=>writeUnder(i,k),{dot:
 function photosInto(p,i,html,what){placeAtEnd(p,html,i)
 let name=goalEls(pageBody(p))[i]?.textContent.trim();toast(what+' added under '+(name||'today'),'Open',()=>openPage(p))}
 async function taskPhotos(i){let files=await pickFiles(true);if(!files.length)return;$('status').textContent='Adding photos…'
-try{let html=await photosToHtml(files,''),p=todayPage();if(!canEdit(p))return toast('Today’s page is locked. Ask '+ADMIN+'.');photosInto(p,i,html,files.length>1?files.length+' photos':'Photo');flushPhotos()}catch(e){toast(e.message||'Could not add that photo.')}}
+try{let html=await photosToHtml(files,''),p=todayPage();if(!canEdit(p))return toast('Today’s page is locked. Ask '+ADMIN+'.')
+let at={p,task:i,before:p.html||'',made:false};placeAtEnd(p,html,i);at.after=p.html;flushPhotos();whereTo(at,html,files.length>1?files.length+' photos':'Photo')}catch(e){toast(e.message||'Could not add that photo.')}}
 /* a new line that starts “Problem, …” or “Test: …” files itself under that subtask of its task. The words stay as written */
 const LABEL=new RegExp('^\\s*('+SUBS.join('|')+')\\s*[:,]\\s*(?=\\S)','i')
 const fresh=new WeakSet()

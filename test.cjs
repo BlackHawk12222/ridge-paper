@@ -307,3 +307,8 @@ console.log('Section covers')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/function camTarget\(\)/.test(html)&&/function placeAtEnd\(p,html,task\)/.test(html)&&/function whereTo\(at,html,what\)/.test(html)&&/placeholder='Search for a page'/.test(html)&&/if\(k==='snap'\)shootInto\(null\)/.test(html)&&!/function snap\(pre\)/.test(html))
 console.log('Camera placement')}
+
+// Phone home: today's tasks first, photos counted, task camera offers a destination
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function taskSummary\(list\)/.test(html)&&/placeAtEnd\(p,html,i\);at\.after=p\.html;flushPhotos\(\);whereTo\(/.test(html)&&/phone home: today's tasks come first/.test(html))
+console.log('Phone home')}

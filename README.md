@@ -62,7 +62,7 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 
 ## Home and phone
 
-- **Today's page** on Home: take a photo, add photos, sketch, or open the page. Type a note, or tap the mic on the iPhone keyboard and talk, pick a section and tap **Add note**.
+- **Today's page** on Home: set goals, take a photo, add photos, sketch, or open the page and write there.
 - While writing on a phone, a toolbar above the keyboard adds blocks, photos, sketches and to-dos, and moves or deletes blocks.
 
 ## Design board
@@ -75,15 +75,23 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 - **Phone:** tap the list button on a page (or hold a block while not typing) for big rows with drag handles and a "…" menu.
 - Dragging a task heading moves everything under it. **Move to…** does the same without dragging. **Undo** or **Ctrl/Cmd+Z** reverses a move.
 
+## Keyboard (computer)
+
+Press **?** (or **Ctrl/Cmd+/** while typing) for the full list.
+
+- **g h** Home, **g n** Notebook, **t** today's page, **/** search, **1–9** tabs, **x** close tab, **[ ]** previous and next page.
+- **n** new, **e** start writing, and on Home **o** goal, **j** job.
+- **Alt+↑/↓** moves a block or a whole task. **Alt+Shift+M** Move to…, **Alt+Shift+A** Move list, **Ctrl/Cmd+D** duplicate.
+- **Alt+Shift+B P S T R D C** adds Build, Problem, Solution, Test, Reflection, Design or Program. **Alt+Shift+1 2 0** makes a goal, subheading or plain text.
+
 ## Split view and shortcuts (computer)
 
 - **Split view:** the split button on a page, **Ctrl/Cmd+\**, or **Shift-click** (or right-click) a tab. Edit on the left, read another open tab on the right; **Edit** swaps the sides.
 - **[** and **]** go to the previous and next page.
 
-## Goals, Talk and photos
+## Goals and photos
 
 - **Goals** on today's card become Goal headings in today's page. Tap the circle to check one off.
-- **Talk** writes what you say into the note box where the browser supports it; otherwise use the mic on the keyboard. The browser's speech service processes the audio.
 - Tap a photo to view it full screen, add a caption or delete it.
 
 ## Data

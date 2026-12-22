@@ -256,9 +256,9 @@ assert(/<div id=kbar /.test(html)&&/body\.typing #kbar\{display:flex/.test(html)
 assert(/function openSketch\(/.test(html)&&/'data-photo','data-sketch'/.test(html)&&/\['Sketch',\(\)=>sketchHere\(\)/.test(html))
 console.log('Phone toolbar and design board')}
 
-// Home: today card with photo, sketch, open page and a talk-or-type note
+// Home: today card with photo, sketch, open page and no quick note box
 {const html=require('node:fs').readFileSync('index.html','utf8')
-assert(/<textarea id=say /.test(html)&&/function todayNote\(\)/.test(html)&&/function todayPhotos\(camera\)/.test(html)&&/tile\('cam','camera','Take photo'\)/.test(html)&&/document\.activeElement\?\.id==='say'/.test(html))
+assert(!/id=say\b|class=talk|data-act=say/.test(html)&&/function todayPhotos\(camera\)/.test(html)&&/tile\('cam','camera','Take photo'\)/.test(html)&&/document\.activeElement\?\.id==='goalin'/.test(html))
 console.log('Home: today card')}
 
 // Sections keep bullets: one blank line stays inside, Tab pulls a stray list in
@@ -266,12 +266,24 @@ console.log('Home: today card')}
 assert(/n\.previousElementSibling\.remove\(\);n\.closest\('\.bracket'\)\.after\(n\)/.test(html)&&/n\.parentNode\.previousElementSibling\?\.matches\('\.bracket'\)/.test(html))
 console.log('Sections: bullets stay inside')}
 
-// Goals, Talk, split view on tabs, photo viewer, previous/next, readable colors
+// Goals, split view on tabs, photo viewer, previous/next, readable colors
 {const html=require('node:fs').readFileSync('index.html','utf8')
-assert(/function addGoal\(\)/.test(html)&&/function tickGoal\(/.test(html)&&/function talk\(\)/.test(html)&&/function renderSplit\(\)/.test(html)&&/function viewPhoto\(/.test(html)&&/function stepPage\(/.test(html)&&/--ink3:#767570/.test(html)&&/:is\(#edit,\.scontent\) \.bracket>\.badge/.test(html))
-console.log('Goals, Talk, split view, photo viewer')}
+assert(/function addGoal\(\)/.test(html)&&/function tickGoal\(/.test(html)&&/function renderSplit\(\)/.test(html)&&/function viewPhoto\(/.test(html)&&/function stepPage\(/.test(html)&&/--ink3:#767570/.test(html)&&/:is\(#edit,\.scontent\) \.bracket>\.badge/.test(html))
+console.log('Goals, split view, photo viewer')}
 
 // Moving blocks: pointer engine for mouse and touch, whole tasks, Move list, undo
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/function slotsFor\(nodes,rect\)/.test(html)&&/function unitOf\(n\)/.test(html)&&/function moveToMenu\(/.test(html)&&/function renderArrange\(\)/.test(html)&&/function undoMove\(\)/.test(html)&&/\.agrip\{[^}]*touch-action:none/.test(html)&&!/dragstart|draggable=true id=grip/.test(html))
 console.log('Moving blocks: mouse, touch, tasks, Move list, undo')}
+
+// Keyboard: navigation, moving blocks, adding sections, help
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function stepSlot\(n,up\)/.test(html)&&/function showKeys\(\)/.test(html)&&/SUBKEYS=\{KeyB:'Build'/.test(html)&&/e\.altKey&&!mod&&arrow\)\{eat\(\);keyMove/.test(html)&&/id=keysb/.test(html))
+console.log('Keyboard: shortcuts and help')}
+
+// The block-moving code must not reuse a function name (a second one silently replaces the first)
+{const html=require('node:fs').readFileSync('index.html','utf8')
+let a=html.indexOf('/* moving blocks: one pointer engine'),b=html.indexOf('/* goals for today',a),rest=html.slice(0,a)+html.slice(b)
+let names=[...html.slice(a,b).matchAll(/^function (\w+)\(/gm)].map(m=>m[1])
+assert.deepEqual(names.filter(n=>new RegExp('function '+n+'\\(').test(rest)),[])
+console.log('Moving blocks: no clashing function names')}

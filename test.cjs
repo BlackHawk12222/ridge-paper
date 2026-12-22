@@ -134,7 +134,7 @@ assert(/id=newbtn/.test(html)&&/id=me/.test(html)&&/function newMenu\(/.test(src
 // R menu is grouped so people can find things
 for(const g of ["group:'Notebook'","group:'Team'","group:'You'"])assert(src.includes(g),g)
 // Home: one main action, Mine/Team jobs switch, readiness card
-assert(/id=\\?["']?jobsbox|'jobsbox'|id=jobsbox/.test(src)&&/data-jt/.test(src)&&/readybox/.test(src)&&/hacts/.test(src))
+assert(/id=\\?["']?jobsbox|'jobsbox'|id=jobsbox/.test(src)&&/data-jt/.test(src)&&/readybox/.test(src)&&/function todayBox\(/.test(src))
 // pages: empty properties tuck away, quick Add section row
 assert(/function renderAddSec\(/.test(src)&&/MAIN_SECS=\['Problem','Design','Build','Test','Reflection'\]/.test(src)&&/function propsTail\(/.test(src))
 // motion is skipped for people who ask for less of it
@@ -249,3 +249,14 @@ console.log('Columns: reachable handles, full-width photos, quiet outlines')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/kids=id=>db\.pages\.filter\(p=>p\.parent===id\)\.sort\(\(a,b\)=>\(a\.position\?\?999\)-\(b\.position\?\?999\)\)/.test(html)&&/function placePage\(/.test(html)&&/function openMove\(/.test(html)&&/tileDrag\(tile,q\)/.test(html)&&/'Move',\(\)=>openMove\(p\)\)/.test(html)&&/\.nbtile\.pghost\{position:fixed!important/.test(html))
 console.log('Pages: drag to reorder or nest, Move… picker, Move on new page')}
+
+// Phone: writing toolbar, sheet menus, no input zoom; design board saved as an editable picture
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/<div id=kbar /.test(html)&&/body\.typing #kbar\{display:flex/.test(html)&&/visualViewport/.test(html)&&/font-size:16px!important/.test(html))
+assert(/function openSketch\(/.test(html)&&/'data-photo','data-sketch'/.test(html)&&/\['Sketch',\(\)=>sketchHere\(\)/.test(html))
+console.log('Phone toolbar and design board')}
+
+// Home: today card with photo, sketch, open page and a talk-or-type note
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/<textarea id=say /.test(html)&&/function todayNote\(\)/.test(html)&&/function todayPhotos\(camera\)/.test(html)&&/tile\('cam','camera','Take photo'\)/.test(html)&&/document\.activeElement\?\.id==='say'/.test(html))
+console.log('Home: today card')}

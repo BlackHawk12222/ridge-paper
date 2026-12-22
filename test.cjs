@@ -154,11 +154,10 @@ assert(/Math.min\(bar\?380:640,/.test(src)&&/dialog\('Settings & backup'\)/.test
 console.log('Phase 5 consistency: one back button, icon Home tab, clean dialogs, full menus')
 }
 
-// Practice-day refinements: one New section chip in the photo sheet, "Add" on empty properties, tidy page tabs
+// Practice-day refinements: "Add" on empty properties, tidy page tabs
 {
-assert(/if\(secs\.length&&where\.i>=0\)\{let m=btn\(chips,'',\(\)=>\{m\.remove\(\);addNew\(\);mark\(\)\},'add'\)/.test(src)&&/\['Problem','Design','Build','Test','Solution'\]/.test(src))
 assert(/v\.textContent=canEdit\(p\)\?'Add':'—'/.test(src)&&!/'Empty'/.test(src))
-console.log('Practice refinements: simpler photo sheet, clear empty properties')
+console.log('Practice refinements: clear empty properties')
 }
 
 // Goals and subheadings change the line you are on, in place; nothing is pushed down
@@ -183,7 +182,7 @@ console.log('Blocks: shortcuts, Enter/Backspace, select + delete, columns')
 // Section covers: art replaces each section's first page in print
 {
 const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
-assert(/const COVERS=\{build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement'/.test(src)&&/if\(opt\.cover\)root\.append\(artPage\('ridge'/.test(src)&&/if\(coverOf\(p\)\)\{root\.append\(artPage\(coverOf\(p\),p\.name\)\);continue\}/.test(src))
+assert(/const COVERS=\{intro:'intro',overview:'overview',tournaments:'tournaments',build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement'/.test(src)&&/if\(opt\.cover\)root\.append\(artPage\('ridge'/.test(src)&&/if\(coverOf\(p\)\)\{root\.append\(artPage\(coverOf\(p\),p\.name\)\);continue\}/.test(src))
 assert(/#print \.pp\.art img\{[^}]*max-height:none\}/.test(html)&&/i\.decode\(\)\.catch/.test(src))
 for(const f of ['ridge','build','experts','ideation','innovate','program','refinement'])assert(fs.existsSync(require('path').join(__dirname,'covers',f+'.png')),f)
 assert(/@page\{size:letter;margin:0\}/.test(html)&&!/@supports \(page:/.test(html)&&!/margin:\.6in \.8in \.55in/.test(html)&&/function framePage\(sec\)/.test(src)&&/forEach\(framePage\)/.test(src)&&/table\.ppframe>thead \.pgsp\{height:\.6in\}/.test(html)&&/object-fit:cover/.test(html))
@@ -292,3 +291,19 @@ console.log('Moving blocks: no clashing function names')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/function tilePreview\(d,q,top\)/.test(html)&&/class=evcard data-act=comp/.test(html)&&/backdrop-filter:var\(--frost\)/.test(html)&&/body\.typing #kbar\{top:var\(--vvtop,0px\);bottom:auto/.test(html)&&/html\.webkit #print \.pp\.art\{height:9\.2in/.test(html))
 console.log('Grid, glass, countdown, typing tools, covers')}
+
+// Tasks and subtasks: per-task camera and write, spoken labels file themselves, new tasks don't split old ones
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function ensureSub\(root,i,kind\)/.test(html)&&/function writeUnder\(i,kind\)/.test(html)&&/function fileLine\(p,move\)/.test(html)&&/p\.html='<h1><br><\/h1><p><br><\/p>';touch\(p\)/.test(html)&&!/hs\.at\(-1\)\.after\(h\)/.test(html))
+console.log('Tasks and subtasks')}
+
+// Every notebook section has its own cover, in color
+{const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
+for(const n of ['build','experts','ideation','innovate','program','refinement','intro','overview','tournaments','ridge'])assert(fs.existsSync('covers/'+n+'.png'),n)
+assert(/intro:'intro',overview:'overview',tournaments:'tournaments'/.test(html)&&!/grayscale\(1\)/.test(html))
+console.log('Section covers')}
+
+// Camera first, at the bottom of the page you're on, then offer to move it
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function camTarget\(\)/.test(html)&&/function placeAtEnd\(p,html,task\)/.test(html)&&/function whereTo\(at,html,what\)/.test(html)&&/placeholder='Search for a page'/.test(html)&&/if\(k==='snap'\)shootInto\(null\)/.test(html)&&!/function snap\(pre\)/.test(html))
+console.log('Camera placement')}

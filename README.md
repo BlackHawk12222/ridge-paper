@@ -2,6 +2,10 @@
 
 Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Home dashboard, a block editor with notebook sections (Problem, Build, Brainstorm, Solution, Test, Reflection, Program), code blocks, tables, member assignments, page comments, team to-dos, search and Letter-size PDF export. Serve index.html over HTTPS or run `python3 -m http.server` locally. Test with `node test.cjs` (Node 22.13+ also unit-checks the invite function's input and CORS rules).
 
+## Camera
+
+The camera button takes the photo first. It lands at the bottom of the page you are on, or today's page, or the last page you opened. Then you can keep it there or send it to another task or page (there's a search box for any page). On desktop, drag it wherever you want.
+
 ## Using it
 
 - Top bar: Home, Search (⌘K / Ctrl K), one tab per open page (open tabs are remembered on this device), + for a new page, and New practice. Click the R mark for My work, Team assignments, Trash, Settings & backup, and sign-in.
@@ -91,7 +95,8 @@ Press **?** (or **Ctrl/Cmd+/** while typing) for the full list.
 
 ## Goals and photos
 
-- **Goals** on today's card become Goal headings in today's page. Tap the circle to check one off.
+- **Tasks** on Home: name today's task, then use its **camera** or **+** button (Build, Problem, Solution, Test, Reflection, Design, Program). Tap the circle when it's done.
+- On a page, a new line starting **Problem,** or **Test:** files itself under that subtask when you press Enter or close the keyboard. Undo puts it back.
 - Tap a photo to view it full screen, add a caption or delete it.
 
 ## Data

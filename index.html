@@ -770,9 +770,9 @@ body.dark dialog button.primary,body.dark .newb{color:var(--bg)}
 .tiles .prev{background:var(--bg);border:1px solid var(--line);white-space:normal;position:relative;display:flex;flex-direction:column;gap:3px;aspect-ratio:4/5;border-radius:24px;overflow:hidden;padding:14px;text-align:left;transition:transform .18s ease}
 .tiles button:active .prev{transform:scale(.96)}
 .tiles .prev>span{display:block;flex:none;font-size:12px;line-height:1.4;color:var(--ink2);overflow:hidden;max-height:2.8em}
-.tiles .prev>span.h{color:var(--ink);font-weight:650;font-size:13px}.tiles .prev>span.k{align-self:flex-start;font-size:11px;font-weight:650;color:var(--bg);background:var(--ink);padding:1px 9px;border-radius:999px}
+.tiles .prev>span.h{color:var(--ink);font-weight:650;font-size:13px}.tiles .prev>span.k{align-self:flex-start;font-size:11px;font-weight:650;color:#fff;background:var(--c,var(--ink2));padding:1px 9px;border-radius:999px}
 .prev>.k-build{--c:var(--s-build)}.prev>.k-problem{--c:var(--s-problem)}.prev>.k-test{--c:var(--s-test)}.prev>.k-reflection{--c:var(--s-reflection)}.prev>.k-design{--c:var(--s-design)}.prev>.k-program{--c:var(--s-program)}
-.tiles .prev.art,.tiles .prev.pic{padding:0;background:#fff!important}.tiles .prev img{width:100%;height:100%;object-fit:cover;display:block}.tiles .prev.art img{filter:grayscale(1) brightness(.82) contrast(1.15)}
+.tiles .prev.art,.tiles .prev.pic{padding:0;background:#fff!important}.tiles .prev img{width:100%;height:100%;object-fit:cover;display:block}
 .tiles .prev.empty{align-items:center;justify-content:center;color:var(--ink3);background:var(--soft)}.nbdir section.tiles .prev svg{background:none;padding:0;width:34px;height:34px}
 .nbdir section.tiles strong{height:auto;max-height:2.8em;margin:9px 4px 0;font-size:14px;line-height:1.4;mask-image:none;-webkit-mask-image:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0;white-space:normal}
 .nbdir section.tiles>.nbtile>button:first-child small{margin:2px 4px 0;font-size:12px;color:var(--ink2)}
@@ -801,6 +801,15 @@ body #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 /* a cover is always one sheet. Safari adds its own print margins, so its covers are drawn a little smaller */
 @media print{#print .pp.art{height:100vh;max-height:11in;break-inside:avoid;page-break-inside:avoid}html.webkit #print .pp.art{height:9.2in;width:100%}html.webkit #print .pp.art img{object-fit:contain}}
 @media(prefers-reduced-transparency:reduce){body{--glass:var(--bg);--frost:none}}
+/* today's tasks */
+.task{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:18px;padding:6px 6px 6px 4px}
+.task button{justify-content:center;flex:none;min-width:44px;min-height:44px;padding:0}
+.task button.tick:hover{background:none}.task .tick i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink3);display:grid;place-items:center;color:transparent}.task.done .tick i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.task button.tname{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;white-space:normal}.tname b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}.tname small{font-size:12px;color:var(--ink3)}.task.done .tname b{text-decoration:line-through;color:var(--ink3)}
+.task button.tbtn{border-radius:14px;background:var(--soft);color:var(--ink)}
+@media(pointer:coarse){#edit .body p[data-ph]::before{content:'Write, or use the mic'}}
+.wherelist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.wherelist button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border-radius:16px;background:var(--soft);text-align:left;white-space:normal;justify-content:flex-start}.wherelist button span{display:flex;flex-direction:column;min-width:0}.wherelist b{font-size:15px;line-height:1.3;margin:0;padding:0;flex:none;overflow-wrap:anywhere}.wherelist small{margin:0;font-size:12px;color:var(--ink3)}.wherelist button.on{background:var(--ink);color:var(--bg)}.wherelist button.on small{color:inherit;opacity:.7}
+.wherelist[hidden]{display:none}dialog input.wherefind{width:100%;box-sizing:border-box;margin-top:10px;padding:12px 16px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font-size:16px}
 </style>
 <body class=signedout>
 <div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -889,6 +898,7 @@ let c=$('crumb');c.replaceChildren();backBtn(c,cur,tabs.active==='notebook');let
 $('star').innerHTML=ic('star',16);$('star').classList.toggle('fav',!!cur.fav);$('star').title=cur.fav?'Remove from favorites':'Add to favorites';edited();document.title=(cur.name||'Untitled')+' · Ridge Paper'}
 function edited(){if(cur)$('edited').textContent=(cur&&!printable(cur)?'Not printed · ':'')+'Edited '+rel(stamp(cur))+(cur.by?' by '+(cur.by===who?'you':cur.by):'')}
 function openPage(p,inBook=false){cur=p;db.id=p.id;view='page';if(!inBook&&!tabs.open.includes(p.id))tabs.open.push(p.id);tabs.active=inBook?'notebook':p.id;document.body.dataset.view='page'
+lastOpened=p.id;try{localStorage.setItem(lastKey(),p.id)}catch{}
 theme();heading.textContent=p.name;ed.innerHTML=clean(p.html);decorate(p);$('icon').innerHTML=ic(iconOf(p),24,1.5)
 nav();storeTabs();$('handles').style.display='none';save();scrollTo(0,0);pop.hidden=true;modal.close();lastHtml=serial();enterView()}
 function add(parent){if(parent&&!canEdit(parent)){toast('“'+(parent.name||'Untitled')+'” is locked. Only '+ADMIN+' can add pages there.');return}let p=page(crypto.randomUUID(),'','file',parent?.id||'');touch(p);db.pages.push(p);openPage(p);heading.focus();toast('New page in '+(parent?parent.name||'Untitled':'Notebook'),'Move',()=>openMove(p))}
@@ -898,7 +908,7 @@ let b=db.pages.find(p=>vis(p)&&!p.parent&&/^build$/i.test((p.name||'').trim())&&
 function todayPractice(){let t=iso(new Date());return db.pages.find(p=>vis(p)&&isPractice(p)&&canEdit(p)&&(d=>d&&iso(d)===t)(pageDate(p)))}
 function makePractice(open=true){let d=new Date(),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0')
 let p=page(crypto.randomUUID(),mm+'/'+dd+'/'+d.getFullYear()+' - ','cal',practiceHome());p.kind='practice';p.props={date:iso(d),attending:[who]}
-p.html='<h1><br></h1>'+['Problem','Build','Test','Reflection'].map(k=>'<div class="bracket k-'+colors[k]+'"><span class="badge" data-by="'+esc(who)+'">'+k+'</span><div class="body"><p><br></p></div></div>').join('');touch(p);db.pages.push(p)
+p.html='<h1><br></h1><p><br></p>';touch(p);db.pages.push(p)
 if(open){openPage(p);heading.focus();let r=document.createRange();r.selectNodeContents(heading);r.collapse(false);getSelection().removeAllRanges();getSelection().addRange(r)}else save()
 return p}
 function newPractice(){let t=todayPractice();if(t){openPage(t);toast('Today’s practice page is already started, so it’s open now.');return}makePractice(true)}
@@ -932,7 +942,7 @@ document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)){if(!pop.
 document.onkeydown=e=>{if(e.key==='Escape'){pop.hidden=true;clearSel()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.body.classList.contains('signedout')){e.preventDefault();show('search')}}
 $('icon').onclick=()=>canEdit(cur)&&menu($('icon'),ICONS.map(s=>[s,()=>{cur.icon=s;touch(cur);openPage(cur)},{icon:s,iconOnly:true}]),true)
 $('more').onclick=()=>{let ok=canEdit(cur),items=[],stripLock=({locked,lockedBy,lockedAt,...x})=>x
-if(ok)items.push(['New subpage',()=>add(cur)],['Add photos',()=>snap(cur)],['New sketch',()=>sketchHere()],['Move…',()=>openMove(cur)],['Duplicate',()=>{let copy={...stripLock(cur),id:crypto.randomUUID(),name:cur.name+' (copy)',fav:false};touch(copy);db.pages.push(copy);openPage(copy)}])
+if(ok)items.push(['New subpage',()=>add(cur)],['Add photos',()=>shootInto(cur,false)],['New sketch',()=>sketchHere()],['Move…',()=>openMove(cur)],['Duplicate',()=>{let copy={...stripLock(cur),id:crypto.randomUUID(),name:cur.name+' (copy)',fav:false};touch(copy);db.pages.push(copy);openPage(copy)}])
 items.push(['Print or save as PDF',()=>printDialog('page')])
 if(ok)items.push([cur.noprint?'Include in print':'Don’t print (internal page)',()=>{if(cur.noprint)delete cur.noprint;else cur.noprint=true;touch(cur);save();nav();toast(cur.noprint?'“'+(cur.name||'Untitled')+'” and its subpages won’t be printed.':'“'+(cur.name||'Untitled')+'” will be printed again.')}])
 if(isAdmin()){let l=lockOf(cur);if(!l||l===cur)items.push([cur.locked?'Unlock page':'Lock page',()=>setLock(cur,!cur.locked)])}
@@ -1408,8 +1418,7 @@ function todayPage(){return todayPractice()||makePractice(false)}
 function addToToday(p,kind,html,what){if(!canEdit(p))return toast('Today’s page is locked. Ask '+ADMIN+'.')
 let t=document.createElement('div');t.innerHTML=clean(p.html||'');arrange(t);let i=[...t.querySelectorAll('.bracket')].findIndex(w=>w.querySelector(':scope>.badge')?.textContent.trim()===kind)
 putInPage(p,{i,kind},html);toast(what+' added to '+kind,'Open',()=>openPage(p))}
-async function todayPhotos(camera){let kind='Build',files=await pickFiles(camera);if(!files.length)return;$('status').textContent='Adding photos…'
-try{let html=await photosToHtml(files,''),p=todayPage();addToToday(p,kind,html,files.length>1?files.length+' photos':'Photo');flushPhotos()}catch(e){toast(e.message||'Could not add that photo.')}}
+function todayPhotos(camera){return shootInto(null,camera)}
 function todaySketch(){let kind='Build';openSketch('',async(shapes,size)=>{let id=await sketchPhoto(shapes,size),i=document.createElement('img');i.dataset.photo=id;i.dataset.sketch=JSON.stringify([{t:'size',p:size},...shapes.map(({t,c,p,s})=>({t,c,p,s}))]);i.alt='Design sketch';addToToday(todayPage(),kind,i.outerHTML,'Sketch');flushPhotos()})}
 const TEMPLATES=[{name:'Practice log',icon:'cal',secs:['Problem','Build','Test','Reflection']},{name:'Design iteration',icon:'bulb',secs:['Problem','Brainstorm','Solution'],home:/ideation|design|brainstorm/i},{name:'Test report',icon:'chart',secs:['Problem','Test','Reflection'],home:/test|optimi/i},{name:'Code notes',icon:'code',secs:['Program','Test','Reflection'],home:/program|code/i}]
 function makeTemplate(t){if(t.name==='Practice log')return newPractice()
@@ -1598,7 +1607,7 @@ if(t.dataset.del){let x=todoIndex.get(t.dataset.del);if(x)removeTodo(x);return}
 if(t.dataset.open){openPage(get(t.dataset.open));return}
 if(t.dataset.tpl){let x=TEMPLATES[+t.dataset.tpl];if(x)makeTemplate(x);return}
 if(t.dataset.check){let c=checkList[+t.dataset.check];if(!c)return;if(c.pages.length===1)return openPage(c.pages[0]);dialog(c.many(c.pages.length));for(let p of c.pages)btn(modal,p.name||'Untitled',()=>openPage(p));return}
-let a=t.dataset.act;if(a==='a2hsx'){try{localStorage.setItem('ridge.a2hs','1')}catch{}t.closest('.a2hs').remove()}if(a==='practice')newPractice();if(a==='cam')todayPhotos(true);if(a==='lib')todayPhotos(false);if(a==='draw')todaySketch();if(a==='shot')viewPhoto(t.querySelector('img'));if(a==='goaladd')addGoal();if(a==='goaltick')tickGoal(+t.dataset.i);if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t);if(a==='comp')openComp();if(a==='teamdlg')openTeam()}
+let a=t.dataset.act;if(a==='a2hsx'){try{localStorage.setItem('ridge.a2hs','1')}catch{}t.closest('.a2hs').remove()}if(a==='practice')newPractice();if(a==='cam')todayPhotos(true);if(a==='lib')todayPhotos(false);if(a==='draw')todaySketch();if(a==='shot')viewPhoto(t.querySelector('img'));if(a==='goaladd')addGoal();if(a==='goaltick')tickGoal(+t.dataset.i);if(a==='taskadd')addUnder(t,+t.dataset.i);if(a==='taskcam')taskPhotos(+t.dataset.i);if(a==='taskopen'){let p=todayPractice();if(p){openPage(p);goalEls(ed)[+t.dataset.i]?.scrollIntoView({block:'center'})}}if(a==='page')pageMenu(t);if(a==='snap')shootInto(null);if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t);if(a==='comp')openComp();if(a==='teamdlg')openTeam()}
 $('home').onkeydown=e=>{let i=e.target;if(i.matches('.msgin')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFromHome();return}if(!i.matches('.addtodo')||e.key!=='Enter'||!i.value.trim())return;let text=i.value.trim(),owner=who,which=i.dataset.owner,due=i.parentNode.querySelector('.duein')?.value||''
 if(which==='team'){let m=/@(\w+)/.exec(text),n=m&&members.find(x=>x.toLowerCase()===m[1].toLowerCase());owner=n||'';if(n)text=text.replace(m[0],'').replace(/\s+/g,' ').trim()}
 addTodo(text||i.value.trim(),owner,due);$('home').querySelector('.addtodo[data-owner='+which+']')?.focus()}
@@ -1765,35 +1774,50 @@ try{let tmp=document.createElement('div');tmp.innerHTML=await photosToHtml(files
 if(n&&n.matches('p')&&!n.textContent.trim()&&!n.querySelector('img'))n.replaceWith(...nodes);else if(n)n.after(...nodes);else ed.append(...nodes)
 for(let i of ed.querySelectorAll('img[data-photo]'))if(photos[i.dataset.photo]&&!i.getAttribute('src'))i.src=photos[i.dataset.photo]
 sync();flushPhotos()}catch(e){toast(e.message||'Could not add that photo.')}}
-function snap(pre){if(pre&&!canEdit(pre)){toast('“'+(pre.name||'Untitled')+'” is locked, so photos can’t be added to it.');pre=null}
-dialog('Add photos');const NEW='__new',lab=t=>modal.append(Object.assign(document.createElement('small'),{textContent:t}))
-let list=db.pages.filter(p=>vis(p)&&canEdit(p)&&isPractice(p)).sort((a,b)=>(pageDate(b)||0)-(pageDate(a)||0)).slice(0,30)
-if(pre&&!list.includes(pre))list.unshift(pre)
-let today=todayPractice(),start=pre||today
-lab('Which page')
-let sel=document.createElement('select');sel.setAttribute('aria-label','Page');if(!today)sel.add(new Option('＋ Start today’s practice ('+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})+')',NEW));for(let p of list)sel.add(new Option(p.name||'Untitled',p.id));sel.value=start?.id||NEW;modal.append(sel)
-lab('Which part of the page')
-let chips=document.createElement('div');chips.className='chips';modal.append(chips);let where={i:-1,kind:'Build'}
-function mark(){for(let b of chips.children)b.classList.toggle('on',where.i>=0?b.dataset.i===String(where.i):b.dataset.k===where.kind)}
-function draw(){chips.replaceChildren();let p=get(sel.value),secs=p?analyze(p).secs:[],kinds=secs.map(x=>x.k)
-where=p?{i:kinds.lastIndexOf('Build'),kind:'Build'}:{i:-1,kind:'Build'}
-secs.forEach((x,i)=>{let b=btn(chips,'',()=>{where={i};mark()});b.dataset.i=i;b.innerHTML='<i class="dot k-'+(colors[x.k]||'')+'"></i>';let txt=(x.body?.textContent||'').trim().replace(/\s+/g,' ').slice(0,28);b.append((x.k||'Section')+(txt?' · '+txt:''));b.title=(x.k||'')+(txt?': '+txt:'')})
-let addNew=()=>{for(let k of p?['Problem','Design','Build','Test','Solution']:['Problem','Design','Build','Test']){let b=btn(chips,'',()=>{where={i:-1,kind:k};mark()},'add');b.dataset.k=k;b.innerHTML=ic('plus',13);b.append((p?'New ':'')+k)}}
-if(secs.length&&where.i>=0){let m=btn(chips,'',()=>{m.remove();addNew();mark()},'add');m.innerHTML=ic('plus',13);m.append('New section')}else addNew()
-mark()}
-sel.onchange=draw;draw()
-lab('Caption (optional)')
-let cap=document.createElement('input');cap.placeholder='What does it show? e.g. New intake roller, side view';modal.append(cap)
-let row=document.createElement('div');row.className='snapbtns';modal.append(row)
-let take=btn(row,'',()=>go(true),'primary'),choose=btn(row,'',()=>go(false))
-take.innerHTML=ic('camera',18)+'Take photo';choose.innerHTML=ic('image',18)+'Choose photos'
-let note=document.createElement('p');note.className='snapnote';note.textContent='Photos are shrunk on this device, then upload in the background. Keep this tab open until it says Saved.';modal.append(note)
-async function go(camera){let files=await pickFiles(camera);if(!files.length)return
-take.disabled=choose.disabled=true;note.textContent='Adding '+files.length+' photo'+(files.length>1?'s':'')+'…'
-try{let p=get(sel.value),w=where;if(!p){p=makePractice(false);if(w.i<0){let i=analyze(p).secs.map(x=>x.k).lastIndexOf(w.kind);if(i>=0)w={i}}}
-let html=await photosToHtml(files,cap.value.trim());putInPage(p,w,html);modal.close()
-toast('Added '+files.length+' photo'+(files.length>1?'s':'')+' to “'+(p.name||'Untitled')+'”',cur?.id===p.id&&view==='page'?'':'Open page',()=>openPage(p));flushPhotos()}
-catch(e){note.textContent=e.message||'Could not add that photo.';take.disabled=choose.disabled=false}}}
+/* camera first: the photos land at the bottom of the page you're working on, then you can send them somewhere else */
+const lastKey=()=>'ridge.last.'+who
+let lastOpened=''
+function camTarget(){let ok=p=>p&&vis(p)&&canEdit(p)
+if(view==='page'&&ok(cur))return cur
+let last=lastOpened;if(!last)try{last=localStorage.getItem(lastKey())||''}catch{}
+let p=get(last),day=iso(new Date()),d=p&&pageDate(p)
+if(ok(p)&&isPractice(p)&&d&&iso(d)===day)return p
+return todayPractice()||(ok(p)?p:null)}
+/* put at the end of the page, or at the end of one task, never inside a section box */
+function placeAtEnd(p,html,task){let t=pageBody(p);arrange(t)
+let list=task>=0?taskBlocks(t,task):[...t.children],end=list.at(-1)
+while(end&&end.matches('p')&&blank(end)){let prev=list[list.indexOf(end)-1];end.remove();list.pop();end=prev}
+let box=document.createElement('div');box.innerHTML=html+'<p><br></p>';let nodes=[...box.childNodes]
+end?end.after(...nodes):t.append(...nodes);saveBody(p,t)}
+async function shootInto(pre,camera=true){if(pre&&!canEdit(pre)){toast('“'+(pre.name||'Untitled')+'” is locked, so photos can’t be added to it.');pre=null}
+let target=pre||camTarget(),files=await pickFiles(camera);if(!files.length)return;$('status').textContent='Adding photos…'
+try{let html=await photosToHtml(files,''),made=!target,p=target||todayPage();if(!canEdit(p))return toast('Today’s page is locked. Ask '+ADMIN+'.')
+let at={p,task:-1,before:p.html||'',made};placeAtEnd(p,html,-1);at.after=p.html;flushPhotos();whereTo(at,html,files.length>1?files.length+' photos':'Photo')}
+catch(e){toast(e.message||'Could not add that photo.')}}
+/* take them back from where they are, then put them in the new place */
+function moveShot(at,html,p,task){if(!p){p=todayPage();task=-1}
+if(!canEdit(p))return toast('That page is locked.')
+if(at.p===p&&at.task===task)return at
+if(at.p.html!==at.after){toast('That page changed, so the photos stayed where they are. Drag them to move.');return at}
+if(at.made&&p!==at.p){db.pages=db.pages.filter(x=>x!==at.p);save()}else{at.p.html=at.before;touch(at.p);save();if(cur===at.p&&view==='page')openPage(at.p)}
+let next={p,task,before:p.html||'',made:false};placeAtEnd(p,html,task);next.after=p.html;return next}
+function whereTo(at,html,what){let name=p=>(p.name||'').replace(/\s*[-–—]\s*$/,'').trim()||'Untitled'
+dialog(what+' added');modal.className='where'
+let note=document.createElement('small');note.textContent='It’s at the bottom of “'+name(at.p)+'”. Send it somewhere else?';modal.append(note)
+let find=document.createElement('input');find.type='search';find.className='wherefind';find.placeholder='Search for a page';find.setAttribute('aria-label','Search for a page');find.enterKeyHint='search';modal.append(find)
+let list=document.createElement('div');list.className='wherelist';modal.append(list)
+let found=document.createElement('div');found.className='wherelist';found.hidden=true;modal.append(found)
+const row=(icon,title,desc,go,on,into=list)=>{let b=btn(into,'',()=>{let now=go();if(now)at=now;modal.close();toast(what+' is in '+name(at.p),'Open',()=>openPage(at.p))},on?'on':'');b.innerHTML=ic(icon,18)+'<span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span>';return b}
+row('check','Keep it here',name(at.p),()=>at,true)
+let tasks=p=>goalEls(pageBody(p)).map(h=>h.textContent.trim())
+tasks(at.p).forEach((t,i,all)=>{if(all.length>1&&i<all.length-1)row('flag',t,'Under this task',()=>moveShot(at,html,at.p,i))})
+let today=todayPractice();if(today!==at.p&&!at.made)row('cal',today?name(today):'New page for today','Today',()=>moveShot(at,html,today,-1))
+db.pages.filter(p=>p!==at.p&&p!==today&&vis(p)&&canEdit(p)&&p.parent&&(p.name||'').trim()).sort((a,b)=>stamp(b)-stamp(a)).slice(0,4).forEach(p=>row('file',name(p),get(p.parent)?.name||'Notebook',()=>moveShot(at,html,p,-1)))
+find.oninput=()=>{let q=find.value.trim().toLowerCase();list.hidden=!!q;found.hidden=!q;found.replaceChildren();if(!q)return
+let hits=db.pages.filter(p=>vis(p)&&canEdit(p)&&(p.name||'').toLowerCase().includes(q)).sort((a,b)=>stamp(b)-stamp(a)).slice(0,8)
+for(let p of hits)row(p===at.p?'check':'file',name(p),p===at.p?'Where it is now':get(p.parent)?.name||'Notebook',()=>p===at.p?at:moveShot(at,html,p,-1),false,found)
+if(!hits.length)found.append(Object.assign(document.createElement('small'),{textContent:'No page with that name.'}))}
+find.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();found.querySelector('button')?.click()}}}
 
 /* messages from Archer, with read receipts */
 const NEWS='ridge-news',seenId=n=>'ridge-seen-'+n
@@ -1957,7 +1981,7 @@ h('ul','<li>Write what actually happened, and why. Not just “we worked on the 
 btn(modal,'Show me the quick tour',()=>{modal.close();show('home');setTimeout(()=>startTour(),150)},'secondary')}
 const TOUR=[['#msgbox','Messages','Notes from '+'Archer'+' show up here first. Tap Got it once you’ve read one.'],
 ['#jobsbox','Your jobs','What you’re assigned, with due dates. Late jobs turn red. Tick the box when it’s done. Team shows everyone’s jobs.'],
-['#todaybox','Today’s page','Set a goal, take a photo or sketch a design. It all goes into today’s page.'],
+['#todaybox','Today’s page','Name today’s task, then use its camera or + button. It all goes into today’s page.'],
 ['#newbtn','Start something new','Today’s practice, photos and new pages all start here. Today’s practice gets the date in the title: add the day’s goals after the dash.'],
 ['#nbtab|#bnav [data-b=notebook]','The notebook','Every section of the notebook. A lock means the page is finished and read only.'],
 ['#ws','Help any time','This menu has How the notebook works, the competition check, printing, the team and settings.']]
@@ -1979,7 +2003,7 @@ addEventListener('resize',draw);t.onclick=e=>{if(e.target===t)end()};t.onkeydown
 const ROLES={Kyle:'build',Daniel:'code',Micah:'code',Archer:'lead'}
 function quickPicks(){let r=ROLES[who],items=r==='build'?[['snap','camera','Add photo'],['practice','cal','Today’s practice']]:r==='code'?[['code','code','Code notes'],['practice','cal','Today’s practice']]:[['help','book','How it works'],['practice','cal','Today’s practice']]
 return '<div class=quick>'+items.map(([k,i,l])=>'<button data-quick="'+k+'">'+ic(i,13)+esc(l)+'</button>').join('')+'</div>'}
-function runQuick(k){if(k==='snap')snap();if(k==='practice')newPractice();if(k==='help')openHelp();if(k==='code')makeTemplate(TEMPLATES.find(t=>t.name==='Code notes'))}
+function runQuick(k){if(k==='snap')shootInto(null);if(k==='practice')newPractice();if(k==='help')openHelp();if(k==='code')makeTemplate(TEMPLATES.find(t=>t.name==='Code notes'))}
 
 
 /* phase 5: motion helpers */
@@ -1990,7 +2014,7 @@ function markUploads(){for(let i of ed.querySelectorAll('img[data-photo]'))i.cla
 /* phase 5: one New button, a sync dot, account avatar, phone title */
 function updateTop(){let t=$('mtitle');if(t)t.textContent=view==='page'&&cur?(cur.name||'Untitled'):view==='notebook'?'Notebook':view==='search'?'Search':'Ridge Paper';let m=$('me');if(m){m.innerHTML=av(who);m.title=(session?'Account · ':'')+who}}
 function newMenu(a){let tp=todayPractice(),inPage=view==='page'&&cur,par=inPage?get(cur.parent):null
-menu(a,[[tp?'Continue today’s practice':'Today’s practice',newPractice,{icon:'cal',desc:tp?(tp.name||'Today’s page'):'A page with today’s date and sections'}],['Add photo',()=>snap(inPage?cur:null),{icon:'camera',desc:inPage?'Into this page':'Pick the page and section'}],['Blank page',()=>add(par&&vis(par)?par:undefined),{icon:'file',desc:par&&vis(par)?'In '+(par.name||'this section'):'A new page'}],...TEMPLATES.filter(x=>x.name!=='Practice log').map(x=>[x.name,()=>makeTemplate(x),{icon:x.icon,desc:x.secs.join(' · ')}])])}
+menu(a,[[tp?'Continue today’s practice':'Today’s practice',newPractice,{icon:'cal',desc:tp?(tp.name||'Today’s page'):'A page with today’s date and sections'}],['Add photo',()=>shootInto(inPage?cur:null,false),{icon:'camera',desc:inPage?'At the bottom of this page':'You can move it after'}],['Blank page',()=>add(par&&vis(par)?par:undefined),{icon:'file',desc:par&&vis(par)?'In '+(par.name||'this section'):'A new page'}],...TEMPLATES.filter(x=>x.name!=='Practice log').map(x=>[x.name,()=>makeTemplate(x),{icon:x.icon,desc:x.secs.join(' · ')}])])}
 $('newbtn').innerHTML=ic('plus',16,2)+'<span>New</span>';$('newbtn').onclick=e=>newMenu(e.currentTarget);$('me').onclick=()=>$('cloud').click()
 new MutationObserver(()=>{let st=$('status'),t=st.textContent.trim();st.dataset.state=!t||/^(saved|connected|saved locally)$/i.test(t)?'ok':/offline/i.test(t)?'off':/blocked|unsaved|error|failed/i.test(t)?'warn':/demo/i.test(t)?'demo':'busy';st.title=t||'Saved'}).observe($('status'),{childList:true,characterData:true,subtree:true})
 /* phase 3: phone bottom bar and home-screen install */
@@ -1998,7 +2022,7 @@ function renderBnav(){updateTop();let b=$('bnav');if(!b||document.body.classList
 if(!b.dataset.init){b.dataset.init=1;let L={home:['home','Home'],notebook:['book','Notebook'],snap:['camera',''],jobs:['check','Jobs'],search:['search','Search']}
 for(let x of b.children){let [i,l]=L[x.dataset.b];x.innerHTML=ic(i,x.dataset.b==='snap'?22:20)+(l?'<span>'+l+'</span>':'')}
 b.onclick=e=>{let x=e.target.closest('button');if(!x)return;let k=x.dataset.b
-if(k==='home')show('home');if(k==='notebook')notebookMenu();if(k==='search')show('search');if(k==='snap')snap(view==='page'&&cur?cur:null)
+if(k==='home')show('home');if(k==='notebook')notebookMenu();if(k==='search')show('search');if(k==='snap')shootInto(null)
 if(k==='jobs'){renderHome.tab='mine';show('home');requestAnimationFrame(()=>{let j=$('jobsbox');if(j){scrollTo({top:j.getBoundingClientRect().top+scrollY-58,behavior:'smooth'});j.classList.add('flash');setTimeout(()=>j.classList.remove('flash'),1300)}})}}}
 let un=unread().length,jobs=allTodos().filter(t=>t.owner===who&&!t.done).length,on=view==='home'?'home':view==='notebook'||(view==='page'&&tabs.active==='notebook')?'notebook':view==='search'?'search':''
 for(let x of b.children){x.classList.toggle('on',x.dataset.b===on);x.querySelector('.bd')?.remove();let n=x.dataset.b==='home'?un:x.dataset.b==='jobs'?jobs:0;if(n){let d=document.createElement('span');d.className='bd';d.textContent=n>9?'9+':n;x.append(d)}}}
@@ -2042,7 +2066,7 @@ const printable=p=>!chain(p).some(x=>x.noprint)
 const datedPage=p=>!!(p.props?.date||/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(p.name||''))
 const topOf=p=>chain(p)[0]
 if(/Apple/.test(navigator.vendor||''))document.documentElement.classList.add('webkit')
-const COVERS={build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement',refinment:'refinement'}
+const COVERS={intro:'intro',overview:'overview',tournaments:'tournaments',build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement',refinment:'refinement'}
 const coverOf=p=>p&&!p.parent?COVERS[(p.name||'').trim().toLowerCase()]:null
 function artPage(f,alt){let c=document.createElement('section');c.className='pp art';let i=document.createElement('img');i.src='covers/'+f+'.png';i.alt=alt;c.append(i);return c}
 function framePage(sec){let t=document.createElement('table');t.className='ppframe';t.innerHTML='<thead><tr><td><div class=pgsp></div></td></tr></thead><tbody><tr><td></td></tr></tbody><tfoot><tr><td><div class=pgsp></div></td></tr></tfoot>';t.tBodies[0].rows[0].cells[0].append(...sec.childNodes);sec.append(t)}
@@ -2284,14 +2308,56 @@ ed.addEventListener('contextmenu',e=>{if(!$('arr').hidden)e.preventDefault()})}
 /* goals for today: the page's Goal headings, ticked off from Home */
 const goalEls=root=>[...root.querySelectorAll(':scope>h1')].filter(h=>h.textContent.trim())
 function pageBody(p){let t=document.createElement('div');t.innerHTML=clean(p.html||'');return t}
-function goalsHtml(tp){let gs=tp?goalEls(pageBody(tp)):[]
-return '<div class=goals>'+gs.map((h,i)=>'<button class="goal'+(h.classList.contains('done')?' done':'')+'" data-act=goaltick data-i='+i+' aria-pressed='+h.classList.contains('done')+'><i>'+ic('check',13,2.4)+'</i><span>'+esc(h.textContent.trim())+'</span></button>').join('')
-+'<div class=goalrow>'+ic('flag',15)+'<input id=goalin placeholder="'+(gs.length?'Add another goal':'What’s your goal today?')+'" aria-label="Add a goal for today" enterkeyhint=done><button data-act=goaladd>Add</button></div></div>'}
+const SUBS=['Build','Problem','Solution','Test','Reflection','Design','Program']
+/* a task's blocks: everything from its heading to the next one */
+function taskBlocks(root,i){let h=goalEls(root)[i],list=[];if(!h)return list;for(let x=h;x&&(x===h||!x.matches('h1'));x=x.nextElementSibling)list.push(x);return list}
+const badgeOf=w=>w.querySelector(':scope>.badge')?.textContent.trim()
+function ensureSub(root,i,kind){let list=taskBlocks(root,i),w=list.find(x=>x.matches('.bracket')&&badgeOf(x)===kind)
+if(!w){w=wrap(kind);w.lastChild.innerHTML='<p><br></p>';let last=list.at(-1)||root.lastElementChild
+if(last?.matches('p')&&blank(last)){last.replaceWith(w)}else if(last)last.after(w);else root.append(w)}
+return w}
+function goalsHtml(tp){let body=tp&&pageBody(tp),gs=body?goalEls(body):[]
+return '<div class=goals>'+gs.map((h,i)=>{let subs=taskBlocks(body,i).filter(x=>x.matches('.bracket')&&!blank(x.lastElementChild||x)).map(badgeOf),name=esc(h.textContent.trim())
+return '<div class="task'+(h.classList.contains('done')?' done':'')+'"><button class=tick data-act=goaltick data-i='+i+' aria-pressed='+h.classList.contains('done')+' aria-label="Done: '+name+'"><i>'+ic('check',13,2.4)+'</i></button>'
++'<button class=tname data-act=taskopen data-i='+i+'><b>'+name+'</b><small>'+esc(subs.join(' · ')||'Nothing added yet')+'</small></button>'
++'<button class=tbtn data-act=taskcam data-i='+i+' aria-label="Photo for '+name+'">'+ic('camera',19)+'</button><button class=tbtn data-act=taskadd data-i='+i+' aria-label="Write under '+name+'">'+ic('plus',19,2)+'</button></div>'}).join('')
++'<div class=goalrow>'+ic('flag',15)+'<input id=goalin placeholder="'+(gs.length?'Add another task':'What’s today’s task?')+'" aria-label="Add a task for today" enterkeyhint=done><button data-act=goaladd>Add</button></div></div>'}
+/* open today's page with the cursor inside one task's subtask */
+function writeUnder(i,kind){let p=todayPage();if(!canEdit(p))return toast('Today’s page is locked. Ask '+ADMIN+'.')
+openPage(p);let w=ensureSub(ed,i,kind),body=w.lastElementChild,line=body.lastElementChild
+if(!line?.matches('p')||!blank(line)){line=document.createElement('p');line.innerHTML='<br>';body.append(line)}
+caret(line);sync();line.scrollIntoView({block:'center'})}
+function addUnder(anchor,i){menu(anchor,SUBS.map(k=>[k,()=>writeUnder(i,k),{dot:colors[k],desc:sectionInfo[k]}]))}
+function photosInto(p,i,html,what){placeAtEnd(p,html,i)
+let name=goalEls(pageBody(p))[i]?.textContent.trim();toast(what+' added under '+(name||'today'),'Open',()=>openPage(p))}
+async function taskPhotos(i){let files=await pickFiles(true);if(!files.length)return;$('status').textContent='Adding photos…'
+try{let html=await photosToHtml(files,''),p=todayPage();if(!canEdit(p))return toast('Today’s page is locked. Ask '+ADMIN+'.');photosInto(p,i,html,files.length>1?files.length+' photos':'Photo');flushPhotos()}catch(e){toast(e.message||'Could not add that photo.')}}
+/* a new line that starts “Problem, …” or “Test: …” files itself under that subtask of its task. The words stay as written */
+const LABEL=new RegExp('^\\s*('+SUBS.join('|')+')\\s*[:,]\\s*(?=\\S)','i')
+const fresh=new WeakSet()
+let lastLine=null
+function lineAt(){let s=getSelection(),n=s.rangeCount&&ed.contains(s.anchorNode)?blockOf(s.anchorNode):null;return n?.matches('p')&&!n.matches('.cap')?n:null}
+ed.addEventListener('beforeinput',()=>{let p=lineAt();if(p&&blank(p))fresh.add(p)})
+ed.addEventListener('input',()=>{let p=lineAt();if(p&&fresh.has(p))lastLine=p})
+function fileLine(p,move){if(!p?.isConnected||!fresh.has(p)||!cur||!canEdit(cur))return false;let m=p.textContent.match(LABEL);if(!m)return false
+let kind=SUBS.find(k=>k.toLowerCase()===m[1].toLowerCase());fresh.delete(p);lastLine=null
+moveDone(()=>{let first=document.createTreeWalker(p,NodeFilter.SHOW_TEXT).nextNode(),cut=m[0].length
+for(let t=first;t&&cut;){let n=Math.min(cut,t.length);t.deleteData(0,n);cut-=n;let w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);w.currentNode=t;t=w.nextNode()}
+let old=p.closest('.bracket');if(old&&badgeOf(old)===kind)return
+let h=taskBefore(p),i=h?goalEls(ed).indexOf(h):-1,target
+if(i>=0)target=ensureSub(ed,i,kind);else{target=[...ed.querySelectorAll(':scope>.bracket')].find(w=>badgeOf(w)===kind);if(!target){target=wrap(kind);ed.append(target)}}
+let body=target.lastElementChild,last=body.lastElementChild;if(last&&last!==p&&last.matches('p')&&blank(last))last.remove();body.append(p)
+if(old&&!old.lastElementChild.textContent.trim()&&!old.querySelector('img,table,input,.codebox'))old.remove()},'Filed under '+kind)
+if(move){let n=document.createElement('p');n.innerHTML='<br>';p.after(n);caret(n);sync();n.scrollIntoView({block:'nearest'})}
+return true}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing||view!=='page'||document.activeElement!==ed||!pop.hidden)return
+let p=lineAt();if(p&&atEnd(p)&&fileLine(p,true)){e.preventDefault();e.stopPropagation()}},true)
+ed.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==ed&&pop.hidden&&view==='page'&&lastLine)fileLine(lastLine,false)},80))
 function saveBody(p,t){p.html=clean(t.innerHTML);touch(p);save();renderHome()}
 function addGoal(){let i=$('goalin'),v=i?.value.trim();if(!v){i?.focus();return}i.value='';i.blur()
 let p=todayPage();if(!canEdit(p))return toast('Today’s page is locked. Ask '+ADMIN+'.')
 let t=pageBody(p),hs=[...t.querySelectorAll(':scope>h1')],h=hs.find(h=>!h.textContent.trim())
-if(!h){h=document.createElement('h1');hs.length?hs.at(-1).after(h):t.prepend(h)}h.textContent=v;saveBody(p,t)}
+if(!h){h=document.createElement('h1');let last=t.lastElementChild;last?.matches('p')&&!last.textContent.trim()&&!last.querySelector('img,input')?last.replaceWith(h):t.append(h)}h.textContent=v;saveBody(p,t)}
 function tickGoal(n){let p=todayPractice();if(!p)return;let t=pageBody(p),h=goalEls(t)[n];if(!h)return;h.classList.toggle('done');if(!h.className)h.removeAttribute('class');saveBody(p,t)}
 $('home').addEventListener('keydown',e=>{if(e.target.id==='goalin'&&e.key==='Enter'){e.preventDefault();addGoal()}})
 /* split view (computers, open tabs only): edit on the left, read another tab on the right */
@@ -2390,7 +2456,7 @@ else if(e.key==='t'){eat();let p=todayPractice();p?openPage(p):toast('Today’s 
 else if(e.key==='e'&&edit){eat();let last=[...ed.querySelectorAll(':scope>*,.body>*')].at(-1);last?caret(last):ed.focus()}
 else if(view==='home'&&'oj'.includes(e.key)){let el=e.key==='o'?$('goalin'):$('home').querySelector('.addtodo');if(el){eat();el.focus()}}},true)
 $('keysb').onclick=showKeys
-$('hometab').innerHTML=ic('home',15);$('nbtab').innerHTML=ic('book',15)+'<span>Notebook</span>';$('find').innerHTML=ic('search',15)+'<span>Search notebook</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K')+'</kbd>';$('create').innerHTML=ic('plus',15);$('practice').innerHTML=ic('cal',14)+'<span>New practice</span>';$('snap').innerHTML=ic('camera',15)+'<span>Add photo</span>';$('snap').onclick=()=>snap(view==='page'&&cur?cur:null);$('pagesnap').innerHTML=ic('camera',15)+'<span>Photo</span>';$('pagesnap').onclick=()=>snap(cur);$('more').innerHTML=ic('more',16)
+$('hometab').innerHTML=ic('home',15);$('nbtab').innerHTML=ic('book',15)+'<span>Notebook</span>';$('find').innerHTML=ic('search',15)+'<span>Search notebook</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K')+'</kbd>';$('create').innerHTML=ic('plus',15);$('practice').innerHTML=ic('cal',14)+'<span>New practice</span>';$('snap').innerHTML=ic('camera',15)+'<span>Add photo</span>';$('snap').onclick=()=>shootInto(null);$('pagesnap').innerHTML=ic('camera',15)+'<span>Photo</span>';$('pagesnap').onclick=()=>shootInto(cur);$('more').innerHTML=ic('more',16)
 cur=get(db.id)||db.pages.find(vis)||db.pages[0]
 async function boot(){if(demo){try{let d=await (await fetch('demo/ridge-demo.json',{cache:'no-store'})).json();let now=Date.now(),pages=d.pages.map(({updatedAgoMin:u,createdAgoDays:c,...p})=>({...p,html:clean(p.html),date:now-(c??30)*864e5,...(u!=null?{updated:now-u*6e4}:{})}));db={pages,id:pages.find(vis).id,who:d.who||'Archer'};who=db.who;cur=get(db.id);tabs=d.tabs||tabs;tabs.open=tabs.open.filter(id=>vis(get(id)));$('cloud').textContent='Demo';document.body.classList.remove('signedout');show(tabs.active||'home');save()}catch(e){$('signerr').textContent='Demo data could not load.'}return}
 loadTabs();signArt();if(await handleJoin())return;if(await handleAuthLink())return;if(await resume())return;$('em').focus()}

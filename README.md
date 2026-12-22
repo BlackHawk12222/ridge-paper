@@ -2,6 +2,12 @@
 
 Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Home dashboard, a block editor with notebook sections (Problem, Build, Brainstorm, Solution, Test, Reflection, Program), code blocks, tables, member assignments, page comments, team to-dos, search and Letter-size PDF export. Serve index.html over HTTPS or run `python3 -m http.server` locally. Test with `node test.cjs` (Node 22.13+ also unit-checks the invite function's input and CORS rules).
 
+## Review (desktop or phone, Archer)
+
+Home shows how many entries are waiting. Mark each one **Reviewed**, or **Send back** with a note; the teammate sees it on their Home and on the page, and it returns to your list once they edit it. The same list is in the workspace menu.
+
+In split view, click the text on either side to edit it there. The competition check also lists unfinished entries.
+
 ## Camera
 
 The camera button takes the photo first. It lands at the bottom of the page you are on, or today's page, or the last page you opened. Then you can keep it there or send it to another task or page (there's a search box for any page). On desktop, drag it wherever you want.

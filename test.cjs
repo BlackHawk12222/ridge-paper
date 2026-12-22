@@ -312,3 +312,8 @@ console.log('Camera placement')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/function taskSummary\(list\)/.test(html)&&/placeAtEnd\(p,html,i\);at\.after=p\.html;flushPhotos\(\);whereTo\(/.test(html)&&/phone home: today's tasks come first/.test(html))
 console.log('Phone home')}
+
+// Desktop review, editing both sides of split view, readiness
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function openReview\(\)/.test(html)&&/function setReview\(p,back,note=''\)/.test(html)&&/seen:stamp\(p\)/.test(html)&&/tabs\.flip=!tabs\.flip/.test(html)&&/are unfinished/.test(html))
+console.log('Review, two-sided split, readiness')}

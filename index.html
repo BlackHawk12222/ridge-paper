@@ -816,7 +816,7 @@ body #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .v5 .evcard{margin-top:10px;padding:6px 12px 6px 6px;gap:10px;border-radius:999px;min-height:48px}
 .v5 .evn{width:auto;height:36px;border-radius:999px;padding:0 12px;display:flex;align-items:baseline;justify-content:center;align-content:center;gap:4px;line-height:36px}.v5 .evn b{font-size:16px}.v5 .evn small{margin:0}
 .v5 .evt b{font-size:14px}.v5 .evt small{display:none}
-.v5 .chips2 .evchip.newmsg:not(.invite){display:none}.v5 .chips2:not(:has(.invite)){display:none}
+.v5 .chips2 .evchip.newmsg:not(.invite):not(.review){display:none}.v5 .chips2:not(:has(.invite,.review)){display:none}
 .v5 #todaybox{background:none;border-radius:0;padding:0}
 .v5 #todaybox h3{font-size:17px;padding:0 2px}.v5 #todaybox h3 .ic{display:none}
 .v5 #todaybox .goals{order:-1;display:flex;flex-direction:column;gap:8px}
@@ -827,6 +827,14 @@ body #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .v5 #todaybox .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.v5 #todaybox .tiles [data-act=cam]{display:none}
 .v5 #todaybox .tiles button{background:var(--soft);flex-direction:row;justify-content:center;gap:8px;min-height:48px}
 }
+#reviewbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;padding:12px 16px;border-radius:18px;background:var(--soft);font-size:14px}#reviewbar[hidden]{display:none}#reviewbar>span{flex:1;min-width:200px}#reviewbar div,.ract{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#reviewbar input,.ract input{flex:1;min-width:220px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:16px}
+#reviewbar button,.ract button{min-height:38px;padding:6px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}#reviewbar button.primary,.ract button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);margin:0;width:auto}
+dialog.review h4{display:flex;align-items:center;gap:8px}.rrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;margin-bottom:6px;border-radius:16px;background:var(--soft)}.rrow .rname{flex:1;min-width:180px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal}.rrow .rname b{font-size:14px;margin:0;line-height:1.3}.rrow .rname small{font-size:12px;color:var(--ink3)}
+.chips2 .evchip.review span{overflow:hidden;text-overflow:ellipsis}
+dialog.review .rrow .ract{flex:none;flex-wrap:nowrap;margin:0}dialog.review .ract button{width:auto;flex:none;margin:0;white-space:nowrap}dialog.review .rrow .ract:has(input){flex:1 1 100%}
+body.split.flip #pageview{margin-right:0;margin-left:50%}body.split.flip #split{right:auto;left:0;border-left:0;border-right:1px solid var(--line)}
+.sbody{cursor:text}
 </style>
 <body class=signedout>
 <div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -846,7 +854,7 @@ body #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 <main id=directory class=view></main><main id=home class=view></main>
 <main id=search class=view><div class=sbox><label class=sin><span id=qi></span><input id=q placeholder="Search notebook" autocomplete=off spellcheck=false aria-label="Search notebook"></label><div class=filters id=filters></div><div id=results></div></div></main>
 <main id=pageview class=view><div class=sub><div class=crumb id=crumb></div><div class=r><span id=edited></span><button class=ib id=prevp title="Previous page  [" aria-label="Previous page"></button><button class=ib id=nextp title="Next page  ]" aria-label="Next page"></button><button class=ib id=arrb title="Move blocks" aria-label="Move blocks"></button><button class=ib id=splitb title="Split view  Ctrl+\" aria-label="Split view"></button><button class=ib id=pagesnap title="Add photos to this page"></button><button class=ib id=star title=Favorite></button><button class=ib id=more title="Page options"></button></div></div>
-<article class=page><div id=lockbar hidden role=note></div><button id=icon title="Change page icon"></button><h1 id=title contenteditable=plaintext-only data-tip=Untitled></h1><div class=props id=props></div><hr><div id=sub></div><div id=edit contenteditable=true data-tip="Type '/' for commands"></div><div id=addsec></div><details id=finish hidden open></details></article></main>
+<article class=page><div id=lockbar hidden role=note></div><div id=reviewbar hidden role=note></div><button id=icon title="Change page icon"></button><h1 id=title contenteditable=plaintext-only data-tip=Untitled></h1><div class=props id=props></div><hr><div id=sub></div><div id=edit contenteditable=true data-tip="Type '/' for commands"></div><div id=addsec></div><details id=finish hidden open></details></article></main>
 <div id=handles contenteditable=false><button id=plus title="Click to add below"></button><button id=grip title="Drag to move, click for options" aria-label="Move or change this block"></button></div><aside id=split hidden aria-label="Second page"></aside><div id=arr hidden role=dialog aria-label="Move blocks"><div class=ahead><b>Move blocks</b><button id=arrundo>Undo</button><button id=arrdone>Done</button></div><p class=ahint>Drag a handle. Drag a task heading to move everything under it.</p><div id=arrlist></div></div><div id=popup hidden></div><div id=kbar contenteditable=false role=toolbar aria-label="Writing tools"></div><dialog id=modal></dialog><div id=toast hidden role=status aria-live=polite></div><div id=tour hidden></div><nav id=bnav aria-label="Main"><button data-b=home></button><button data-b=notebook></button><button data-b=snap class=cam aria-label="Add photo"></button><button data-b=jobs></button><button data-b=search></button></nav><div id=print></div>
 <script>
 const $=id=>document.getElementById(id)
@@ -917,7 +925,7 @@ function edited(){if(cur)$('edited').textContent=(cur&&!printable(cur)?'Not prin
 function openPage(p,inBook=false){cur=p;db.id=p.id;view='page';if(!inBook&&!tabs.open.includes(p.id))tabs.open.push(p.id);tabs.active=inBook?'notebook':p.id;document.body.dataset.view='page'
 lastOpened=p.id;try{localStorage.setItem(lastKey(),p.id)}catch{}
 theme();heading.textContent=p.name;ed.innerHTML=clean(p.html);decorate(p);$('icon').innerHTML=ic(iconOf(p),24,1.5)
-nav();storeTabs();$('handles').style.display='none';save();scrollTo(0,0);pop.hidden=true;modal.close();lastHtml=serial();enterView()}
+nav();storeTabs();$('handles').style.display='none';save();renderReviewBar();scrollTo(0,0);pop.hidden=true;modal.close();lastHtml=serial();enterView()}
 function add(parent){if(parent&&!canEdit(parent)){toast('“'+(parent.name||'Untitled')+'” is locked. Only '+ADMIN+' can add pages there.');return}let p=page(crypto.randomUUID(),'','file',parent?.id||'');touch(p);db.pages.push(p);openPage(p);heading.focus();toast('New page in '+(parent?parent.name||'Untitled':'Notebook'),'Move',()=>openMove(p))}
 function practiceHome(){let ps=db.pages.filter(p=>vis(p)&&isPractice(p)&&p.parent).sort((a,b)=>(pageDate(b)||0)-(pageDate(a)||0))
 for(let p of ps){let par=get(p.parent);if(vis(par)&&canEdit(par))return par.id}
@@ -958,7 +966,7 @@ function clearSel(){ed.querySelectorAll('.sel').forEach(n=>n.classList.remove('s
 document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)){if(!pop.hidden&&!$('grip').contains(e.target))clearSel();pop.hidden=true}})
 document.onkeydown=e=>{if(e.key==='Escape'){pop.hidden=true;clearSel()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.body.classList.contains('signedout')){e.preventDefault();show('search')}}
 $('icon').onclick=()=>canEdit(cur)&&menu($('icon'),ICONS.map(s=>[s,()=>{cur.icon=s;touch(cur);openPage(cur)},{icon:s,iconOnly:true}]),true)
-$('more').onclick=()=>{let ok=canEdit(cur),items=[],stripLock=({locked,lockedBy,lockedAt,...x})=>x
+$('more').onclick=()=>{let ok=canEdit(cur),items=[],stripLock=({locked,lockedBy,lockedAt,review,...x})=>x
 if(ok)items.push(['New subpage',()=>add(cur)],['Add photos',()=>shootInto(cur,false)],['New sketch',()=>sketchHere()],['Move…',()=>openMove(cur)],['Duplicate',()=>{let copy={...stripLock(cur),id:crypto.randomUUID(),name:cur.name+' (copy)',fav:false};touch(copy);db.pages.push(copy);openPage(copy)}])
 items.push(['Print or save as PDF',()=>printDialog('page')])
 if(ok)items.push([cur.noprint?'Include in print':'Don’t print (internal page)',()=>{if(cur.noprint)delete cur.noprint;else cur.noprint=true;touch(cur);save();nav();toast(cur.noprint?'“'+(cur.name||'Untitled')+'” and its subpages won’t be printed.':'“'+(cur.name||'Untitled')+'” will be printed again.')}])
@@ -977,7 +985,7 @@ return {...p,id:ids.get(p.id),parent:ids.get(p.parent)||'',html:t.innerHTML}})
 let first=pages.find(p=>!p.trash&&!p.parent&&!p.system);if(!first)throw Error();db.pages.push(...pages);openPage(first)}catch{alert('Could not read this notebook backup.')}};i.click()})
 if(session||demo){modal.append(Object.assign(document.createElement('small'),{textContent:'Account'}));let x=btn(modal,'',openChangePassword);x.innerHTML=ic('pkey',15);x.append('Change password')}
 let note=document.createElement('p');note.textContent=session?'Signed in as '+who+'. Team pages sync to Supabase.':'The local notebook is saved in this browser only. Export before clearing browser data.';modal.append(note)}
-$('ws').onclick=()=>menu($('ws'),[['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks',group:'Notebook'}],['Competition check',openComp,{icon:'trophy',desc:'What’s missing, hours, attendance',group:'Notebook'}],['Print or save as PDF',()=>printDialog('all'),{icon:'print',desc:'Whole notebook, a section or dates',group:'Notebook'}],['Trash',openBin,{icon:'trash',desc:'Restore deleted pages',group:'Notebook'}],...(session||demo?[['Team',openTeam,{icon:'users',desc:isAdmin()?'Who has joined · invite teammates':'Who is on the team',group:'Team'}]]:[]),['Assigned pages',()=>board(true),{icon:'user',desc:'Pages given to each person',group:'Team'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password',group:'You'}],[session?'Account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?'Signed in as '+who:'Team notebook',group:'You'}]])
+$('ws').onclick=()=>menu($('ws'),[...(isAdmin()?[['Review entries',openReview,{icon:'check',desc:'Mark your team’s work reviewed or send it back',group:'Notebook'}]]:[]),['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks',group:'Notebook'}],['Competition check',openComp,{icon:'trophy',desc:'What’s missing, hours, attendance',group:'Notebook'}],['Print or save as PDF',()=>printDialog('all'),{icon:'print',desc:'Whole notebook, a section or dates',group:'Notebook'}],['Trash',openBin,{icon:'trash',desc:'Restore deleted pages',group:'Notebook'}],...(session||demo?[['Team',openTeam,{icon:'users',desc:isAdmin()?'Who has joined · invite teammates':'Who is on the team',group:'Team'}]]:[]),['Assigned pages',()=>board(true),{icon:'user',desc:'Pages given to each person',group:'Team'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password',group:'You'}],[session?'Account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?'Signed in as '+who:'Team notebook',group:'You'}]])
 function command(cmd,value){ed.focus();let s=getSelection();s.removeAllRanges();s.addRange(range);document.execCommand(cmd,false,value);sync()}
 pop.onmousedown=e=>e.preventDefault()
 ed.onmouseup=()=>{if(!canEdit(cur))return;let s=getSelection();if(s.isCollapsed||!s.rangeCount)return;range=s.getRangeAt(0).cloneRange();menu(range,[['B',()=>command('bold')],['I',()=>command('italic')],['U',()=>command('underline')],['H2',()=>setBlock('h2')],['List',()=>command('insertUnorderedList')],['Clear',()=>command('removeFormat')]],true);let [b,i,u]=pop.children;b.style.fontWeight=700;i.style.fontStyle='italic';u.style.textDecoration='underline'}
@@ -1377,7 +1385,7 @@ function analyze(p){let k=p.id+'\n'+p.html,a=shapes.get(k);if(a)return a;if(shap
 let el=document.createElement('div');el.innerHTML=clean(p.html||'');arrange(el)
 let secs=[...el.querySelectorAll('.bracket')].map(w=>{let b=w.querySelector(':scope>.badge');return {k:b?.textContent.trim(),by:b?.dataset.by||'',body:w.querySelector(':scope>.body')}})
 a={el,secs,photos:el.querySelectorAll('img').length};shapes.set(k,a);return a}
-function checks(){let entries=db.pages.filter(vis).map(p=>[p,analyze(p)]).filter(([,a])=>a.secs.length)
+function checks(){let entries=db.pages.filter(vis).map(p=>[p,analyze(p)]).filter(([p,a])=>a.secs.length||isPractice(p))
 let refl=entries.filter(([,a])=>!a.secs.some(s=>s.k==='Reflection')).map(([p])=>p)
 let tests=entries.filter(([,a])=>a.secs.some(s=>s.k==='Test'&&!s.body?.querySelector('table,pre')&&!/\d/.test(s.body?.textContent||''))).map(([p])=>p)
 let pics=entries.filter(([,a])=>!a.photos).map(([p])=>p)
@@ -1410,7 +1418,7 @@ let tp=todayPractice(),jt=renderHome.tab||(isAdmin()?'team':'mine')
 let invite=isAdmin()&&team?TEAMMATES.filter(n=>teamState(n).k!=='joined'):[]
 let evBig=days>1?days:endDays>=0?(days===1?'1':'Now'):'✓',evUnit=days>1?'days':days===1?'day':endDays>=0?'on':'done'
 let evCard='<button class=evcard data-act=comp title="Competition check"><span class=evn><b>'+evBig+'</b><small>'+evUnit+'</small></span><span class=evt><b>'+esc(EVENT.name)+'</b><small>'+esc(EVENT.when+' · '+EVENT.place)+'</small></span>'+ic('right',15)+'</button>'
-let chips=(invite.length?'<button class="evchip newmsg invite" data-act=teamdlg>'+ic('uplus',13)+(invite.length===TEAMMATES.length?'Invite your team':invite.join(' and ')+(invite.length>1?' haven’t':' hasn’t')+' joined yet')+'</button>':'')+(un.length?'<button class="evchip newmsg" data-act=msgs>'+ic('msg',13)+un.length+' new message'+(un.length>1?'s':'')+' from '+ADMIN+'</button>':'')
+let chips=(invite.length?'<button class="evchip newmsg invite" data-act=teamdlg>'+ic('uplus',13)+(invite.length===TEAMMATES.length?'Invite your team':invite.join(' and ')+(invite.length>1?' haven’t':' hasn’t')+' joined yet')+'</button>':'')+(isAdmin()&&reviewQueue().length?'<button class="evchip newmsg review" data-act=review>'+ic('check',13)+reviewQueue().length+(reviewQueue().length===1?' entry':' entries')+' to review</button>':'')+db.pages.filter(p=>!isAdmin()&&sentBack(p)&&p.review.to===who).slice(0,3).map(p=>'<button class="evchip newmsg review" data-act=backopen data-id="'+esc(p.id)+'">'+ic('msg',13)+'<span>'+ADMIN+' sent back: '+esc(reviewName(p))+'</span></button>').join('')+(un.length?'<button class="evchip newmsg" data-act=msgs>'+ic('msg',13)+un.length+' new message'+(un.length>1?'s':'')+' from '+ADMIN+'</button>':'')
 let hero='<section class=hero aria-label="Welcome"><div class=hin><div class=d>'+esc(now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Welcome back, '+esc(who)+'</h1>'+evCard+(chips?'<div class=chips2>'+chips+'</div>':'')
 +'</div></section>'
 let today=todayBox(tp,cont)
@@ -1624,7 +1632,7 @@ if(t.dataset.del){let x=todoIndex.get(t.dataset.del);if(x)removeTodo(x);return}
 if(t.dataset.open){openPage(get(t.dataset.open));return}
 if(t.dataset.tpl){let x=TEMPLATES[+t.dataset.tpl];if(x)makeTemplate(x);return}
 if(t.dataset.check){let c=checkList[+t.dataset.check];if(!c)return;if(c.pages.length===1)return openPage(c.pages[0]);dialog(c.many(c.pages.length));for(let p of c.pages)btn(modal,p.name||'Untitled',()=>openPage(p));return}
-let a=t.dataset.act;if(a==='a2hsx'){try{localStorage.setItem('ridge.a2hs','1')}catch{}t.closest('.a2hs').remove()}if(a==='practice')newPractice();if(a==='cam')todayPhotos(true);if(a==='lib')todayPhotos(false);if(a==='draw')todaySketch();if(a==='shot')viewPhoto(t.querySelector('img'));if(a==='goaladd')addGoal();if(a==='goaltick')tickGoal(+t.dataset.i);if(a==='taskadd')addUnder(t,+t.dataset.i);if(a==='taskcam')taskPhotos(+t.dataset.i);if(a==='taskopen'){let p=todayPractice();if(p){openPage(p);goalEls(ed)[+t.dataset.i]?.scrollIntoView({block:'center'})}}if(a==='page')pageMenu(t);if(a==='snap')shootInto(null);if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t);if(a==='comp')openComp();if(a==='teamdlg')openTeam()}
+let a=t.dataset.act;if(a==='a2hsx'){try{localStorage.setItem('ridge.a2hs','1')}catch{}t.closest('.a2hs').remove()}if(a==='practice')newPractice();if(a==='cam')todayPhotos(true);if(a==='lib')todayPhotos(false);if(a==='draw')todaySketch();if(a==='shot')viewPhoto(t.querySelector('img'));if(a==='goaladd')addGoal();if(a==='goaltick')tickGoal(+t.dataset.i);if(a==='taskadd')addUnder(t,+t.dataset.i);if(a==='review')openReview();if(a==='backopen'){let p=get(t.dataset.id);if(p)openPage(p)}if(a==='taskcam')taskPhotos(+t.dataset.i);if(a==='taskopen'){let p=todayPractice();if(p){openPage(p);goalEls(ed)[+t.dataset.i]?.scrollIntoView({block:'center'})}}if(a==='page')pageMenu(t);if(a==='snap')shootInto(null);if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t);if(a==='comp')openComp();if(a==='teamdlg')openTeam()}
 $('home').onkeydown=e=>{let i=e.target;if(i.matches('.msgin')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFromHome();return}if(!i.matches('.addtodo')||e.key!=='Enter'||!i.value.trim())return;let text=i.value.trim(),owner=who,which=i.dataset.owner,due=i.parentNode.querySelector('.duein')?.value||''
 if(which==='team'){let m=/@(\w+)/.exec(text),n=m&&members.find(x=>x.toLowerCase()===m[1].toLowerCase());owner=n||'';if(n)text=text.replace(m[0],'').replace(/\s+/g,' ').trim()}
 addTodo(text||i.value.trim(),owner,due);$('home').querySelector('.addtodo[data-owner='+which+']')?.focus()}
@@ -1738,6 +1746,9 @@ let untitled=db.pages.filter(p=>vis(p)&&(!(p.name||'').trim()||/\s-\s*$/.test(p.
 items.push({icon:'text',pages:untitled,text:untitled.length===1?(untitled[0].name||'A page')+' needs a title':untitled.length+' pages need a title'})
 items.push({icon:'clock',pages:hd.noDur,text:hd.noDur.length===1?'1 practice has no Duration':hd.noDur.length+' practices have no Duration'})
 items.push({icon:'users',pages:hd.noAtt,text:hd.noAtt.length===1?'1 practice has no one marked attending':hd.noAtt.length+' practices have no one marked attending'})
+let unfinished=db.pages.filter(p=>{if(!vis(p)||!(isPractice(p)||datedPage(p)))return false;let b=pageBody(p);return !hasWork(p)||[...b.querySelectorAll('.bracket>.body')].some(x=>!x.textContent.trim()&&!x.querySelector('img,table,pre,input'))})
+items.unshift({icon:'file',pages:unfinished,text:unfinished.length===1?reviewName(unfinished[0])+' is unfinished':unfinished.length+' entries are unfinished (empty or with blank sections)'})
+if(isAdmin()){let q=reviewQueue(),b=db.pages.filter(sentBack);items.push({icon:'check',pages:q,text:q.length===1?'1 entry is waiting for your review':q.length+' entries are waiting for your review'});items.push({icon:'msg',pages:b,text:b.length===1?'1 entry was sent back and not redone':b.length+' entries were sent back and not redone'})}
 let open=items.filter(x=>x.pages.length)
 add('h4','Notebook <small>'+(open.length?open.length+' thing'+(open.length>1?'s':'')+' to fix':'all good')+'</small>')
 let box=add('div','','clist')
@@ -2388,13 +2399,13 @@ const wide=()=>innerWidth>=1000
 function openBeside(id){if(!wide())return toast('Split view needs a wider screen.');let p=get(id);if(!vis(p))return
 if(view!=='page'||!cur||cur.id===id){let other=tabs.open.find(x=>x!==id&&vis(get(x)));if(!other){openPage(p);return toast('Open a second tab, then split.')}openPage(get(other))}
 tabs.split=id;storeTabs();renderSplit()}
-function closeSplit(){delete tabs.split;storeTabs();renderSplit()}
+function closeSplit(){delete tabs.split;delete tabs.flip;storeTabs();renderSplit()}
 function toggleSplit(){if(tabs.split&&!$('split').hidden)return closeSplit()
 if(!cur||view!=='page')return toast('Open a page first.')
 let other=[...tabs.open].reverse().find(x=>x!==cur.id&&vis(get(x)))||orderedPages().find(p=>p.id!==cur.id&&vis(p))?.id
 if(!other)return toast('There’s no second page yet.');if(!tabs.open.includes(other))tabs.open.push(other);openBeside(other);renderTabs()}
 function renderSplit(){let box=$('split'),p=tabs.split&&get(tabs.split),on=!!(wide()&&view==='page'&&cur&&p&&vis(p)&&p.id!==cur.id&&tabs.open.includes(p.id))
-box.hidden=!on;document.body.classList.toggle('split',on);$('splitb').classList.toggle('on',on);if(!on){box.replaceChildren();box.dataset.sig='';return}
+box.hidden=!on;document.body.classList.toggle('split',on);document.body.classList.toggle('flip',on&&!!tabs.flip);$('splitb').classList.toggle('on',on);if(!on){box.replaceChildren();box.dataset.sig='';return}
 let others=tabs.open.filter(id=>id!==cur.id&&vis(get(id))),sig=p.id+'|'+stamp(p)+'|'+p.name+'|'+(p.html||'').length+'|'+others.join()
 if(box.dataset.sig===sig)return;let y=box.dataset.id===p.id?box.lastChild?.scrollTop||0:0;box.dataset.sig=sig;box.dataset.id=p.id;box.replaceChildren()
 let head=document.createElement('div');head.className='shead';let sel=document.createElement('select');sel.setAttribute('aria-label','Page on the right');for(let id of others)sel.add(new Option(get(id).name||'Untitled',id));sel.value=p.id;sel.onchange=()=>openBeside(sel.value)
@@ -2405,6 +2416,55 @@ c.querySelectorAll('details').forEach(d=>d.open=true);c.querySelectorAll('pre').
 for(let i of c.querySelectorAll('img[data-photo]')){if(photos[i.dataset.photo])i.src=photos[i.dataset.photo];else if(session&&/^\d+$/.test(i.dataset.photo))loadPhoto(i);i.onclick=()=>viewPhoto(i)}
 body.append(h,c);box.append(head,body);body.scrollTop=y}
 addEventListener('resize',renderSplit)
+/* review: Archer marks a teammate's entry reviewed, or sends it back with a note. "seen" is the version looked at, so any later edit puts it back in line */
+const hasWork=p=>/<img|<table/i.test(p.html||'')||!!(p.html||'').replace(/<[^>]*>|&nbsp;/g,'').trim()
+const needsReview=p=>vis(p)&&!!p.by&&p.by!==ADMIN&&hasWork(p)&&(!p.review||p.review.seen!==stamp(p))
+const sentBack=p=>vis(p)&&!!p.review?.back&&p.review.seen===stamp(p)
+const reviewQueue=()=>db.pages.filter(needsReview).sort((a,b)=>stamp(a)-stamp(b))
+function setReview(p,back,note=''){if(!isAdmin()||!p)return false
+if(back&&lockOf(p)){toast('This page is locked. Unlock it first, so '+p.by+' can fix it.');return false}
+let was=p.review;p.review={by:who,seen:stamp(p),...(back?{back:true,note:note.trim().slice(0,400),to:p.by}:{})};save();renderReviewBar()
+toast(back?'Sent back to '+p.review.to:'Marked reviewed','Undo',()=>{if(was)p.review=was;else delete p.review;save();renderReviewBar();if(view==='home')renderHome()});return true}
+const reviewName=p=>(p.name||'').replace(/\s*[-–—]\s*$/,'').trim()||'Untitled'
+function sendBackForm(box,p,done){box.replaceChildren();let i=document.createElement('input');i.placeholder='What should '+p.by+' fix?';i.setAttribute('aria-label','Note for '+p.by);i.maxLength=400;box.append(i)
+let go=()=>{if(setReview(p,true,i.value))done()};btn(box,'Send back',go,'primary');i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};i.focus()}
+function nextReview(p){let n=reviewQueue().find(x=>x!==p);if(n&&view==='page')openPage(n)}
+function renderReviewBar(){let bar=$('reviewbar');if(!bar)return;bar.replaceChildren();let p=view==='page'&&cur
+let mine=p&&!isAdmin()&&sentBack(p)&&p.review.to===who,ask=p&&isAdmin()&&needsReview(p),waiting=p&&isAdmin()&&sentBack(p)
+bar.hidden=!(mine||ask||waiting);if(bar.hidden)return
+let t=document.createElement('span');bar.append(t)
+if(mine){t.innerHTML='<b>'+esc(ADMIN)+' sent this back.</b> '+esc(p.review.note||'Please take another look.');return}
+if(waiting){t.textContent='Sent back to '+p.review.to+(p.review.note?': '+p.review.note:'');return}
+t.innerHTML='<b>From '+esc(p.by)+'</b>, waiting for your review.'
+let row=document.createElement('div');bar.append(row)
+btn(row,'Reviewed',()=>{if(setReview(p,false))nextReview(p)},'primary');btn(row,'Send back',()=>sendBackForm(row,p,()=>nextReview(p)))}
+function openReview(){if(!isAdmin())return;dialog('Review entries');modal.classList.add('comp','review')
+let add=(tag,cls,parent=modal)=>{let e=document.createElement(tag);if(cls)e.className=cls;parent.append(e);return e}
+let q=reviewQueue(),back=db.pages.filter(sentBack),people=[...new Set(q.map(p=>p.by))].sort()
+if(!q.length)add('p','cnote').textContent='Nothing is waiting. New work from your team shows up here.'
+for(let n of people){let mine=q.filter(p=>p.by===n);add('h4').innerHTML=av(n)+esc(n)+' <small>'+mine.length+' to review</small>'
+for(let p of mine){let row=add('div','rrow'),b=pageBody(p),shots=b.querySelectorAll('img').length
+let open=btn(row,'',()=>{modal.close();openPage(p)},'rname');open.innerHTML='<b>'+esc(reviewName(p))+'</b><small>'+esc(rel(stamp(p))+(shots?' · '+shots+' photo'+(shots===1?'':'s'):'')+(p.review?.back?' · redone':''))+'</small>'
+let acts=add('div','ract',row);btn(acts,'Reviewed',()=>{if(setReview(p,false))openReview()},'primary');btn(acts,'Send back',()=>sendBackForm(acts,p,openReview))}}
+if(back.length){add('h4').innerHTML='Sent back <small>waiting on them</small>';for(let p of back){let row=add('div','rrow'),open=btn(row,'',()=>{modal.close();openPage(p)},'rname');open.innerHTML='<b>'+esc(reviewName(p))+'</b><small>'+esc(p.review.to+(p.review.note?' · '+p.review.note:''))+'</small>'}}}
+/* split view: click the text on the other side and the editor moves there, so both sides can be edited */
+const SPOTS='p,li,h1,h2,h3,td,th'
+const spots=root=>[...root.querySelectorAll(SPOTS)].filter(x=>!x.closest('.codebox,pre'))
+$('split').addEventListener('click',e=>{let pane=e.target.closest('.sbody'),p=tabs.split&&get(tabs.split)
+if(!pane||!p||!cur||e.target.closest('button,a,input,select,summary,img')||!getSelection().isCollapsed)return
+if(!canEdit(p))return toast('“'+(p.name||'Untitled')+'” is locked.')
+let hit=e.target.closest(SPOTS),i=hit?spots(pane.querySelector('.scontent')).indexOf(hit):-1,offset=0,top=hit?.getBoundingClientRect().top
+if(i>=0){let r=document.caretRangeFromPoint?.(e.clientX,e.clientY);if(r&&hit.contains(r.startContainer)){let pre=document.createRange();pre.selectNodeContents(hit);pre.setEnd(r.startContainer,r.startOffset);offset=pre.toString().length}}
+let inTitle=!!e.target.closest('.sbody>h1'),left=cur.id,leftY=scrollY,paneY=pane.scrollTop
+openPage(p);tabs.split=left;tabs.flip=!tabs.flip;storeTabs();renderSplit()
+let other=$('split').querySelector('.sbody');if(other)other.scrollTop=leftY
+if(inTitle){heading.focus();return}
+let spot=i>=0?spots(ed)[i]:null;if(!spot){scrollTo(0,paneY);return}
+scrollBy(0,spot.getBoundingClientRect().top-top);ed.focus({preventScroll:true})
+let walk=document.createTreeWalker(spot,NodeFilter.SHOW_TEXT),n,left2=offset,range2=document.createRange()
+while((n=walk.nextNode())){if(left2<=n.length){range2.setStart(n,left2);break}left2-=n.length}
+if(!n){range2.selectNodeContents(spot);range2.collapse(false)}else range2.collapse(true)
+let sel=getSelection();sel.removeAllRanges();sel.addRange(range2)})
 /* full-screen photo, with its neighbours */
 function viewPhoto(img){let all=[...img.closest('#edit,.scontent,.shots')?.querySelectorAll('img')||[img]],n=all.indexOf(img)
 let d=document.createElement('dialog');d.id='viewer';d.setAttribute('aria-label','Photo');let pic=document.createElement('img'),x=document.createElement('button');x.className='vx';x.innerHTML=ic('x',20,2);x.setAttribute('aria-label','Close');d.append(pic,x)

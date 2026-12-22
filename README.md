@@ -60,6 +60,15 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 - **Move…** in a tile's ••• menu or the page menu opens a picker: Move up, Move down, or tap any folder. A new page's notice has a **Move** button.
 - The order is saved for everyone and used in print. Each move can be undone from the notice.
 
+## Home and phone
+
+- **Today's page** on Home: take a photo, add photos, sketch, or open the page. Type a note, or tap the mic on the iPhone keyboard and talk, pick a section and tap **Add note**.
+- While writing on a phone, a toolbar above the keyboard adds blocks, photos, sketches and to-dos, and moves or deletes blocks.
+
+## Design board
+
+**Sketch** (Home, the page menu, the **/** menu or the toolbar) opens a board where 1 square is 0.5 in. Lines show length and angle; boxes and circles show size. The sketch is saved in the page as a picture; tap it to edit it again.
+
 ## Data
 
 Everything lives in `ridge_pages.body` (no schema changes). Page bodies may carry `props`, `kind: "practice"`, `updated`, and `by` (member name of the last editor). Free-form team to-dos live in a hidden system page with id `ridge-todos` (`system: "todos"`, `todos: [...]`, each with an optional `due` date). Archer's messages live in `ridge-news` (`posts: [...]`), and each member's read receipts in `ridge-seen-<Name>`. Locks are `locked`, `lockedBy` and `lockedAt` on a page body. Page assignments also appear as to-dos.

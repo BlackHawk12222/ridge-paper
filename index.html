@@ -662,6 +662,33 @@ input:not([type=checkbox]):not([type=radio]),select,textarea:not(.codewrap texta
 .sktools button{min-width:44px;min-height:44px;padding:2px 6px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;color:var(--ink2)}
 .sktools button small{font-size:10.5px}.sktools button.on{background:var(--hover);color:var(--ink)}
 .skc i{width:20px;height:20px;border-radius:50%;border:2px solid var(--bg);outline:1px solid var(--line)}.sktools .skc{min-width:36px}.sktools .skc.on i{outline:2px solid var(--accent)}
+/* home: today card */
+.v5 #todaybox{grid-area:today;flex-direction:column;gap:10px;overflow:visible}
+#todaybox h3{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;border:1px solid var(--line);border-radius:12px;font-size:12.5px;font-weight:500;color:var(--ink);background:var(--bg)}
+.tile:hover{background:var(--hover)}.tile:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#say{width:100%;font:inherit;font-size:15px;line-height:1.45;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:12px;padding:10px 12px;resize:none;outline:0;field-sizing:content;min-height:64px;max-height:180px}
+#say:focus{border-color:var(--accent);background:var(--bg)}
+.sayrow{display:flex;gap:8px;align-items:center}
+.kinds{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.kinds::-webkit-scrollbar{display:none}
+.kinds button{display:flex;align-items:center;gap:6px;flex:none;padding:6px 11px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.kinds i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.kinds button[aria-checked=true]{border-color:var(--c);color:var(--ink);font-weight:600;background:var(--soft)}
+.kinds .k-build{--c:var(--s-build)}.kinds .k-problem{--c:var(--s-problem)}.kinds .k-test{--c:var(--s-test)}.kinds .k-reflection{--c:var(--s-reflection)}.kinds .k-design{--c:var(--s-design)}
+.sayadd{flex:none;background:var(--accent);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:8px 16px}
+.shots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.shots button{flex:none;padding:0;border-radius:10px;overflow:hidden;background:var(--soft)}.shots img{display:block;width:64px;height:64px;object-fit:cover}
+#todaybox .hcont{font-size:12.5px;color:var(--ink2);gap:6px;text-align:left;padding:2px}
+#home .grid.v5{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(280px,340px);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hero today today" "msg jobs ready" "msg jobs recent"}
+#home .grid.v5.nomsg{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(280px,340px);grid-template-areas:"hero today today" "jobs jobs ready" "jobs jobs recent"}
+.v5 .hero{justify-content:center}.v5 .evchip .pl{display:none}.v5 .evchip{white-space:normal;text-align:left;flex-wrap:wrap;height:auto}.v5 #readybox{overflow:auto;scrollbar-width:thin}
+@media(max-width:900px),(max-height:620px){#home .grid.v5,#home .grid.v5.nomsg{display:flex;flex-direction:column;height:auto}.v5 #todaybox{order:0}}
+@media(max-width:760px){
+body.saying #bnav{display:none!important}
+.v5 .hero{min-height:0}.hin{padding:14px 16px}.v5 .hero h1{font-size:23px}.v5 .hero .d{margin-bottom:3px}.v5 .hero .chips2{margin-top:8px}
+.tile{min-height:60px;font-size:12px}
+.sayadd{padding:8px 13px}.v5 #todaybox{gap:8px;padding-top:12px;padding-bottom:12px}
+}
 </style>
 <body class=signedout>
 <div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -1233,7 +1260,7 @@ function toggleTodo(t){if(t.page){t.page.stage=t.done?stages[0]:'Done';touch(t.p
 function removeTodo(t){if(t.page||!t.store)return;t.store.todos=t.store.todos.filter(y=>y.id!==t.id);touch(t.store);save();renderHome()}
 function todoRow(t,showOwner){let d=dueInfo(t);return '<div class="td'+(t.done?' fin':'')+'"><button class="cb'+(t.done?' y':'')+'" data-todo="'+esc(t.id)+'" aria-label="'+(t.done?'Mark not done':'Mark done')+'"></button><span class=t'+(t.page?' data-open="'+esc(t.page.id)+'"':' data-edit="'+esc(t.id)+'" title="Edit job"')+'>'+esc(t.text)+'</span>'+(d?'<span class="due '+d.cls+'">'+esc(d.label)+'</span>':'')+(showOwner&&t.owner?av(t.owner):t.page&&!t.done&&!d?'<span class=w>'+esc(t.stage)+'</span>':'')+(t.page?'':'<button class=del data-del="'+esc(t.id)+'" title="Remove">'+ic('x',12)+'</button>')+'</div>'}
 function renderAvatars(){$('avs').innerHTML=members.map(av).join('')}
-let homePanel=0,homeFirst=true;function renderHome(){if(view!=='home')return;let now=new Date(),pages=db.pages.filter(vis),todos=allTodos().sort(jobSort)
+let homePanel=0,homeFirst=true;function renderHome(){if(view!=='home')return;if(document.activeElement?.id==='say'&&$('home').contains(document.activeElement))return;let now=new Date(),pages=db.pages.filter(vis),todos=allTodos().sort(jobSort)
 let ps=posts(),seen=seenMap(who),un=unread();if(homeFirst){homeFirst=false;homePanel=un.length?0:isAdmin()?3:1}
 let mine=todos.filter(t=>t.owner===who),myOpen=mine.filter(t=>!t.done),myDone=mine.filter(t=>t.done).sort((a,b)=>(b.doneAt||b.at||0)-(a.doneAt||a.at||0)).slice(0,3)
 let teamOpen=todos.filter(t=>!t.done)
@@ -1250,8 +1277,8 @@ let tp=todayPractice(),jt=renderHome.tab||(isAdmin()?'team':'mine')
 let invite=isAdmin()&&team?TEAMMATES.filter(n=>teamState(n).k!=='joined'):[]
 let chips='<button class=evchip data-act=comp title="Competition check">'+evChip+'</button>'+(invite.length?'<button class="evchip newmsg invite" data-act=teamdlg>'+ic('uplus',13)+(invite.length===TEAMMATES.length?'Invite your team':invite.join(' and ')+(invite.length>1?' haven’t':' hasn’t')+' joined yet')+'</button>':'')+(un.length?'<button class="evchip newmsg" data-act=msgs>'+ic('msg',13)+un.length+' new message'+(un.length>1?'s':'')+' from '+ADMIN+'</button>':'')
 let hero='<section class=hero aria-label="Welcome"><canvas id=sky aria-hidden=true></canvas><div class=hin><div class=d>'+esc(now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Welcome back, '+esc(who)+'</h1><div class=chips2>'+chips+'</div>'
-+'<div class=hacts><button class=pri data-act=practice>'+ic('cal',15)+(tp?'Continue today’s practice':'Start today’s practice')+'</button><button data-act=snap>'+ic('camera',15)+'Add photo</button></div>'
-+(cont&&cont!==tp?'<button class=hcont data-open="'+esc(cont.id)+'">'+ic('hist',13)+'<span>Pick up where you left off: <b>'+esc(cont.name||'Untitled')+'</b></span></button>':'')+'</div></section>'
++'</div></section>'
+let today=todayBox(tp,cont)
 let msgs=isAdmin()||ps.length?'<section class=box id=msgbox><h3>'+ic('msg',15)+(isAdmin()?'Messages to the team':'From '+ADMIN)+' <span>'+(isAdmin()?ps.length+' sent':un.length?un.length+' new':'All read')+'</span></h3><div class=list>'+((isAdmin()||un.length?ps.slice(0,6):ps.slice(0,2)).map(m=>msgRow(m,seen)).join('')||'<div class=empty>Post a note for the whole team, or pick one teammate.</div>')+'</div>'+(isAdmin()?'<div class=compose><textarea class=msgin rows=2 placeholder="Message the team… (Enter to send)" aria-label="Message"></textarea><div class=crow><select class=msgto aria-label="Send to"><option value=all>To everyone</option>'+members.filter(n=>n!==ADMIN).map(n=>'<option value="'+n+'">To '+n+' only</option>').join('')+'</select><button class=sendmsg data-act=send>'+ic('send',13)+'Send</button></div></div>':un.length>1?'<button class=morel data-act=seenall>'+ic('check',14)+'Mark all as read</button>':'')+'</section>':''
 let rows=jt==='team'?teamOpen.map(t=>todoRow(t,true)):[...myOpen,...myDone].map(t=>todoRow(t,false))
 let jobs='<section class=box id=jobsbox><h3>'+ic('check',15)+'Jobs<div class=seg role=tablist><button role=tab data-jt=mine aria-selected='+(jt==='mine')+'>Mine'+(myOpen.length?'<i>'+myOpen.length+'</i>':'')+'</button><button role=tab data-jt=team aria-selected='+(jt==='team')+'>Team'+(teamOpen.length?'<i>'+teamOpen.length+'</i>':'')+'</button></div></h3><div class=list>'+(rows.join('')||'<div class=empty>'+(jt==='team'?'No open team jobs.':'Nothing assigned to you. Add one below.')+'</div>')+'</div>'
@@ -1260,8 +1287,36 @@ let C=2*Math.PI*15.5
 let readyBox='<section class=box id=readybox><h3>'+ic('trophy',15)+'Event ready <span>'+esc(evWhen)+'</span></h3><button class=rdy data-act=comp><svg class=ring viewBox="0 0 36 36" aria-hidden=true><circle cx=18 cy=18 r=15.5 class=rb /><circle cx=18 cy=18 r=15.5 class=rf stroke-dasharray="'+(C*ready/100).toFixed(1)+' '+C.toFixed(1)+'" /></svg><span class=rp>'+ready+'%</span><span class=rt><b>'+(ready===100?'Every entry looks complete':flaggedN+' of '+entries+(entries===1?' entry needs':' entries need')+' work')+'</b><small>'+esc(EVENT.name)+' · '+esc(EVENT.when)+'</small></span></button>'
 +checkList.slice(0,3).map((c,i)=>'<button class=chk data-check="'+i+'">'+ic(c.icon,14)+'<span class=grow>'+esc(c.pages.length===1?c.one(c.pages[0]):c.many(c.pages.length))+'</span>'+ic('right',13)+'</button>').join('')+'<button class=morel data-act=comp>'+ic('arrow',14)+'Open competition check</button></section>'
 let recentBox='<section class=box id=recentbox><h3>'+ic('hist',15)+'Recent changes <span>Everyone</span></h3><div class=list>'+(recent.map(p=>{let by=p.by===who?'You':p.by;return '<button class=rc data-open="'+esc(p.id)+'">'+av(p.by||'·')+'<span class=w>'+(by?'<b>'+esc(by)+'</b> edited ':'')+'<b>'+esc(p.name||'Untitled')+'</b>'+(by?'':' was added')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>'}).join('')||'<div class=empty>No changes yet.</div>')+'</div><button class=morel data-act=notebook>'+ic('book',14)+'Browse the notebook · '+tops.length+' section'+(tops.length===1?'':'s')+'</button></section>'
-$('home').innerHTML='<div class="grid v5'+(un.length?' un':'')+(msgs?'':' nomsg')+(renderHome.intro?'':' intro')+'">'+hero+msgs+jobs+readyBox+recentBox+'</div>'
-renderHome.intro=true;drawSky();maybeTour();renderBnav();setTimeout(maybeInstallTip,1500)}
+$('home').innerHTML='<div class="grid v5'+(un.length?' un':'')+(msgs?'':' nomsg')+(renderHome.intro?'':' intro')+'">'+hero+today+msgs+jobs+readyBox+recentBox+'</div>'
+renderHome.intro=true;loadToday();drawSky();maybeTour();renderBnav();setTimeout(maybeInstallTip,1500)}
+/* today: talk or type a note, take a photo, sketch, open the page */
+const DAY_SECS=['Build','Problem','Test','Reflection','Design']
+function draftGet(){try{return localStorage.getItem('ridge.say.'+who)||''}catch{return renderHome.draft||''}}
+function draftSet(v){renderHome.draft=v;try{v?localStorage.setItem('ridge.say.'+who,v):localStorage.removeItem('ridge.say.'+who)}catch{}}
+function todayBox(tp,cont){let kind=renderHome.kind||'Build',el=tp&&analyze(tp).el,imgs=el?[...el.querySelectorAll('img[data-photo]')]:[],notes=el?[...el.querySelectorAll('.bracket>.body p,.bracket>.body li')].filter(x=>x.textContent.trim()&&!x.matches('.cap')).length:0
+let status=tp?notes+' note'+(notes===1?'':'s')+' · '+imgs.length+' photo'+(imgs.length===1?'':'s'):'Not started yet'
+let tile=(act,icon,label)=>'<button class=tile data-act='+act+'>'+ic(icon,22)+'<span>'+label+'</span></button>'
+return '<section class=box id=todaybox><h3>'+ic('cal',15)+'Today’s page <span>'+status+'</span></h3>'
++'<div class=tiles>'+tile('cam','camera','Take photo')+tile('lib','image','Add photos')+tile('draw','pen','Sketch')+tile('practice','book',tp?'Open page':'Start page')+'</div>'
++'<textarea id=say rows=2 aria-label="Note for today’s page" placeholder="What did you do? Type it, or tap the mic on your keyboard and talk.">'+esc(draftGet())+'</textarea>'
++'<div class=sayrow><div class=kinds role=radiogroup aria-label="Section">'+DAY_SECS.map(k=>'<button role=radio data-kind='+k+' class="k-'+colors[k]+'" aria-checked='+(k===kind)+'><i></i>'+k+'</button>').join('')+'</div><button class=sayadd data-act=say>Add note</button></div>'
++(imgs.length?'<div class=shots>'+imgs.slice(-8).reverse().map(i=>'<button data-open="'+esc(tp.id)+'" aria-label="Open today’s page"><img alt="" data-photo="'+esc(i.dataset.photo)+'"></button>').join('')+'</div>':'')
++(cont&&cont!==tp?'<button class=hcont data-open="'+esc(cont.id)+'">'+ic('hist',13)+'<span>Pick up where you left off: <b>'+esc(cont.name||'Untitled')+'</b></span></button>':'')+'</section>'}
+function loadToday(){for(let i of $('home').querySelectorAll('.shots img'))if(photos[i.dataset.photo])i.src=photos[i.dataset.photo];else if(session&&/^\d+$/.test(i.dataset.photo))loadPhoto(i)}
+function todayPage(){return todayPractice()||makePractice(false)}
+function addToToday(p,kind,html,what){if(!canEdit(p))return toast('Today’s page is locked. Ask '+ADMIN+'.')
+let t=document.createElement('div');t.innerHTML=clean(p.html||'');arrange(t);let i=[...t.querySelectorAll('.bracket')].findIndex(w=>w.querySelector(':scope>.badge')?.textContent.trim()===kind)
+putInPage(p,{i,kind},html);toast(what+' added to '+kind,'Open',()=>openPage(p))}
+async function todayPhotos(camera){let kind=renderHome.kind||'Build',files=await pickFiles(camera);if(!files.length)return;$('status').textContent='Adding photos…'
+try{let html=await photosToHtml(files,''),p=todayPage();addToToday(p,kind,html,files.length>1?files.length+' photos':'Photo');flushPhotos()}catch(e){toast(e.message||'Could not add that photo.')}}
+function todaySketch(){let kind=renderHome.kind||'Build';openSketch('',async(shapes,size)=>{let id=await sketchPhoto(shapes,size),i=document.createElement('img');i.dataset.photo=id;i.dataset.sketch=JSON.stringify([{t:'size',p:size},...shapes.map(({t,c,p,s})=>({t,c,p,s}))]);i.alt='Design sketch';addToToday(todayPage(),kind,i.outerHTML,'Sketch');flushPhotos()})}
+function todayNote(){let v=($('say')?.value||'').trim();if(!v){$('say')?.focus();return}
+$('say').blur();draftSet('');let p=todayPage();addToToday(p,renderHome.kind||'Build',v.split(/\n+/).map(x=>'<p>'+esc(x.trim())+'</p>').join(''),'Note');renderHome()}
+$('home').addEventListener('input',e=>{if(e.target.id==='say')draftSet(e.target.value)})
+$('home').addEventListener('pointerdown',e=>{if(e.target.closest('[data-kind],[data-act=say]')&&document.activeElement?.id==='say')e.preventDefault()})
+$('home').addEventListener('focusin',e=>{if(e.target.id==='say')document.body.classList.add('saying')})
+$('home').addEventListener('focusout',e=>{if(e.target.id==='say')setTimeout(()=>{if(document.activeElement?.id!=='say')document.body.classList.remove('saying')},80)})
+$('home').addEventListener('click',e=>{let k=e.target.closest('[data-kind]');if(!k)return;renderHome.kind=k.dataset.kind;$('home').querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-checked',b===k))})
 const TEMPLATES=[{name:'Practice log',icon:'cal',secs:['Problem','Build','Test','Reflection']},{name:'Design iteration',icon:'bulb',secs:['Problem','Brainstorm','Solution'],home:/ideation|design|brainstorm/i},{name:'Test report',icon:'chart',secs:['Problem','Test','Reflection'],home:/test|optimi/i},{name:'Code notes',icon:'code',secs:['Program','Test','Reflection'],home:/program|code/i}]
 function makeTemplate(t){if(t.name==='Practice log')return newPractice()
 let d=new Date(),parent=db.pages.find(p=>vis(p)&&!p.parent&&t.home.test(p.name||''))
@@ -1432,7 +1487,7 @@ if(t.dataset.del){let x=todoIndex.get(t.dataset.del);if(x)removeTodo(x);return}
 if(t.dataset.open){openPage(get(t.dataset.open));return}
 if(t.dataset.tpl){let x=TEMPLATES[+t.dataset.tpl];if(x)makeTemplate(x);return}
 if(t.dataset.check){let c=checkList[+t.dataset.check];if(!c)return;if(c.pages.length===1)return openPage(c.pages[0]);dialog(c.many(c.pages.length));for(let p of c.pages)btn(modal,p.name||'Untitled',()=>openPage(p));return}
-let a=t.dataset.act;if(a==='practice')newPractice();if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t);if(a==='comp')openComp();if(a==='teamdlg')openTeam()}
+let a=t.dataset.act;if(a==='practice')newPractice();if(a==='cam')todayPhotos(true);if(a==='lib')todayPhotos(false);if(a==='draw')todaySketch();if(a==='say')todayNote();if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t);if(a==='comp')openComp();if(a==='teamdlg')openTeam()}
 $('home').onkeydown=e=>{let i=e.target;if(i.matches('.msgin')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFromHome();return}if(!i.matches('.addtodo')||e.key!=='Enter'||!i.value.trim())return;let text=i.value.trim(),owner=who,which=i.dataset.owner,due=i.parentNode.querySelector('.duein')?.value||''
 if(which==='team'){let m=/@(\w+)/.exec(text),n=m&&members.find(x=>x.toLowerCase()===m[1].toLowerCase());owner=n||'';if(n)text=text.replace(m[0],'').replace(/\s+/g,' ').trim()}
 addTodo(text||i.value.trim(),owner,due);$('home').querySelector('.addtodo[data-owner='+which+']')?.focus()}
@@ -1788,7 +1843,7 @@ h('ul','<li>Write what actually happened, and why. Not just “we worked on the 
 btn(modal,'Show me the quick tour',()=>{modal.close();show('home');setTimeout(()=>startTour(),150)},'secondary')}
 const TOUR=[['#msgbox','Messages','Notes from '+'Archer'+' show up here first. Tap Got it once you’ve read one.'],
 ['#jobsbox','Your jobs','What you’re assigned, with due dates. Late jobs turn red. Tick the box when it’s done. Team shows everyone’s jobs.'],
-['#bnav [data-b=snap]|.hacts [data-act=snap]','Add photos','Take a photo of what you built. Pick the page and the section, and it goes straight into the notebook.'],
+['#todaybox','Today’s page','Take a photo, sketch a design, or talk into the note box with your keyboard’s mic. It all goes into today’s page.'],
 ['#newbtn','Start something new','Today’s practice, photos and new pages all start here. Today’s practice gets the date in the title: add the day’s goals after the dash.'],
 ['#nbtab|#bnav [data-b=notebook]','The notebook','Every section of the notebook. A lock means the page is finished and read only.'],
 ['#ws','Help any time','This menu has How the notebook works, the competition check, printing, the team and settings.']]

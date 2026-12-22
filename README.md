@@ -69,6 +69,17 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 
 **Sketch** (Home, the page menu, the **/** menu or the toolbar) opens a board where 1 square is 0.5 in. Lines show length and angle; boxes and circles show size. The sketch is saved in the page as a picture; tap it to edit it again.
 
+## Split view and shortcuts (computer)
+
+- **Split view:** the split button on a page, **Ctrl/Cmd+\**, or **Shift-click** (or right-click) a tab. Edit on the left, read another open tab on the right; **Edit** swaps the sides.
+- **[** and **]** go to the previous and next page.
+
+## Goals, Talk and photos
+
+- **Goals** on today's card become Goal headings in today's page. Tap the circle to check one off.
+- **Talk** writes what you say into the note box where the browser supports it; otherwise use the mic on the keyboard. The browser's speech service processes the audio.
+- Tap a photo to view it full screen, add a caption or delete it.
+
 ## Data
 
 Everything lives in `ridge_pages.body` (no schema changes). Page bodies may carry `props`, `kind: "practice"`, `updated`, and `by` (member name of the last editor). Free-form team to-dos live in a hidden system page with id `ridge-todos` (`system: "todos"`, `todos: [...]`, each with an optional `due` date). Archer's messages live in `ridge-news` (`posts: [...]`), and each member's read receipts in `ridge-seen-<Name>`. Locks are `locked`, `lockedBy` and `lockedAt` on a page body. Page assignments also appear as to-dos.

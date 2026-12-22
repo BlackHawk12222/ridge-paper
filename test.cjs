@@ -270,3 +270,8 @@ console.log('Sections: bullets stay inside')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/function addGoal\(\)/.test(html)&&/function tickGoal\(/.test(html)&&/function talk\(\)/.test(html)&&/function renderSplit\(\)/.test(html)&&/function viewPhoto\(/.test(html)&&/function stepPage\(/.test(html)&&/--ink3:#767570/.test(html)&&/:is\(#edit,\.scontent\) \.bracket>\.badge/.test(html))
 console.log('Goals, Talk, split view, photo viewer')}
+
+// Moving blocks: pointer engine for mouse and touch, whole tasks, Move list, undo
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function slotsFor\(nodes,rect\)/.test(html)&&/function unitOf\(n\)/.test(html)&&/function moveToMenu\(/.test(html)&&/function renderArrange\(\)/.test(html)&&/function undoMove\(\)/.test(html)&&/\.agrip\{[^}]*touch-action:none/.test(html)&&!/dragstart|draggable=true id=grip/.test(html))
+console.log('Moving blocks: mouse, touch, tasks, Move list, undo')}

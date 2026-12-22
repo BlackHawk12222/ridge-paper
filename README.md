@@ -69,6 +69,12 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 
 **Sketch** (Home, the page menu, the **/** menu or the toolbar) opens a board where 1 square is 0.5 in. Lines show length and angle; boxes and circles show size. The sketch is saved in the page as a picture; tap it to edit it again.
 
+## Moving blocks
+
+- **Computer:** drag the six dots beside a block. A blue line shows where it lands and names the section. Drop near a block's left or right edge to put them side by side.
+- **Phone:** tap the list button on a page (or hold a block while not typing) for big rows with drag handles and a "…" menu.
+- Dragging a task heading moves everything under it. **Move to…** does the same without dragging. **Undo** or **Ctrl/Cmd+Z** reverses a move.
+
 ## Split view and shortcuts (computer)
 
 - **Split view:** the split button on a page, **Ctrl/Cmd+\**, or **Shift-click** (or right-click) a tab. Edit on the left, read another open tab on the right; **Edit** swaps the sides.

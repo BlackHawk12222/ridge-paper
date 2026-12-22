@@ -249,3 +249,9 @@ console.log('Columns: reachable handles, full-width photos, quiet outlines')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/kids=id=>db\.pages\.filter\(p=>p\.parent===id\)\.sort\(\(a,b\)=>\(a\.position\?\?999\)-\(b\.position\?\?999\)\)/.test(html)&&/function placePage\(/.test(html)&&/function openMove\(/.test(html)&&/tileDrag\(tile,q\)/.test(html)&&/'Move',\(\)=>openMove\(p\)\)/.test(html)&&/\.nbtile\.pghost\{position:fixed!important/.test(html))
 console.log('Pages: drag to reorder or nest, Move… picker, Move on new page')}
+
+// Phone: writing toolbar, sheet menus, no input zoom; design board saved as an editable picture
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/<div id=kbar /.test(html)&&/body\.typing #kbar\{display:flex/.test(html)&&/visualViewport/.test(html)&&/font-size:16px!important/.test(html))
+assert(/function openSketch\(/.test(html)&&/'data-photo','data-sketch'/.test(html)&&/\['Sketch',\(\)=>sketchHere\(\)/.test(html))
+console.log('Phone toolbar and design board')}

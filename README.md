@@ -49,7 +49,7 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 ## Writing in pages (blocks)
 
 - Every line is a block. Type **/** for the block menu, or use shortcuts at the start of a line followed by a space: `#` Goal, `##` Subheading, `-` bullet, `1.` numbered list, `[]` to-do, `>` quote. Every option turns the line you are on into that block, in place.
-- **Enter** after a Goal, Subheading or quote starts a normal line. Enter on a to-do makes the next to-do; Enter on an empty one ends the checklist. Enter on an empty last line inside a section leaves the section. Click below the last block to keep writing.
+- **Enter** after a Goal, Subheading or quote starts a normal line. Enter on a to-do makes the next to-do; Enter on an empty one ends the checklist. Inside a section, one blank line stays in the section; Enter on a second blank line leaves it. Bullets and to-dos work inside sections, and **Tab** pulls a list that is just below a section into it. Click below the last block to keep writing.
 - **Backspace** at the start of a heading, quote, to-do or bullet turns it back into text. **Tab / Shift+Tab** indent list items.
 - **Select and delete:** press Esc (or click ⋮⋮), then Backspace or Delete. Undo stays for 8 seconds.
 - **Side by side:** / then 2 columns or 3 columns, ⋮⋮ → Side by side with next block, or drag a block by ⋮⋮ onto the left or right edge of another block. Up to four columns; columns stack on phones and print side by side. Photos added together are placed side by side automatically.

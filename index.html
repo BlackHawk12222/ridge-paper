@@ -1766,7 +1766,10 @@ if(k==='ul'||k==='ol')setList(k);else if(k==='todo')setTodo();else setBlock(k===
 if(e.key==='Enter'&&!e.shiftKey&&s.isCollapsed){
 if(n.matches('h1,h2,h3,blockquote')&&atEnd(n)){e.preventDefault();afterBlock(n);return}
 if(isTodo(n)){if(!n.textContent.trim()){e.preventDefault();toText(n);return}if(atEnd(n)){e.preventDefault();let p=document.createElement('p');p.innerHTML=check+' ';n.after(p);done(p)}return}
-if(n.matches('p')&&blank(n)&&n.parentNode.matches('.body')&&!n.nextElementSibling&&n.parentNode.children.length>1){e.preventDefault();n.closest('.bracket').after(n);done(n,true);return}}
+/* one blank line stays in the block; Enter on a second one leaves it */
+if(n.matches('p')&&blank(n)&&n.parentNode.matches('.body')&&!n.nextElementSibling&&n.parentNode.children.length>2&&n.previousElementSibling.matches('p')&&!isTodo(n.previousElementSibling)&&blank(n.previousElementSibling)){e.preventDefault();n.previousElementSibling.remove();n.closest('.bracket').after(n);done(n,true);return}}
+/* Tab on a list that fell just below a section pulls it in */
+if(e.key==='Tab'&&!e.shiftKey&&n.matches('li')&&!n.previousElementSibling&&n.parentNode.previousElementSibling?.matches('.bracket')){e.preventDefault();let l=n.parentNode,body=l.previousElementSibling.querySelector(':scope>.body'),last=body.lastElementChild;if(last?.matches('p')&&blank(last))last.remove();body.append(l);joinLists(l);caret(n);sync();handles(n);return}
 if(e.key==='Backspace'&&s.isCollapsed&&atStart(n)){
 if(n.matches('h1,h2,h3,blockquote')||isTodo(n)){e.preventDefault();toText(n);return}
 if(n.matches('li')){let l=n.parentNode.parentNode;if(l===ed||l.matches?.('.body,details')){e.preventDefault();liToP(n)}return}}

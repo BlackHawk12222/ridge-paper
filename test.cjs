@@ -260,3 +260,8 @@ console.log('Phone toolbar and design board')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/<textarea id=say /.test(html)&&/function todayNote\(\)/.test(html)&&/function todayPhotos\(camera\)/.test(html)&&/tile\('cam','camera','Take photo'\)/.test(html)&&/document\.activeElement\?\.id==='say'/.test(html))
 console.log('Home: today card')}
+
+// Sections keep bullets: one blank line stays inside, Tab pulls a stray list in
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/n\.previousElementSibling\.remove\(\);n\.closest\('\.bracket'\)\.after\(n\)/.test(html)&&/n\.parentNode\.previousElementSibling\?\.matches\('\.bracket'\)/.test(html))
+console.log('Sections: bullets stay inside')}

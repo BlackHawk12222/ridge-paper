@@ -8,6 +8,10 @@ Home shows how many entries are waiting. Mark each one **Reviewed**, or **Send b
 
 In split view, click the text on either side to edit it there. The competition check also lists unfinished entries.
 
+## Photos from Notion (Archer)
+
+Workspace menu → **Copy photos from Notion**. Export the Notion notebook as Markdown & CSV with subpages and files, pick the zip, check the list, press **Add them**. Pictures and code files go back after the same sentences. Pages that already have photos are skipped, and **Undo all** takes them off again.
+
 ## Camera
 
 The camera button takes the photo first. It lands at the bottom of the page you are on, or today's page, or the last page you opened. Then you can keep it there or send it to another task or page (there's a search box for any page). On desktop, drag it wherever you want.

@@ -835,6 +835,7 @@ dialog.review h4{display:flex;align-items:center;gap:8px}.rrow{display:flex;flex
 dialog.review .rrow .ract{flex:none;flex-wrap:nowrap;margin:0}dialog.review .ract button{width:auto;flex:none;margin:0;white-space:nowrap}dialog.review .rrow .ract:has(input){flex:1 1 100%}
 body.split.flip #pageview{margin-right:0;margin-left:50%}body.split.flip #split{right:auto;left:0;border-left:0;border-right:1px solid var(--line)}
 .sbody{cursor:text}
+dialog input.zipin{width:100%;margin:8px 0;font-size:14px}.imp details{margin:6px 0;font-size:13px}.imp summary{cursor:pointer;font-weight:600;font-size:13px;margin:0;line-height:1.8}.imp h4{margin:8px 0}.imp details div{padding:3px 0 3px 14px;color:var(--ink2);overflow-wrap:anywhere}
 </style>
 <body class=signedout>
 <div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -985,7 +986,7 @@ return {...p,id:ids.get(p.id),parent:ids.get(p.parent)||'',html:t.innerHTML}})
 let first=pages.find(p=>!p.trash&&!p.parent&&!p.system);if(!first)throw Error();db.pages.push(...pages);openPage(first)}catch{alert('Could not read this notebook backup.')}};i.click()})
 if(session||demo){modal.append(Object.assign(document.createElement('small'),{textContent:'Account'}));let x=btn(modal,'',openChangePassword);x.innerHTML=ic('pkey',15);x.append('Change password')}
 let note=document.createElement('p');note.textContent=session?'Signed in as '+who+'. Team pages sync to Supabase.':'The local notebook is saved in this browser only. Export before clearing browser data.';modal.append(note)}
-$('ws').onclick=()=>menu($('ws'),[...(isAdmin()?[['Review entries',openReview,{icon:'check',desc:'Mark your team’s work reviewed or send it back',group:'Notebook'}]]:[]),['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks',group:'Notebook'}],['Competition check',openComp,{icon:'trophy',desc:'What’s missing, hours, attendance',group:'Notebook'}],['Print or save as PDF',()=>printDialog('all'),{icon:'print',desc:'Whole notebook, a section or dates',group:'Notebook'}],['Trash',openBin,{icon:'trash',desc:'Restore deleted pages',group:'Notebook'}],...(session||demo?[['Team',openTeam,{icon:'users',desc:isAdmin()?'Who has joined · invite teammates':'Who is on the team',group:'Team'}]]:[]),['Assigned pages',()=>board(true),{icon:'user',desc:'Pages given to each person',group:'Team'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password',group:'You'}],[session?'Account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?'Signed in as '+who:'Team notebook',group:'You'}]])
+$('ws').onclick=()=>menu($('ws'),[...(isAdmin()?[['Review entries',openReview,{icon:'check',desc:'Mark your team’s work reviewed or send it back',group:'Notebook'}],['Copy photos from Notion',openImport,{icon:'image',desc:'Pick a Notion export and fill in the pictures',group:'Notebook'}]]:[]),['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks',group:'Notebook'}],['Competition check',openComp,{icon:'trophy',desc:'What’s missing, hours, attendance',group:'Notebook'}],['Print or save as PDF',()=>printDialog('all'),{icon:'print',desc:'Whole notebook, a section or dates',group:'Notebook'}],['Trash',openBin,{icon:'trash',desc:'Restore deleted pages',group:'Notebook'}],...(session||demo?[['Team',openTeam,{icon:'users',desc:isAdmin()?'Who has joined · invite teammates':'Who is on the team',group:'Team'}]]:[]),['Assigned pages',()=>board(true),{icon:'user',desc:'Pages given to each person',group:'Team'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password',group:'You'}],[session?'Account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?'Signed in as '+who:'Team notebook',group:'You'}]])
 function command(cmd,value){ed.focus();let s=getSelection();s.removeAllRanges();s.addRange(range);document.execCommand(cmd,false,value);sync()}
 pop.onmousedown=e=>e.preventDefault()
 ed.onmouseup=()=>{if(!canEdit(cur))return;let s=getSelection();if(s.isCollapsed||!s.rangeCount)return;range=s.getRangeAt(0).cloneRange();menu(range,[['B',()=>command('bold')],['I',()=>command('italic')],['U',()=>command('underline')],['H2',()=>setBlock('h2')],['List',()=>command('insertUnorderedList')],['Clear',()=>command('removeFormat')]],true);let [b,i,u]=pop.children;b.style.fontWeight=700;i.style.fontStyle='italic';u.style.textDecoration='underline'}
@@ -2092,6 +2093,7 @@ $('q').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('.res')?.clic
 /* print and PDF export (Letter) */
 function orderedPages(){let out=[],walk=id=>{for(let p of kids(id).filter(vis)){out.push(p);walk(p.id)}};walk('');return out}
 const printable=p=>!chain(p).some(x=>x.noprint)
+const worthPrinting=p=>hasWork(p)||!!coverOf(p)||kids(p.id).some(vis)
 const datedPage=p=>!!(p.props?.date||/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(p.name||''))
 const topOf=p=>chain(p)[0]
 if(/Apple/.test(navigator.vendor||''))document.documentElement.classList.add('webkit')
@@ -2118,7 +2120,7 @@ lab('Include');let cb=(l,v)=>{let w=document.createElement('label');w.className=
 let cover=cb('Cover page',true),toc=cb('Table of contents',true),pics=cb('Photos',true)
 let count=document.createElement('p');count.className='pcount';modal.append(count)
 let go=btn(modal,'',()=>{let l=list();if(!l.length)return;modal.close();exportPDF(l,{cover:cover.checked&&st.what!=='page'&&!(st.what==='section'&&coverOf(get(st.sec))),toc:toc.checked&&st.what!=='page',photos:pics.checked,label:label()})},'primary')
-function list(){if(st.what==='page')return [cur];let all=orderedPages().filter(printable);if(st.what==='section'){let t=get(st.sec);return all.filter(p=>chain(p).includes(t))}if(st.what==='range'){let a=new Date(st.from+'T00:00'),b=new Date(st.to+'T23:59');return all.filter(p=>{if(!datedPage(p))return false;let d=pageDate(p);return d&&d>=a&&d<=b})}return all}
+function list(){if(st.what==='page')return [cur];let all=orderedPages().filter(printable).filter(worthPrinting);if(st.what==='section'){let t=get(st.sec);return all.filter(p=>chain(p).includes(t))}if(st.what==='range'){let a=new Date(st.from+'T00:00'),b=new Date(st.to+'T23:59');return all.filter(p=>{if(!datedPage(p))return false;let d=pageDate(p);return d&&d>=a&&d<=b})}return all}
 function label(){if(st.what==='section')return get(st.sec)?.name||'';if(st.what==='range')return new Date(st.from+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' – '+new Date(st.to+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});if(st.what==='page')return '';return 'Full notebook'}
 function draw(){for(let b of ch.children)b.classList.toggle('on',b.dataset.k===st.what);secBox.hidden=st.what!=='section';rangeBox.hidden=st.what!=='range';for(let c of [cover,toc])c.parentNode.hidden=st.what==='page'
 let l=list(),ph=l.reduce((n,p)=>n+analyze(p).photos,0),skipped=db.pages.filter(p=>vis(p)&&p.noprint).length
@@ -2127,7 +2129,7 @@ draw()}
 let printing=false
 async function exportPDF(all,opt={}){let list=Array.isArray(all)?all:all?orderedPages().filter(printable):[cur];if(session&&opt.photos!==false){let need=new Set();for(let p of list)for(let i of analyze(p).el.querySelectorAll('img[data-photo]'))if(!photos[i.dataset.photo]&&/^\d+$/.test(i.dataset.photo))need.add(i.dataset.photo);let ids=[...need];$('status').textContent=ids.length?'Preparing photos…':$('status').textContent;for(let j=0;j<ids.length;j+=4)await Promise.all(ids.slice(j,j+4).map(id=>loadPhoto({dataset:{photo:id}})))}
 renderPrint(list,opt);await Promise.all([...$('print').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));printing=true;print();printing=false}
-addEventListener('beforeprint',()=>{if(!printing){let one=view==='page'&&cur;renderPrint(one?[cur]:orderedPages().filter(printable),one?{}:{cover:true,toc:true,label:'Full notebook'})}})
+addEventListener('beforeprint',()=>{if(!printing){let one=view==='page'&&cur;renderPrint(one?[cur]:orderedPages().filter(printable).filter(worthPrinting),one?{}:{cover:true,toc:true,label:'Full notebook'})}})
 
 /* start */
 theme();renderAvatars()
@@ -2465,6 +2467,94 @@ let walk=document.createTreeWalker(spot,NodeFilter.SHOW_TEXT),n,left2=offset,ran
 while((n=walk.nextNode())){if(left2<=n.length){range2.setStart(n,left2);break}left2-=n.length}
 if(!n){range2.selectNodeContents(spot);range2.collapse(false)}else range2.collapse(true)
 let sel=getSelection();sel.removeAllRanges();sel.addRange(range2)})
+/* copy photos and code files over from a Notion export. The words are already here, so each picture goes back after the same words */
+async function readZip(blob){const read=async(a,n)=>new DataView(await blob.slice(a,a+n).arrayBuffer())
+let from=Math.max(0,blob.size-65558),tail=await read(from,blob.size-from),e=tail.byteLength-22;while(e>=0&&tail.getUint32(e,true)!==0x06054b50)e--
+if(e<0)throw Error('That isn’t a zip file.')
+let count=tail.getUint16(e+10,true),size=tail.getUint32(e+12,true),off=tail.getUint32(e+16,true),big=(v,o)=>Number(v.getBigUint64(o,true))
+if(count===0xffff||off===0xffffffff){let loc=await read(from+e-20,20),z=await read(big(loc,8),56);count=big(z,32);size=big(z,40);off=big(z,48)}
+let dir=await read(off,size),out=[],i=0,text=new TextDecoder()
+for(let k=0;k<count;k++){let method=dir.getUint16(i+10,true),csize=dir.getUint32(i+20,true),usize=dir.getUint32(i+24,true),nl=dir.getUint16(i+28,true),xl=dir.getUint16(i+30,true),cl=dir.getUint16(i+32,true),at=dir.getUint32(i+42,true)
+let name=text.decode(new Uint8Array(dir.buffer,i+46,nl))
+for(let x=i+46+nl;x<i+46+nl+xl;){let id=dir.getUint16(x,true),len=dir.getUint16(x+2,true),y=x+4;if(id===1){if(usize===0xffffffff){usize=big(dir,y);y+=8}if(csize===0xffffffff){csize=big(dir,y);y+=8}if(at===0xffffffff)at=big(dir,y)}x+=4+len}
+i+=46+nl+xl+cl;if(name.endsWith('/'))continue
+out.push({name,open:async()=>{let h=await read(at,30),start=at+30+h.getUint16(26,true)+h.getUint16(28,true),part=blob.slice(start,start+csize)
+return method?new Response(part.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob():part}})}
+return out}
+async function zipFiles(file){let all=new Map(),walk=async(b,depth)=>{for(let f of await readZip(b)){if(/\.zip$/i.test(f.name)&&depth<2)await walk(await f.open(),depth+1);else all.set(f.name,f)}};await walk(file,0);return all}
+const bare=t=>String(t||'').replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/<[^>]*>/g,'').replace(/&[a-z#0-9]+;/gi,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')
+const PIC=/!\[[^\]]*\]\((.+?\.(?:png|jpe?g|heic|heif|gif|webp))\)/gi,CODEFILE=/(?<!!)\[[^\]]*\]\((.+?\.(py|cpp|c|h|hpp|ino|java|js))\)/i
+const LANGS={py:'Python',cpp:'C++',c:'C++',h:'C++',hpp:'C++',ino:'C++',java:'Java',js:'JavaScript'}
+/* a page of the export: its title, and each picture or code file with the words written just before it */
+function parseNotion(md){let title='',groups=[],anchors=[],lines=[],open=null
+for(let line of md.split(/\r?\n/)){if(!title&&/^# /.test(line)){title=line.slice(2).trim();continue}
+let pics=[...line.matchAll(PIC)].map(m=>m[1]),code=line.match(CODEFILE)
+if(pics.length){if(!open){open={anchors:anchors.slice(-5).reverse(),files:[]};groups.push(open)}open.files.push(...pics);line=line.replace(PIC,'')}
+if(code){groups.push({anchors:anchors.slice(-5).reverse(),code:code[1],lang:LANGS[code[2].toLowerCase()]||'Python',files:[]});open=null;continue}
+let t=bare(line);if(t){open=null;if(t.length>3)anchors.push(t);if(t.length>25&&!/\.md\)|^\s*\|/.test(line))lines.push({t,raw:line.trim()})}}
+return {title,groups,lines}}
+const inPath=(dir,ref)=>{let parts=dir?dir.split('/'):[];for(let x of decodeURIComponent(ref).split('/'))x==='..'?parts.pop():x!=='.'&&parts.push(x);return parts.join('/')}
+const spotsIn=t=>[...t.querySelectorAll('p,li,h1,h2,h3,td,summary,.badge')]
+function findSpot(spots,anchors,from){for(let a of anchors){let tail=a.slice(-60);for(let pass of [from,0])for(let i=pass;i<spots.length;i++){let b=bare(spots[i].textContent);if(b&&(b===a||(a.length>=12&&(b.includes(tail)||(b.length>=12&&a.endsWith(b.slice(-40)))))))return i}}return -1}
+function placeGroups(t,groups,made){let spots=spotsIn(t),from=0,last=null,loose=0
+groups.forEach((g,k)=>{let html=made[k];if(!html)return;let box=document.createElement('div');box.innerHTML=html;let nodes=[...box.childNodes].filter(n=>n.nodeType===1)
+let i=findSpot(spots,g.anchors,from)
+if(i<0){if(!g.anchors.length)t.prepend(...nodes);else{loose++;last?.isConnected?last.after(...nodes):t.append(...nodes)}}
+else{from=i;let el=spots[i]
+if(el.matches('.badge'))el.parentNode.querySelector(':scope>.body')?.append(...nodes)
+else{el=el.closest('.cols')||el.closest('table')||el;while(el.parentElement&&el.parentElement!==t&&el.parentElement.closest('ul,ol'))el=el.parentElement;if(el.parentElement?.matches('ul,ol'))el=el.parentElement
+while(el.nextElementSibling?.dataset.imported===String(i))el=el.nextElementSibling;el.after(...nodes)}
+nodes.forEach(n=>n.dataset.imported=i)}
+last=nodes.at(-1)})
+t.querySelectorAll('[data-imported]').forEach(n=>delete n.dataset.imported);return loose}
+async function planImport(file){let files=await zipFiles(file),plan={add:[],has:[],none:[],missing:0,differ:[],files}
+let pages=db.pages.filter(vis),used=new Set()
+for(let [path,f] of files){if(!/\.md$/i.test(path))continue;let n=parseNotion(await (await f.open()).text());if(!n.title)continue
+let dir=path.split('/').slice(0,-1).join('/'),cands=pages.filter(p=>bare(p.name)===bare(n.title)&&!used.has(p))
+let score=p=>{let all=bare(pageBody(p).textContent);return n.lines.filter(l=>all.includes(l.t)).length+(bare(dir).includes(bare(get(p.parent)?.name||'\u0000'))?.5:0)}
+let p=cands.sort((a,b)=>score(b)-score(a))[0]
+if(!p){if(n.groups.length)plan.none.push(n.title);continue}
+used.add(p)
+let all=bare(pageBody(p).textContent),gone=n.lines.filter(l=>!all.includes(l.t));if(gone.length)plan.differ.push({p,gone:gone.map(l=>l.raw)})
+let groups=n.groups.map(g=>{let have=g.files.map(r=>inPath(dir,r)).filter(x=>files.has(x)),code=g.code&&inPath(dir,g.code);plan.missing+=g.files.length-have.length+(code&&!files.has(code)?1:0);return {...g,files:have,code:code&&files.has(code)?code:null}}).filter(g=>g.files.length||g.code)
+if(!groups.length)continue
+if(/<img/i.test(p.html||''))plan.has.push(p);else plan.add.push({p,groups,photos:groups.reduce((k,g)=>k+g.files.length,0),codes:groups.filter(g=>g.code).length})}
+return plan}
+async function runImport(plan,say){let done=[],failed=[],loose=0,total=plan.add.reduce((k,x)=>k+x.photos,0),n=0
+for(let {p,groups} of plan.add){try{let made=[]
+for(let g of groups){if(g.code){let pre=document.createElement('pre');pre.dataset.lang=g.lang;pre.textContent=await (await plan.files.get(g.code).open()).text();made.push(pre.outerHTML);continue}
+let shots=[];for(let path of g.files){say('Photo '+(++n)+' of '+total+' · '+reviewName(p));let ext=path.split('.').pop().toLowerCase();shots.push(new File([await plan.files.get(path).open()],path.split('/').pop(),{type:/^hei/.test(ext)?'image/heic':ext==='png'?'image/png':'image/jpeg'}))}
+made.push(await photosToHtml(shots,''))}
+if(!canEdit(p))throw Error('locked')
+let t=pageBody(p);if(/<img/i.test(p.html||''))continue;arrange(t);let before=p.html||'';loose+=placeGroups(t,groups,made);saveBody(p,t);done.push({p,before,after:p.html});flushPhotos()}
+catch(e){failed.push(reviewName(p)+': '+(e.message||'could not add'))}}
+return {done,failed,loose,photos:n}}
+function openImport(){if(!isAdmin())return;dialog('Copy photos from Notion');modal.classList.add('comp','review')
+let add=(tag,cls,text)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;modal.append(e);return e}
+add('p','cnote','In Notion, open your Notebook page, tap ··· then Export. Choose Markdown & CSV, include subpages and files. Then pick the zip here. Nothing changes until you press Add.')
+let pick=add('input');pick.type='file';pick.accept='.zip,application/zip';pick.className='zipin';pick.setAttribute('aria-label','Notion export zip')
+let out=add('div','imp')
+const line=(tag,text,cls)=>{let e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;out.append(e);return e}
+const listOf=(title,items)=>{if(!items.length)return;let d=document.createElement('details'),sm=document.createElement('summary');sm.textContent=title+' ('+items.length+')';d.append(sm);for(let x of items){let r=document.createElement('div');r.textContent=x;d.append(r)}out.append(d)}
+pick.onchange=async()=>{let f=pick.files[0];if(!f)return;out.replaceChildren();line('p','Reading the export…','cnote')
+let plan;try{plan=await planImport(f)}catch(e){out.replaceChildren();line('p',e.message||'Couldn’t read that file.','cnote');return}
+out.replaceChildren();let photosN=plan.add.reduce((k,x)=>k+x.photos,0),codes=plan.add.reduce((k,x)=>k+x.codes,0)
+line('h4',photosN+' photo'+(photosN===1?'':'s')+(codes?' and '+codes+' code file'+(codes===1?'':'s'):'')+' to add on '+plan.add.length+' page'+(plan.add.length===1?'':'s'))
+listOf('Where they go',plan.add.map(x=>reviewName(x.p)+' · '+x.photos+' photos'))
+listOf('Skipped, already has photos',plan.has.map(reviewName))
+listOf('No page here with that name',plan.none)
+listOf('Words in Notion that differ here',plan.differ.flatMap(d=>d.gone.slice(0,3).map(g=>reviewName(d.p)+': '+g.slice(0,90))))
+if(plan.missing)line('p',plan.missing+' file'+(plan.missing===1?' is':'s are')+' named in Notion but not in the export.','cnote')
+if(!plan.add.length)return
+let row=document.createElement('div');row.className='ract';out.append(row)
+btn(row,'Add them',async()=>{pick.disabled=true;out.replaceChildren();let st=line('p','Starting…','cnote');line('p','Keep this window open until it finishes.','cnote')
+let r=await runImport(plan,t=>st.textContent=t);out.replaceChildren();if(view==='page'&&cur)openPage(cur);
+if(!modal.open){dialog('Copy photos from Notion');modal.classList.add('comp','review');modal.append(out)}
+line('h4','Added '+r.photos+' photo'+(r.photos===1?'':'s')+' to '+r.done.length+' page'+(r.done.length===1?'':'s'))
+if(r.loose)line('p',r.loose+' group'+(r.loose===1?'':'s')+' couldn’t be matched to a sentence and went at the end of the previous one.','cnote')
+listOf('Not added',r.failed);line('p','Wait for “Saved” at the top before closing the app.','cnote')
+let back=document.createElement('div');back.className='ract';out.append(back)
+btn(back,'Undo all',()=>{let n=0;for(let d of r.done)if(d.p.html===d.after){d.p.html=d.before;touch(d.p);n++}save();if(view==='page'&&cur)openPage(cur);toast('Took the photos back off '+n+' pages')})},'primary')}}
 /* full-screen photo, with its neighbours */
 function viewPhoto(img){let all=[...img.closest('#edit,.scontent,.shots')?.querySelectorAll('img')||[img]],n=all.indexOf(img)
 let d=document.createElement('dialog');d.id='viewer';d.setAttribute('aria-label','Photo');let pic=document.createElement('img'),x=document.createElement('button');x.className='vx';x.innerHTML=ic('x',20,2);x.setAttribute('aria-label','Close');d.append(pic,x)

@@ -317,3 +317,8 @@ console.log('Phone home')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/function openReview\(\)/.test(html)&&/function setReview\(p,back,note=''\)/.test(html)&&/seen:stamp\(p\)/.test(html)&&/tabs\.flip=!tabs\.flip/.test(html)&&/are unfinished/.test(html))
 console.log('Review, two-sided split, readiness')}
+
+// Notion photo and code importer, blank pages left out of the PDF
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/async function readZip\(blob\)/.test(html)&&/function parseNotion\(md\)/.test(html)&&/async function planImport\(file\)/.test(html)&&/deflate-raw/.test(html)&&/const worthPrinting=/.test(html))
+console.log('Notion importer')}

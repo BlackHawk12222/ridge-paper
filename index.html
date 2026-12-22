@@ -736,6 +736,71 @@ body.arr{overflow:hidden}body.arr #bnav,body.arr #kbar{display:none!important}
 dialog.keys{width:min(720px,94vw);columns:2;column-gap:28px}dialog.keys>b,dialog.keys>button{column-span:all}.keys h4{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);break-after:avoid}
 .keys dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:13px;break-inside:avoid}.keys dt{justify-self:start;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--soft);white-space:nowrap;font-size:12px}.keys dd{margin:0;align-self:center}
 @media(max-width:620px){dialog.keys{columns:1}}
+/* white, shades of black, and glass only on what floats over the page */
+body{--bg:#fff;--ink:#111;--ink2:#55555a;--ink3:#74747a;--line:#e8e8ea;--soft:#f5f5f7;--accent:#111;--glass:rgba(255,255,255,.62);--glass-hi:rgba(0,0,0,.06);--glass-line:rgba(255,255,255,.8);--edge:rgba(0,0,0,.09);--float:0 8px 30px rgba(0,0,0,.1);--frost:blur(22px) saturate(180%)}
+body.dark{--bg:#0b0b0c;--ink:#f5f5f7;--ink2:#b0b0b6;--ink3:#8a8a90;--line:#29292c;--soft:#19191b;--accent:#f5f5f7;--glass:rgba(38,38,41,.6);--glass-hi:rgba(255,255,255,.1);--glass-line:rgba(255,255,255,.12);--edge:rgba(0,0,0,.6);--float:0 8px 30px rgba(0,0,0,.5)}
+@media screen{
+.top,.sub,#popup,dialog:not(#viewer),#toast,#kbar,body:not(.signedout) #bnav,#ghost,.tiles .nbdots{background:var(--glass)!important;-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+#popup,dialog:not(#viewer),#toast,body:not(.signedout) #bnav{border:1px solid var(--glass-line)!important;box-shadow:var(--float),inset 0 1px 0 var(--glass-line),0 0 0 .5px var(--edge)!important}
+.top,.sub{border-bottom:1px solid var(--line)}
+#popup{border-radius:20px!important}dialog:not(#viewer){border-radius:26px}
+#toast{color:var(--ink)!important;border-radius:999px}#toast button{color:var(--ink)!important;font-weight:700}
+#home .box,.v5 #todaybox{background:var(--soft);border:0;box-shadow:none;border-radius:24px}
+#home .box .msg,#home .box textarea,#home .box select,#home .box .seg{background:var(--bg)}
+#todaybox .tiles button{border-radius:18px;background:var(--bg);border:0}#todaybox .tiles [data-act=cam]{background:var(--ink);color:var(--bg)}
+.v5 .hero,body.dark .v5 .hero{background:none;border:0;box-shadow:none;color:var(--ink);border-radius:0;justify-content:flex-start}
+.v5 .hin{padding:4px 2px;width:100%;max-width:none}
+.newb,#newbtn{border-radius:999px}
+.evchip.newmsg,body.dark .evchip.newmsg{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#bnav .bd{background:var(--ink);color:var(--bg)}
+.msg.new{background:var(--bg);box-shadow:inset 3px 0 var(--ink)}
+.goal.done i{background:var(--ink);border-color:var(--ink)}
+.skhead .sksave,#dropline span{color:var(--bg)}
+body.dark dialog button.primary,body.dark .newb{color:var(--bg)}
+}
+/* event countdown */
+.evcard{display:flex;align-items:center;gap:14px;margin-top:14px;width:100%;padding:12px 16px 12px 12px;border-radius:24px;text-align:left;white-space:normal;color:var(--ink);background:var(--soft)}
+.evn{flex:none;width:60px;height:60px;border-radius:18px;background:var(--ink);color:var(--bg);display:grid;place-content:center;text-align:center;line-height:1}.evn b{font-size:24px;letter-spacing:-.02em}.evn small{font-size:11px;font-weight:600;opacity:.75;margin-top:3px}
+.evt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.evt b{font-size:16px;line-height:1.2}.evt small{font-size:13px;color:var(--ink2)}.evcard>svg{flex:none;color:var(--ink3)}
+.a2hs{order:9;grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:20px;background:var(--soft);color:var(--ink2);font-size:13px;line-height:1.4}.a2hs span{flex:1}.a2hs b{display:block;color:var(--ink)}.a2hs button{flex:none;padding:4px}
+/* notebook as a grid */
+.nbdir section.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px 14px;border:0;background:none;box-shadow:none;border-radius:0;overflow:visible;margin-top:18px}
+.nbdir section.tiles>.nbtile{border:0;overflow:visible;box-shadow:none;border-radius:24px}
+.nbdir section.tiles>.nbtile>button:first-child{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;border:0;background:none;overflow:visible;text-align:left;height:auto;width:100%;border-radius:24px}
+.tiles .prev{background:var(--bg);border:1px solid var(--line);white-space:normal;position:relative;display:flex;flex-direction:column;gap:3px;aspect-ratio:4/5;border-radius:24px;overflow:hidden;padding:14px;text-align:left;transition:transform .18s ease}
+.tiles button:active .prev{transform:scale(.96)}
+.tiles .prev>span{display:block;flex:none;font-size:12px;line-height:1.4;color:var(--ink2);overflow:hidden;max-height:2.8em}
+.tiles .prev>span.h{color:var(--ink);font-weight:650;font-size:13px}.tiles .prev>span.k{align-self:flex-start;font-size:11px;font-weight:650;color:var(--bg);background:var(--ink);padding:1px 9px;border-radius:999px}
+.prev>.k-build{--c:var(--s-build)}.prev>.k-problem{--c:var(--s-problem)}.prev>.k-test{--c:var(--s-test)}.prev>.k-reflection{--c:var(--s-reflection)}.prev>.k-design{--c:var(--s-design)}.prev>.k-program{--c:var(--s-program)}
+.tiles .prev.art,.tiles .prev.pic{padding:0;background:#fff!important}.tiles .prev img{width:100%;height:100%;object-fit:cover;display:block}.tiles .prev.art img{filter:grayscale(1) brightness(.82) contrast(1.15)}
+.tiles .prev.empty{align-items:center;justify-content:center;color:var(--ink3);background:var(--soft)}.nbdir section.tiles .prev svg{background:none;padding:0;width:34px;height:34px}
+.nbdir section.tiles strong{height:auto;max-height:2.8em;margin:9px 4px 0;font-size:14px;line-height:1.4;mask-image:none;-webkit-mask-image:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0;white-space:normal}
+.nbdir section.tiles>.nbtile>button:first-child small{margin:2px 4px 0;font-size:12px;color:var(--ink2)}
+.nbdir section.tiles button.nbdots{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;display:grid;place-content:center;border-radius:50%;font-size:11px;color:var(--ink);box-shadow:0 2px 10px #0002}
+.nbdir section.tiles .lk{top:16px;right:48px;left:auto}
+.nbdir section.tiles>.nbtile.dropbefore{box-shadow:-5px 0 0 var(--accent)}.nbdir section.tiles>.nbtile.dropafter{box-shadow:5px 0 0 var(--accent)}.nbdir section.tiles>.nbtile.dropinto .prev{box-shadow:0 0 0 3px var(--accent)!important}
+.nbtile.pghost .prev{aspect-ratio:4/5}.nbtile.pghost{background:none!important;border:0!important;box-shadow:none!important}.pghost>button:first-child{border:0;background:none;padding:0;width:100%}
+.nbdir input{border-radius:999px}.nbnotes{border-radius:999px}
+@media(max-width:760px){
+.nbdir section.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nbdir{padding-top:14px!important}.nbdir h2{font-size:34px;letter-spacing:-.03em;margin:4px 0 2px}.nbdir input{width:100%;margin-top:12px}
+body:not(.signedout){padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#home{height:auto!important;overflow:visible!important}
+body:not(.signedout) #bnav{left:14px;right:14px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:34px;gap:2px;transition:left .3s cubic-bezier(.3,.8,.3,1),right .3s cubic-bezier(.3,.8,.3,1),padding .3s}
+#bnav button{color:var(--ink3);border-radius:28px}#bnav button.on{color:var(--ink);background:var(--glass-hi)}
+#bnav button.cam{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--bg);box-shadow:none;margin:0 2px}
+#bnav span{max-height:14px;overflow:hidden;transition:max-height .25s,opacity .2s}
+body.navmin:not(.signedout) #bnav{left:56px;right:56px;padding:3px}body.navmin #bnav span:not(.bd){max-height:0;opacity:0}body.navmin #bnav button{min-height:40px}body.navmin #bnav button.cam{width:44px;height:44px}
+body #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media screen{#home .grid.v5,#home .grid.v5.nomsg{max-width:1120px;margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"hero today" "msg jobs"}
+#home .grid.v5.nomsg{grid-template-areas:"hero today" "jobs jobs"}
+.chips2 .evchip,.v5 .chips2 .evchip{flex-wrap:nowrap;white-space:nowrap;align-items:center;max-width:none;margin:0}.v5 #todaybox .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* while typing on a phone the writing tools sit at the top, clear of the keyboard and Safari's own bars */
+@media(max-width:760px){body.typing #kbar{top:var(--vvtop,0px);bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:calc(4px + env(safe-area-inset-top)) 4px 4px;box-shadow:var(--float)}body.typing #toast{bottom:calc(var(--kb,0px) + 12px)}}
+/* a cover is always one sheet. Safari adds its own print margins, so its covers are drawn a little smaller */
+@media print{#print .pp.art{height:100vh;max-height:11in;break-inside:avoid;page-break-inside:avoid}html.webkit #print .pp.art{height:9.2in;width:100%}html.webkit #print .pp.art img{object-fit:contain}}
+@media(prefers-reduced-transparency:reduce){body{--glass:var(--bg);--frost:none}}
 </style>
 <body class=signedout>
 <div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -1313,23 +1378,20 @@ let practices=pages.filter(p=>{if(!isPractice(p))return false;let d=pageDate(p);
 let tops=kids('').filter(vis),count=id=>{let n=0;for(let k of kids(id).filter(vis))n+=1+count(k.id);return n}
 let days=Math.round((new Date(EVENT.start+'T00:00')-day0(now))/864e5),endDays=Math.round((new Date(EVENT.end+'T00:00')-day0(now))/864e5)
 let evWhen=days>1?days+' days':days===1?'Tomorrow':endDays>=0?'Happening now':'Completed',pct=Math.max(0,Math.min(100,Math.round(100*(1-days/EVENT.leadDays))))
-let evChip=ic('flag',13)+'<b>'+esc(EVENT.name)+'</b><span>'+esc(EVENT.when)+'<span class=pl> · '+esc(EVENT.place)+'</span> · '+esc(evWhen)+'</span>'
 let flaggedN=new Set(checkList.flatMap(c=>c.pages.map(p=>p.id))).size,entries=pages.filter(p=>analyze(p).secs.length).length,ready=entries?Math.round(100*(entries-flaggedN)/entries):100
 let tp=todayPractice(),jt=renderHome.tab||(isAdmin()?'team':'mine')
 let invite=isAdmin()&&team?TEAMMATES.filter(n=>teamState(n).k!=='joined'):[]
-let chips='<button class=evchip data-act=comp title="Competition check">'+evChip+'</button>'+(invite.length?'<button class="evchip newmsg invite" data-act=teamdlg>'+ic('uplus',13)+(invite.length===TEAMMATES.length?'Invite your team':invite.join(' and ')+(invite.length>1?' haven’t':' hasn’t')+' joined yet')+'</button>':'')+(un.length?'<button class="evchip newmsg" data-act=msgs>'+ic('msg',13)+un.length+' new message'+(un.length>1?'s':'')+' from '+ADMIN+'</button>':'')
-let hero='<section class=hero aria-label="Welcome"><canvas id=sky aria-hidden=true></canvas><div class=hin><div class=d>'+esc(now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Welcome back, '+esc(who)+'</h1><div class=chips2>'+chips+'</div>'
+let evBig=days>1?days:endDays>=0?(days===1?'1':'Now'):'✓',evUnit=days>1?'days':days===1?'day':endDays>=0?'on':'done'
+let evCard='<button class=evcard data-act=comp title="Competition check"><span class=evn><b>'+evBig+'</b><small>'+evUnit+'</small></span><span class=evt><b>'+esc(EVENT.name)+'</b><small>'+esc(EVENT.when+' · '+EVENT.place)+'</small></span>'+ic('right',15)+'</button>'
+let chips=(invite.length?'<button class="evchip newmsg invite" data-act=teamdlg>'+ic('uplus',13)+(invite.length===TEAMMATES.length?'Invite your team':invite.join(' and ')+(invite.length>1?' haven’t':' hasn’t')+' joined yet')+'</button>':'')+(un.length?'<button class="evchip newmsg" data-act=msgs>'+ic('msg',13)+un.length+' new message'+(un.length>1?'s':'')+' from '+ADMIN+'</button>':'')
+let hero='<section class=hero aria-label="Welcome"><div class=hin><div class=d>'+esc(now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Welcome back, '+esc(who)+'</h1>'+evCard+(chips?'<div class=chips2>'+chips+'</div>':'')
 +'</div></section>'
 let today=todayBox(tp,cont)
-let msgs=isAdmin()||ps.length?'<section class=box id=msgbox><h3>'+ic('msg',15)+(isAdmin()?'Messages to the team':'From '+ADMIN)+' <span>'+(isAdmin()?ps.length+' sent':un.length?un.length+' new':'All read')+'</span></h3><div class=list>'+((isAdmin()||un.length?ps.slice(0,6):ps.slice(0,2)).map(m=>msgRow(m,seen)).join('')||'<div class=empty>Post a note for the whole team, or pick one teammate.</div>')+'</div>'+(isAdmin()?'<div class=compose><textarea class=msgin rows=2 placeholder="Message the team… (Enter to send)" aria-label="Message"></textarea><div class=crow><select class=msgto aria-label="Send to"><option value=all>To everyone</option>'+members.filter(n=>n!==ADMIN).map(n=>'<option value="'+n+'">To '+n+' only</option>').join('')+'</select><button class=sendmsg data-act=send>'+ic('send',13)+'Send</button></div></div>':un.length>1?'<button class=morel data-act=seenall>'+ic('check',14)+'Mark all as read</button>':'')+'</section>':''
+let msgs=isAdmin()||un.length?'<section class=box id=msgbox><h3>'+ic('msg',15)+(isAdmin()?'Messages to the team':'From '+ADMIN)+' <span>'+(isAdmin()?ps.length+' sent':un.length?un.length+' new':'All read')+'</span></h3><div class=list>'+((isAdmin()||un.length?ps.slice(0,6):ps.slice(0,2)).map(m=>msgRow(m,seen)).join('')||'<div class=empty>Post a note for the whole team, or pick one teammate.</div>')+'</div>'+(isAdmin()?'<div class=compose><textarea class=msgin rows=2 placeholder="Message the team… (Enter to send)" aria-label="Message"></textarea><div class=crow><select class=msgto aria-label="Send to"><option value=all>To everyone</option>'+members.filter(n=>n!==ADMIN).map(n=>'<option value="'+n+'">To '+n+' only</option>').join('')+'</select><button class=sendmsg data-act=send>'+ic('send',13)+'Send</button></div></div>':un.length>1?'<button class=morel data-act=seenall>'+ic('check',14)+'Mark all as read</button>':'')+'</section>':''
 let rows=jt==='team'?teamOpen.map(t=>todoRow(t,true)):[...myOpen,...myDone].map(t=>todoRow(t,false))
 let jobs='<section class=box id=jobsbox><h3>'+ic('check',15)+'Jobs<div class=seg role=tablist><button role=tab data-jt=mine aria-selected='+(jt==='mine')+'>Mine'+(myOpen.length?'<i>'+myOpen.length+'</i>':'')+'</button><button role=tab data-jt=team aria-selected='+(jt==='team')+'>Team'+(teamOpen.length?'<i>'+teamOpen.length+'</i>':'')+'</button></div></h3><div class=list>'+(rows.join('')||'<div class=empty>'+(jt==='team'?'No open team jobs.':'Nothing assigned to you. Add one below.')+'</div>')+'</div>'
 +'<div class=addwrap>'+ic('plus',14)+(jt==='team'?'<input class=addtodo data-owner=team placeholder="'+(isAdmin()?'Assign: @Kyle wire the intake':'Add a team job, @name to assign')+'" aria-label="Add a team job">':'<input class=addtodo data-owner=me placeholder="Add a job for yourself" aria-label="Add a job for yourself">')+'<input type=date class=duein required aria-label="Due date (optional)" title="Due date (optional)"></div></section>'
-let C=2*Math.PI*15.5
-let readyBox='<section class=box id=readybox><h3>'+ic('trophy',15)+'Event ready <span>'+esc(evWhen)+'</span></h3><button class=rdy data-act=comp><svg class=ring viewBox="0 0 36 36" aria-hidden=true><circle cx=18 cy=18 r=15.5 class=rb /><circle cx=18 cy=18 r=15.5 class=rf stroke-dasharray="'+(C*ready/100).toFixed(1)+' '+C.toFixed(1)+'" /></svg><span class=rp>'+ready+'%</span><span class=rt><b>'+(ready===100?'Every entry looks complete':flaggedN+' of '+entries+(entries===1?' entry needs':' entries need')+' work')+'</b><small>'+esc(EVENT.name)+' · '+esc(EVENT.when)+'</small></span></button>'
-+checkList.slice(0,3).map((c,i)=>'<button class=chk data-check="'+i+'">'+ic(c.icon,14)+'<span class=grow>'+esc(c.pages.length===1?c.one(c.pages[0]):c.many(c.pages.length))+'</span>'+ic('right',13)+'</button>').join('')+'<button class=morel data-act=comp>'+ic('arrow',14)+'Open competition check</button></section>'
-let recentBox='<section class=box id=recentbox><h3>'+ic('hist',15)+'Recent changes <span>Everyone</span></h3><div class=list>'+(recent.map(p=>{let by=p.by===who?'You':p.by;return '<button class=rc data-open="'+esc(p.id)+'">'+av(p.by||'·')+'<span class=w>'+(by?'<b>'+esc(by)+'</b> edited ':'')+'<b>'+esc(p.name||'Untitled')+'</b>'+(by?'':' was added')+'</span><small>'+esc(rel(stamp(p)))+'</small></button>'}).join('')||'<div class=empty>No changes yet.</div>')+'</div><button class=morel data-act=notebook>'+ic('book',14)+'Browse the notebook · '+tops.length+' section'+(tops.length===1?'':'s')+'</button></section>'
-$('home').innerHTML='<div class="grid v5'+(un.length?' un':'')+(msgs?'':' nomsg')+(renderHome.intro?'':' intro')+'">'+hero+today+msgs+jobs+readyBox+recentBox+'</div>'
+$('home').innerHTML='<div class="grid v5'+(un.length?' un':'')+(msgs?'':' nomsg')+(renderHome.intro?'':' intro')+'">'+hero+today+msgs+jobs+installTip()+'</div>'
 renderHome.intro=true;loadToday();drawSky();maybeTour();renderBnav();setTimeout(maybeInstallTip,1500)}
 /* today: take a photo, sketch, open the page */
 const DAY_SECS=['Build','Problem','Test','Reflection','Design']
@@ -1337,7 +1399,7 @@ function todayBox(tp,cont){let kind='Build',el=tp&&analyze(tp).el,imgs=el?[...el
 let status=tp?notes+' note'+(notes===1?'':'s')+' · '+imgs.length+' photo'+(imgs.length===1?'':'s'):'Not started yet'
 let tile=(act,icon,label)=>'<button class=tile data-act='+act+'>'+ic(icon,22)+'<span>'+label+'</span></button>'
 return '<section class=box id=todaybox><h3>'+ic('cal',15)+'Today’s page <span>'+status+'</span></h3>'
-+'<div class=tiles>'+tile('cam','camera','Take photo')+tile('lib','image','Add photos')+tile('draw','pen','Sketch')+tile('practice','book',tp?'Open page':'Start page')+'</div>'
++'<div class=tiles>'+tile('cam','camera','Take photo')+tile('lib','image','Add photos')+tile('practice','book',tp?'Open page':'Start page')+'</div>'
 +goalsHtml(tp)
 +(imgs.length?'<div class=shots>'+imgs.slice(-8).reverse().map(i=>'<button data-act=shot aria-label="View photo"><img alt="" data-photo="'+esc(i.dataset.photo)+'"></button>').join('')+'</div>':'')
 +(cont&&cont!==tp?'<button class=hcont data-open="'+esc(cont.id)+'">'+ic('hist',13)+'<span>Pick up where you left off: <b>'+esc(cont.name||'Untitled')+'</b></span></button>':'')+'</section>'}
@@ -1468,12 +1530,12 @@ function drawDirectory(host,id){
  let favs=p?[]:db.pages.filter(x=>vis(x)&&x.fav);if(favs.length){let st=node(box,'div','');st.className='nbstar';node(st,'span','Starred').className='lb';for(let q of favs.slice(0,8)){let b=node(st,'button','',()=>edit(q));b.innerHTML=ic('star',13);let t=d.createElement('span');t.textContent=q.name||'Untitled';b.append(t)}}
  let filter=node(box,'input','');filter.type='search';filter.placeholder='Filter by title';filter.setAttribute('aria-label',filter.placeholder)
  let empty=node(box,'p','No matching titles');empty.hidden=true
- let grid=node(box,'section','')
+ let grid=node(box,'section','');grid.className='tiles'
  filter.oninput=()=>{let hits=0;for(let tile of grid.children){tile.hidden=!tile.querySelector('strong').textContent.toLowerCase().includes(filter.value.trim().toLowerCase());if(!tile.hidden)hits++}empty.hidden=!!hits}
  for(let q of rows){
   let n=kids(q.id).filter(vis).length
   let tile=node(grid,'div','');tile.className='nbtile';tile.dataset.id=q.id;let card=node(tile,'button','',()=>n?go(q.id):edit(q))
-  card.innerHTML=ic(iconOf(q),21)
+  card.append(tilePreview(d,q,!p))
   const options=e=>{e.preventDefault();pageChoices(e,q,()=>drawDirectory(host,id),edit)}
   tile.oncontextmenu=options
   tileDrag(tile,q);let dots=node(tile,'button','•••',options);dots.className='nbdots';dots.title='Options for '+(q.name||'Untitled')
@@ -1483,6 +1545,23 @@ function drawDirectory(host,id){
  }
  if(!rows.length&&canEdit(p||root))node(box,'button','New page',()=>{add(p||root)}).className='nbnotes'
 }
+/* what a Notebook tile shows: the section cover, else a photo, else the first lines */
+function tilePreview(d,q,top){let box=d.createElement('span');box.className='prev'
+let add=(tag,cls,text)=>{let e=d.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;box.append(e);return e}
+let art=(top||!q.parent)&&COVERS[(q.name||'').trim().toLowerCase()]
+if(art){box.classList.add('art');let i=add('img');i.src='covers/'+art+'.png';i.alt='';return box}
+let a=analyze(q),pic=a.el.querySelector('img[data-photo]')
+if(pic){box.classList.add('pic');let i=add('img');i.alt='';i.dataset.photo=pic.dataset.photo;if(photos[pic.dataset.photo])i.src=photos[pic.dataset.photo];else if(session&&/^\d+$/.test(pic.dataset.photo))loadPhoto(i);return box}
+let lines=[...a.el.querySelectorAll('h1,h2,h3,p,li,.badge,summary,blockquote')].map(e=>[e.matches('h1,h2,h3,summary')?'h':e.matches('.badge')?'k':'',e.textContent.trim()]).filter(x=>x[1]).slice(0,7)
+if(!lines.length)lines=kids(q.id).filter(vis).slice(0,5).map(k=>['h',k.name||'Untitled'])
+if(!lines.length){box.classList.add('empty');box.innerHTML=ic(iconOf(q),34);return box}
+for(let [c,t] of lines){let e=add('span',c,t);if(c==='k'&&colors[t])e.classList.add('k-'+colors[t])}return box}
+/* iPhone Safari keeps its own bars; a Home Screen app doesn't */
+function installTip(){let off=false;try{off=!!localStorage.getItem('ridge.a2hs')}catch{}
+if(off||navigator.standalone||!/iPhone|iPad|iPod/.test(navigator.userAgent))return ''
+return '<div class=a2hs><span><b>Hide Safari’s bars</b>Tap Share, then “Add to Home Screen”. Sign in once in the new app.</span><button data-act=a2hsx aria-label="Dismiss">'+ic('x',14)+'</button></div>'}
+/* the glass bar gets out of the way while you scroll down */
+{let last=0;addEventListener('scroll',()=>{let y=Math.max(0,scrollY),d=y-last;if(Math.abs(d)<6)return;document.body.classList.toggle('navmin',d>0&&y>60);last=y},{passive:true})}
 /* home illustration: alpine day, night variant in dark mode */
 let skyObs=null
 function drawSky(){let c=$('sky');if(!c)return;skyObs?.disconnect();let last='';skyObs=new ResizeObserver(()=>{let k=c.clientWidth+'x'+c.clientHeight+document.body.classList.contains('dark');if(k!==last){last=k;art(c)}});skyObs.observe(c)}
@@ -1519,7 +1598,7 @@ if(t.dataset.del){let x=todoIndex.get(t.dataset.del);if(x)removeTodo(x);return}
 if(t.dataset.open){openPage(get(t.dataset.open));return}
 if(t.dataset.tpl){let x=TEMPLATES[+t.dataset.tpl];if(x)makeTemplate(x);return}
 if(t.dataset.check){let c=checkList[+t.dataset.check];if(!c)return;if(c.pages.length===1)return openPage(c.pages[0]);dialog(c.many(c.pages.length));for(let p of c.pages)btn(modal,p.name||'Untitled',()=>openPage(p));return}
-let a=t.dataset.act;if(a==='practice')newPractice();if(a==='cam')todayPhotos(true);if(a==='lib')todayPhotos(false);if(a==='draw')todaySketch();if(a==='shot')viewPhoto(t.querySelector('img'));if(a==='goaladd')addGoal();if(a==='goaltick')tickGoal(+t.dataset.i);if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t);if(a==='comp')openComp();if(a==='teamdlg')openTeam()}
+let a=t.dataset.act;if(a==='a2hsx'){try{localStorage.setItem('ridge.a2hs','1')}catch{}t.closest('.a2hs').remove()}if(a==='practice')newPractice();if(a==='cam')todayPhotos(true);if(a==='lib')todayPhotos(false);if(a==='draw')todaySketch();if(a==='shot')viewPhoto(t.querySelector('img'));if(a==='goaladd')addGoal();if(a==='goaltick')tickGoal(+t.dataset.i);if(a==='page')pageMenu(t);if(a==='snap')snap();if(a==='send')sendFromHome();if(a==='seenall')markSeen(unread().map(m=>m.id));if(a==='msgs')focusMessages();if(a==='pdf')printDialog('all');if(a==='mine')board(false);if(a==='team')board(true);if(a==='notebook')notebookMenu(t);if(a==='comp')openComp();if(a==='teamdlg')openTeam()}
 $('home').onkeydown=e=>{let i=e.target;if(i.matches('.msgin')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFromHome();return}if(!i.matches('.addtodo')||e.key!=='Enter'||!i.value.trim())return;let text=i.value.trim(),owner=who,which=i.dataset.owner,due=i.parentNode.querySelector('.duein')?.value||''
 if(which==='team'){let m=/@(\w+)/.exec(text),n=m&&members.find(x=>x.toLowerCase()===m[1].toLowerCase());owner=n||'';if(n)text=text.replace(m[0],'').replace(/\s+/g,' ').trim()}
 addTodo(text||i.value.trim(),owner,due);$('home').querySelector('.addtodo[data-owner='+which+']')?.focus()}
@@ -1962,6 +2041,7 @@ function orderedPages(){let out=[],walk=id=>{for(let p of kids(id).filter(vis)){
 const printable=p=>!chain(p).some(x=>x.noprint)
 const datedPage=p=>!!(p.props?.date||/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(p.name||''))
 const topOf=p=>chain(p)[0]
+if(/Apple/.test(navigator.vendor||''))document.documentElement.classList.add('webkit')
 const COVERS={build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement',refinment:'refinement'}
 const coverOf=p=>p&&!p.parent?COVERS[(p.name||'').trim().toLowerCase()]:null
 function artPage(f,alt){let c=document.createElement('section');c.className='pp art';let i=document.createElement('img');i.src='covers/'+f+'.png';i.alt=alt;c.append(i);return c}
@@ -2056,7 +2136,7 @@ sync();flushPhotos()})}
 ed.addEventListener('click',e=>{let i=e.target;if(i.matches?.('img[data-sketch]')&&canEdit(cur))menu(i,[['Edit sketch',()=>sketchHere(i),{plain:true,icon:'pen'}],['Delete sketch',()=>deleteBlocks([i]),{plain:true,icon:'trash'}]])})
 /* phone writing toolbar: add, photo, to-do, move, block options, done */
 {let bar=$('kbar'),vv=window.visualViewport,here=()=>{let s=getSelection();return s.rangeCount?blockOf(s.anchorNode):null}
-let lift=()=>{let kb=vv?Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop)):0;document.body.style.setProperty('--kb',kb+'px');if(kb>80)document.body.style.setProperty('--kbsafe','0px');else document.body.style.removeProperty('--kbsafe')}
+let lift=()=>{let kb=vv?Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop)):0;document.body.style.setProperty('--kb',kb+'px');document.body.style.setProperty('--vvtop',Math.max(0,Math.round(vv?.offsetTop||0))+'px');if(kb>80)document.body.style.setProperty('--kbsafe','0px');else document.body.style.removeProperty('--kbsafe')}
 vv?.addEventListener('resize',lift);vv?.addEventListener('scroll',lift)
 let move=up=>{let n=here();if(!n)return;let o=up?n.previousElementSibling:n.nextElementSibling;if(!o||o.matches('summary,.badge'))return;let s=getSelection(),a=s.anchorNode,i=s.anchorOffset;up?o.before(n):o.after(n);ed.focus();s.collapse(a,i);sync();n.scrollIntoView({block:'nearest'})}
 let add=(label,icon,cls,fn)=>{let b=document.createElement('button');b.type='button';b.title=label;b.setAttribute('aria-label',label);b.className=cls;b.innerHTML=icon?ic(icon,20):label;b.onclick=fn;bar.append(b)}

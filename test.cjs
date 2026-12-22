@@ -134,7 +134,7 @@ assert(/id=newbtn/.test(html)&&/id=me/.test(html)&&/function newMenu\(/.test(src
 // R menu is grouped so people can find things
 for(const g of ["group:'Notebook'","group:'Team'","group:'You'"])assert(src.includes(g),g)
 // Home: one main action, Mine/Team jobs switch, readiness card
-assert(/id=\\?["']?jobsbox|'jobsbox'|id=jobsbox/.test(src)&&/data-jt/.test(src)&&/readybox/.test(src)&&/function todayBox\(/.test(src))
+assert(/id=\\?["']?jobsbox|'jobsbox'|id=jobsbox/.test(src)&&/data-jt/.test(src)&&!/id=readybox|id=recentbox/.test(src)&&/function todayBox\(/.test(src))
 // pages: empty properties tuck away, quick Add section row
 assert(/function renderAddSec\(/.test(src)&&/MAIN_SECS=\['Problem','Design','Build','Test','Reflection'\]/.test(src)&&/function propsTail\(/.test(src))
 // motion is skipped for people who ask for less of it
@@ -287,3 +287,8 @@ let a=html.indexOf('/* moving blocks: one pointer engine'),b=html.indexOf('/* go
 let names=[...html.slice(a,b).matchAll(/^function (\w+)\(/gm)].map(m=>m[1])
 assert.deepEqual(names.filter(n=>new RegExp('function '+n+'\\(').test(rest)),[])
 console.log('Moving blocks: no clashing function names')}
+
+// Grid Notebook, black and white glass, countdown, typing tools on top, one-sheet covers
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function tilePreview\(d,q,top\)/.test(html)&&/class=evcard data-act=comp/.test(html)&&/backdrop-filter:var\(--frost\)/.test(html)&&/body\.typing #kbar\{top:var\(--vvtop,0px\);bottom:auto/.test(html)&&/html\.webkit #print \.pp\.art\{height:9\.2in/.test(html))
+console.log('Grid, glass, countdown, typing tools, covers')}

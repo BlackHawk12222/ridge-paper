@@ -8,6 +8,10 @@ Home shows how many entries are waiting. Mark each one **Reviewed**, or **Send b
 
 In split view, click the text on either side to edit it there. The competition check also lists unfinished entries.
 
+## Tidy pages from Notion (Archer)
+
+Workspace menu → **Tidy pages from Notion**: rejoins broken sentences, makes real lists, puts Pros and Cons under their bullet. No words change, and there is an Undo. Lines like “[Photo: …]” show as photo cards until the import replaces them.
+
 ## Photos from Notion (Archer)
 
 Workspace menu → **Copy photos from Notion**. Export the Notion notebook as Markdown & CSV with subpages and files, pick the zip, check the list, press **Add them**. Pictures and code files go back after the same sentences. Pages that already have photos are skipped, and **Undo all** takes them off again.

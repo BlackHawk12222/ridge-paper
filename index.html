@@ -836,6 +836,11 @@ dialog.review .rrow .ract{flex:none;flex-wrap:nowrap;margin:0}dialog.review .rac
 body.split.flip #pageview{margin-right:0;margin-left:50%}body.split.flip #split{right:auto;left:0;border-left:0;border-right:1px solid var(--line)}
 .sbody{cursor:text}
 dialog input.zipin{width:100%;margin:8px 0;font-size:14px}.imp details{margin:6px 0;font-size:13px}.imp summary{cursor:pointer;font-weight:600;font-size:13px;margin:0;line-height:1.8}.imp h4{margin:8px 0}.imp details div{padding:3px 0 3px 14px;color:var(--ink2);overflow-wrap:anywhere}
+/* photo lines waiting for their picture, and easier reading on long entries */
+:is(#edit,.scontent) p.slot,#print .pp p.slot{display:inline-block;vertical-align:top;box-sizing:border-box;width:calc(50% - 10px);margin:5px 8px 5px 0;padding:14px 12px;min-height:74px;border:1.5px dashed var(--line);border-radius:14px;background:var(--soft);color:var(--ink3);font-size:12px;line-height:1.4}
+#print .pp p.slot{display:none}
+:is(#edit,.scontent) .bracket>.body>p:not(.slot,.cap),:is(#edit,.scontent)>p:not(.slot,.cap){margin-bottom:10px}
+.imp .rname{display:block;width:100%;text-align:left;padding:5px 0 5px 14px;white-space:normal}
 </style>
 <body class=signedout>
 <div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><div class=mark>R</div><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
@@ -986,7 +991,7 @@ return {...p,id:ids.get(p.id),parent:ids.get(p.parent)||'',html:t.innerHTML}})
 let first=pages.find(p=>!p.trash&&!p.parent&&!p.system);if(!first)throw Error();db.pages.push(...pages);openPage(first)}catch{alert('Could not read this notebook backup.')}};i.click()})
 if(session||demo){modal.append(Object.assign(document.createElement('small'),{textContent:'Account'}));let x=btn(modal,'',openChangePassword);x.innerHTML=ic('pkey',15);x.append('Change password')}
 let note=document.createElement('p');note.textContent=session?'Signed in as '+who+'. Team pages sync to Supabase.':'The local notebook is saved in this browser only. Export before clearing browser data.';modal.append(note)}
-$('ws').onclick=()=>menu($('ws'),[...(isAdmin()?[['Review entries',openReview,{icon:'check',desc:'Mark your team’s work reviewed or send it back',group:'Notebook'}],['Copy photos from Notion',openImport,{icon:'image',desc:'Pick a Notion export and fill in the pictures',group:'Notebook'}]]:[]),['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks',group:'Notebook'}],['Competition check',openComp,{icon:'trophy',desc:'What’s missing, hours, attendance',group:'Notebook'}],['Print or save as PDF',()=>printDialog('all'),{icon:'print',desc:'Whole notebook, a section or dates',group:'Notebook'}],['Trash',openBin,{icon:'trash',desc:'Restore deleted pages',group:'Notebook'}],...(session||demo?[['Team',openTeam,{icon:'users',desc:isAdmin()?'Who has joined · invite teammates':'Who is on the team',group:'Team'}]]:[]),['Assigned pages',()=>board(true),{icon:'user',desc:'Pages given to each person',group:'Team'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password',group:'You'}],[session?'Account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?'Signed in as '+who:'Team notebook',group:'You'}]])
+$('ws').onclick=()=>menu($('ws'),[...(isAdmin()?[['Review entries',openReview,{icon:'check',desc:'Mark your team’s work reviewed or send it back',group:'Notebook'}],['Tidy pages from Notion',openTidy,{icon:'text',desc:'Fix lists and broken lines, no words change',group:'Notebook'}],['Copy photos from Notion',openImport,{icon:'image',desc:'Pick a Notion export and fill in the pictures',group:'Notebook'}]]:[]),['How the notebook works',openHelp,{icon:'book',desc:'Where things go, labels, locks',group:'Notebook'}],['Competition check',openComp,{icon:'trophy',desc:'What’s missing, hours, attendance',group:'Notebook'}],['Print or save as PDF',()=>printDialog('all'),{icon:'print',desc:'Whole notebook, a section or dates',group:'Notebook'}],['Trash',openBin,{icon:'trash',desc:'Restore deleted pages',group:'Notebook'}],...(session||demo?[['Team',openTeam,{icon:'users',desc:isAdmin()?'Who has joined · invite teammates':'Who is on the team',group:'Team'}]]:[]),['Assigned pages',()=>board(true),{icon:'user',desc:'Pages given to each person',group:'Team'}],['Settings & backup',openSettings,{icon:'gear',desc:'Appearance, export, import, password',group:'You'}],[session?'Account':'Sign in',()=>$('cloud').click(),{icon:'cloud',desc:session?'Signed in as '+who:'Team notebook',group:'You'}]])
 function command(cmd,value){ed.focus();let s=getSelection();s.removeAllRanges();s.addRange(range);document.execCommand(cmd,false,value);sync()}
 pop.onmousedown=e=>e.preventDefault()
 ed.onmouseup=()=>{if(!canEdit(cur))return;let s=getSelection();if(s.isCollapsed||!s.rangeCount)return;range=s.getRangeAt(0).cloneRange();menu(range,[['B',()=>command('bold')],['I',()=>command('italic')],['U',()=>command('underline')],['H2',()=>setBlock('h2')],['List',()=>command('insertUnorderedList')],['Clear',()=>command('removeFormat')]],true);let [b,i,u]=pop.children;b.style.fontWeight=700;i.style.fontStyle='italic';u.style.textDecoration='underline'}
@@ -1061,7 +1066,9 @@ let w=wrap(h.textContent.trim()),b=w.lastChild;w.querySelector('.badge').removeA
 while(w.nextSibling&&!w.nextSibling.matches?.('h1,h2,.section,.bracket,details'))b.append(w.nextSibling)
 if(!b.textContent.trim()&&!b.querySelector('img'))b.innerHTML='<p><br></p>'}
 for(let w of root.querySelectorAll('.bracket'))paint(w)
+for(let p of root.querySelectorAll('p'))p.classList.toggle('slot',isSlot(p))
 }
+const isSlot=p=>/^\s*\[Photo\b[^\]]*\]\s*$/i.test(p.textContent)&&!p.querySelector('img')
 function insertGroup(k){let n=blockOf(range.startContainer),w=wrap(k),b=w.lastChild;b.innerHTML='<p><br></p>'
 if(!n)range.insertNode(w);else if(n.matches('p,div:not(.bracket)')&&!n.textContent.trim()&&!n.querySelector('img'))n.replaceWith(w);else n.after(w)
 caret(b.firstChild);sync();handles(w)}
@@ -2494,16 +2501,18 @@ if(code){groups.push({anchors:anchors.slice(-5).reverse(),code:code[1],lang:LANG
 let t=bare(line);if(t){open=null;if(t.length>3)anchors.push(t);if(t.length>25&&!/\.md\)|^\s*\|/.test(line))lines.push({t,raw:line.trim()})}}
 return {title,groups,lines}}
 const inPath=(dir,ref)=>{let parts=dir?dir.split('/'):[];for(let x of decodeURIComponent(ref).split('/'))x==='..'?parts.pop():x!=='.'&&parts.push(x);return parts.join('/')}
-const spotsIn=t=>[...t.querySelectorAll('p,li,h1,h2,h3,td,summary,.badge')]
+const spotsIn=t=>[...t.querySelectorAll('p:not(.slot),li,h1,h2,h3,td,summary,.badge')]
+/* a run of photo lines gives way to the photos themselves */
+function fillSlots(first,nodes){if(!first?.matches?.('p.slot'))return false;first.before(...nodes);let x=first;while(x?.matches('p.slot')){let n=x.nextElementSibling;x.remove();x=n}return true}
 function findSpot(spots,anchors,from){for(let a of anchors){let tail=a.slice(-60);for(let pass of [from,0])for(let i=pass;i<spots.length;i++){let b=bare(spots[i].textContent);if(b&&(b===a||(a.length>=12&&(b.includes(tail)||(b.length>=12&&a.endsWith(b.slice(-40)))))))return i}}return -1}
 function placeGroups(t,groups,made){let spots=spotsIn(t),from=0,last=null,loose=0
 groups.forEach((g,k)=>{let html=made[k];if(!html)return;let box=document.createElement('div');box.innerHTML=html;let nodes=[...box.childNodes].filter(n=>n.nodeType===1)
 let i=findSpot(spots,g.anchors,from)
-if(i<0){if(!g.anchors.length)t.prepend(...nodes);else{loose++;last?.isConnected?last.after(...nodes):t.append(...nodes)}}
+if(i<0){if(!g.anchors.length){if(!fillSlots(t.firstElementChild,nodes))t.prepend(...nodes)}else{loose++;last?.isConnected?last.after(...nodes):t.append(...nodes)}}
 else{from=i;let el=spots[i]
-if(el.matches('.badge'))el.parentNode.querySelector(':scope>.body')?.append(...nodes)
+if(el.matches('.badge')){let body=el.parentNode.querySelector(':scope>.body');if(!fillSlots(body?.firstElementChild,nodes))body?.append(...nodes)}
 else{el=el.closest('.cols')||el.closest('table')||el;while(el.parentElement&&el.parentElement!==t&&el.parentElement.closest('ul,ol'))el=el.parentElement;if(el.parentElement?.matches('ul,ol'))el=el.parentElement
-while(el.nextElementSibling?.dataset.imported===String(i))el=el.nextElementSibling;el.after(...nodes)}
+while(el.nextElementSibling?.dataset.imported===String(i))el=el.nextElementSibling;if(!fillSlots(el.nextElementSibling,nodes))el.after(...nodes)}
 nodes.forEach(n=>n.dataset.imported=i)}
 last=nodes.at(-1)})
 t.querySelectorAll('[data-imported]').forEach(n=>delete n.dataset.imported);return loose}
@@ -2555,6 +2564,44 @@ if(r.loose)line('p',r.loose+' group'+(r.loose===1?'':'s')+' couldn’t be matche
 listOf('Not added',r.failed);line('p','Wait for “Saved” at the top before closing the app.','cnote')
 let back=document.createElement('div');back.className='ract';out.append(back)
 btn(back,'Undo all',()=>{let n=0;for(let d of r.done)if(d.p.html===d.after){d.p.html=d.before;touch(d.p);n++}save();if(view==='page'&&cur)openPage(cur);toast('Took the photos back off '+n+' pages')})},'primary')}}
+/* tidy the pages copied from Notion. Layout only: a page is left alone if even one word or number would change */
+const SECTION_AS=Object.fromEntries(Object.keys(colors).map(k=>[k.toLowerCase(),k]))
+/* every letter and number in order. List markers and a stray “/picture” are the only things left out */
+const words=t=>{let c=t.cloneNode(true);for(let p of c.querySelectorAll('p')){if(/^\s*\/picture\s*$/i.test(p.textContent)){p.remove();continue}let f=document.createTreeWalker(p,NodeFilter.SHOW_TEXT).nextNode();if(f)f.textContent=' '+f.textContent.replace(/^\s*(\d{1,2}[.)]|[-•*])\s+/,'')}return c.textContent.replace(/[^\p{L}\p{N}]+/gu,'')}
+const loose=t=>[...t.childNodes].filter(c=>!c.matches?.('ul,ol')).map(c=>c.textContent).join('').trim()
+function boldLead(el){let f=el.firstChild;if(f?.nodeType!==3)return;let m=f.textContent.match(/^\s*([^:.!?]{2,40}:)(?=\s)/);if(!m)return;let b=document.createElement('b');b.textContent=m[1];f.textContent=f.textContent.slice(m[0].length);el.prepend(b)}
+function tidyTree(t){
+for(let h of [...t.querySelectorAll('h2,h3')]){let k=SECTION_AS[h.textContent.trim().replace(/\s*:$/,'').toLowerCase()];if(k&&h.parentElement===t){let n=document.createElement('h2');n.textContent=k;h.replaceWith(n)}}
+for(let p of [...t.querySelectorAll('p')])if(/^\s*\/picture\s*$/i.test(p.textContent)&&!p.querySelector('img'))p.remove()
+/* a sentence broken across two lines */
+for(let p of [...t.querySelectorAll('p')]){while(p.parentNode&&!p.matches('.slot,.cap')){let n=p.nextElementSibling;if(!n?.matches('p:not(.slot,.cap)')||p.querySelector('img,br')||n.querySelector('img'))break
+let a=p.textContent.trimEnd(),b=n.textContent.trimStart();if(a.length<40||!/[\p{Ll}\p{N},]$/u.test(a)||!/^\p{Ll}/u.test(b))break
+p.append(' ',...n.childNodes);n.remove()}}
+/* typed lists become real lists */
+for(let p of [...t.querySelectorAll('p')]){if(!p.parentNode)continue;let kind=/^\s*[-•*]\s+/.test(p.textContent)?'ul':/^\s*1[.)]\s+/.test(p.textContent)?'ol':'';if(!kind)continue
+let re=kind==='ul'?/^\s*[-•*]\s+/:/^\s*\d{1,2}[.)]\s+/,run=[p];while(run.at(-1).nextElementSibling?.matches('p')&&re.test(run.at(-1).nextElementSibling.textContent))run.push(run.at(-1).nextElementSibling)
+if(run.length<2)continue;let list=document.createElement(kind);p.before(list);for(let x of run){let li=document.createElement('li'),f=document.createTreeWalker(x,NodeFilter.SHOW_TEXT).nextNode();if(f)f.textContent=f.textContent.replace(re,'');li.append(...x.childNodes);list.append(li);x.remove()}}
+/* pros and cons belong under their bullet, and the bullets are one list */
+for(let list of [...t.querySelectorAll('ul')]){if(!list.parentNode||list.parentElement.closest('ul,ol'))continue
+for(;;){let n=list.nextElementSibling,li=list.lastElementChild;if(!li)break
+if(n?.matches('p')&&/^\s*(pros?|cons?)\s*:/i.test(n.textContent)){let sub=li.querySelector(':scope>ul');if(!sub){sub=document.createElement('ul');li.append(sub)}let item=document.createElement('li');item.append(...n.childNodes);sub.append(item);n.remove();continue}
+if(n?.matches('ul')&&list.querySelector(':scope>li>ul')){list.append(...n.children);n.remove();continue}
+break}}
+for(let li of t.querySelectorAll('li')){let f=li.firstChild;if(f?.nodeType===3&&(li.querySelector(':scope>ul')||/^\s*(pros?|cons?)\s*:/i.test(loose(li))))boldLead(li)}
+arrange(t)}
+/* what tidying would do to one page: the new html, or nothing */
+function tidyPage(p){if(!p.html)return null;let was=pageBody(p);arrange(was);let now=pageBody(p);arrange(now);tidyTree(now)
+if(words(was)!==words(now))return null;let html=clean(now.innerHTML);return html===clean(was.innerHTML)?null:html}
+function openTidy(){if(!isAdmin())return;dialog('Tidy pages from Notion');modal.classList.add('comp','review')
+let add=(tag,cls,text)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;modal.append(e);return e}
+let plan=db.pages.filter(p=>vis(p)&&canEdit(p)).map(p=>({p,html:tidyPage(p)})).filter(x=>x.html)
+if(!plan.length){add('p','cnote','Every page is already tidy.');return}
+add('p','cnote','Rejoins broken sentences, makes real lists, puts Pros and Cons under their bullet and turns section names into colored sections. No words change.')
+let d=add('details','imp'),sm=document.createElement('summary');sm.textContent=plan.length+' page'+(plan.length===1?'':'s')+' to tidy';d.append(sm)
+for(let x of plan)btn(d,reviewName(x.p),()=>{modal.close();openPage(x.p)},'rname')
+let row=add('div','ract')
+btn(row,'Tidy them',()=>{let done=plan.map(({p,html})=>{let before=p.html;p.html=html;touch(p);return {p,before,after:html}});save();if(view==='page'&&cur)openPage(cur);else{modal.close();renderHome()}
+toast('Tidied '+done.length+' page'+(done.length===1?'':'s'),'Undo',()=>{for(let x of done)if(x.p.html===x.after){x.p.html=x.before;touch(x.p)}save();if(view==='page'&&cur)openPage(cur)})},'primary')}
 /* full-screen photo, with its neighbours */
 function viewPhoto(img){let all=[...img.closest('#edit,.scontent,.shots')?.querySelectorAll('img')||[img]],n=all.indexOf(img)
 let d=document.createElement('dialog');d.id='viewer';d.setAttribute('aria-label','Photo');let pic=document.createElement('img'),x=document.createElement('button');x.className='vx';x.innerHTML=ic('x',20,2);x.setAttribute('aria-label','Close');d.append(pic,x)

@@ -322,3 +322,8 @@ console.log('Review, two-sided split, readiness')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/async function readZip\(blob\)/.test(html)&&/function parseNotion\(md\)/.test(html)&&/async function planImport\(file\)/.test(html)&&/deflate-raw/.test(html)&&/const worthPrinting=/.test(html))
 console.log('Notion importer')}
+
+// Tidying imported pages keeps every word; photo lines are cards that the import replaces
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function tidyPage\(p\)/.test(html)&&/words\(was\)!==words\(now\)/.test(html)&&/const isSlot=/.test(html)&&/function fillSlots\(first,nodes\)/.test(html))
+console.log('Tidy imported pages')}

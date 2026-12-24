@@ -2,6 +2,24 @@
 
 Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Home dashboard, a block editor with notebook sections (Problem, Build, Brainstorm, Solution, Test, Reflection, Program), code blocks, tables, member assignments, page comments, team to-dos, search and Letter-size PDF export. Serve index.html over HTTPS or run `python3 -m http.server` locally. Test with `node test.cjs` (Node 22.13+ also unit-checks the invite function's input and CORS rules).
 
+## Review (desktop or phone, Archer)
+
+Home shows how many entries are waiting. Mark each one **Reviewed**, or **Send back** with a note; the teammate sees it on their Home and on the page, and it returns to your list once they edit it. The same list is in the workspace menu.
+
+In split view, click the text on either side to edit it there. The competition check also lists unfinished entries.
+
+## Tidy pages from Notion (Archer)
+
+Workspace menu → **Tidy pages from Notion**: rejoins broken sentences, makes real lists, puts Pros and Cons under their bullet. No words change, and there is an Undo. Lines like “[Photo: …]” show as photo cards until the import replaces them.
+
+## Photos from Notion (Archer)
+
+Workspace menu → **Copy photos from Notion**. Export the Notion notebook as Markdown & CSV with subpages and files, pick the zip, check the list, press **Add them**. Pictures and code files go back after the same sentences. Pages that already have photos are skipped, and **Undo all** takes them off again.
+
+## Camera
+
+The camera button takes the photo first. It lands at the bottom of the page you are on, or today's page, or the last page you opened. Then you can keep it there or send it to another task or page (there's a search box for any page). On desktop, drag it wherever you want.
+
 ## Using it
 
 - Top bar: Home, Search (⌘K / Ctrl K), one tab per open page (open tabs are remembered on this device), + for a new page, and New practice. Click the R mark for My work, Team assignments, Trash, Settings & backup, and sign-in.
@@ -49,7 +67,7 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 ## Writing in pages (blocks)
 
 - Every line is a block. Type **/** for the block menu, or use shortcuts at the start of a line followed by a space: `#` Goal, `##` Subheading, `-` bullet, `1.` numbered list, `[]` to-do, `>` quote. Every option turns the line you are on into that block, in place.
-- **Enter** after a Goal, Subheading or quote starts a normal line. Enter on a to-do makes the next to-do; Enter on an empty one ends the checklist. Enter on an empty last line inside a section leaves the section. Click below the last block to keep writing.
+- **Enter** after a Goal, Subheading or quote starts a normal line. Enter on a to-do makes the next to-do; Enter on an empty one ends the checklist. Inside a section, one blank line stays in the section; Enter on a second blank line leaves it. Bullets and to-dos work inside sections, and **Tab** pulls a list that is just below a section into it. Click below the last block to keep writing.
 - **Backspace** at the start of a heading, quote, to-do or bullet turns it back into text. **Tab / Shift+Tab** indent list items.
 - **Select and delete:** press Esc (or click ⋮⋮), then Backspace or Delete. Undo stays for 8 seconds.
 - **Side by side:** / then 2 columns or 3 columns, ⋮⋮ → Side by side with next block, or drag a block by ⋮⋮ onto the left or right edge of another block. Up to four columns; columns stack on phones and print side by side. Photos added together are placed side by side automatically.
@@ -62,12 +80,38 @@ Ridge Paper is a static engineering notebook for Team Ridge: tabbed pages, a Hom
 
 ## Home and phone
 
-- **Today's page** on Home: take a photo, add photos, sketch, or open the page. Type a note, or tap the mic on the iPhone keyboard and talk, pick a section and tap **Add note**.
+- **Today's page** on Home: set goals, take a photo, add photos, sketch, or open the page and write there.
 - While writing on a phone, a toolbar above the keyboard adds blocks, photos, sketches and to-dos, and moves or deletes blocks.
 
 ## Design board
 
 **Sketch** (Home, the page menu, the **/** menu or the toolbar) opens a board where 1 square is 0.5 in. Lines show length and angle; boxes and circles show size. The sketch is saved in the page as a picture; tap it to edit it again.
+
+## Moving blocks
+
+- **Computer:** drag the six dots beside a block. A blue line shows where it lands and names the section. Drop near a block's left or right edge to put them side by side.
+- **Phone:** tap the list button on a page (or hold a block while not typing) for big rows with drag handles and a "…" menu.
+- Dragging a task heading moves everything under it. **Move to…** does the same without dragging. **Undo** or **Ctrl/Cmd+Z** reverses a move.
+
+## Keyboard (computer)
+
+Press **?** (or **Ctrl/Cmd+/** while typing) for the full list.
+
+- **g h** Home, **g n** Notebook, **t** today's page, **/** search, **1–9** tabs, **x** close tab, **[ ]** previous and next page.
+- **n** new, **e** start writing, and on Home **o** goal, **j** job.
+- **Alt+↑/↓** moves a block or a whole task. **Alt+Shift+M** Move to…, **Alt+Shift+A** Move list, **Ctrl/Cmd+D** duplicate.
+- **Alt+Shift+B P S T R D C** adds Build, Problem, Solution, Test, Reflection, Design or Program. **Alt+Shift+1 2 0** makes a goal, subheading or plain text.
+
+## Split view and shortcuts (computer)
+
+- **Split view:** the split button on a page, **Ctrl/Cmd+\**, or **Shift-click** (or right-click) a tab. Edit on the left, read another open tab on the right; **Edit** swaps the sides.
+- **[** and **]** go to the previous and next page.
+
+## Goals and photos
+
+- **Tasks** on Home: name today's task, then use its **camera** or **+** button (Build, Problem, Solution, Test, Reflection, Design, Program). Tap the circle when it's done.
+- On a page, a new line starting **Problem,** or **Test:** files itself under that subtask when you press Enter or close the keyboard. Undo puts it back.
+- Tap a photo to view it full screen, add a caption or delete it.
 
 ## Data
 

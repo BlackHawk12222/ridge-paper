@@ -134,7 +134,7 @@ assert(/id=newbtn/.test(html)&&/id=me/.test(html)&&/function newMenu\(/.test(src
 // R menu is grouped so people can find things
 for(const g of ["group:'Notebook'","group:'Team'","group:'You'"])assert(src.includes(g),g)
 // Home: one main action, Mine/Team jobs switch, readiness card
-assert(/id=\\?["']?jobsbox|'jobsbox'|id=jobsbox/.test(src)&&/data-jt/.test(src)&&/readybox/.test(src)&&/function todayBox\(/.test(src))
+assert(/id=\\?["']?jobsbox|'jobsbox'|id=jobsbox/.test(src)&&/data-jt/.test(src)&&!/id=readybox|id=recentbox/.test(src)&&/function todayBox\(/.test(src))
 // pages: empty properties tuck away, quick Add section row
 assert(/function renderAddSec\(/.test(src)&&/MAIN_SECS=\['Problem','Design','Build','Test','Reflection'\]/.test(src)&&/function propsTail\(/.test(src))
 // motion is skipped for people who ask for less of it
@@ -154,11 +154,10 @@ assert(/Math.min\(bar\?380:640,/.test(src)&&/dialog\('Settings & backup'\)/.test
 console.log('Phase 5 consistency: one back button, icon Home tab, clean dialogs, full menus')
 }
 
-// Practice-day refinements: one New section chip in the photo sheet, "Add" on empty properties, tidy page tabs
+// Practice-day refinements: "Add" on empty properties, tidy page tabs
 {
-assert(/if\(secs\.length&&where\.i>=0\)\{let m=btn\(chips,'',\(\)=>\{m\.remove\(\);addNew\(\);mark\(\)\},'add'\)/.test(src)&&/\['Problem','Design','Build','Test','Solution'\]/.test(src))
 assert(/v\.textContent=canEdit\(p\)\?'Add':'—'/.test(src)&&!/'Empty'/.test(src))
-console.log('Practice refinements: simpler photo sheet, clear empty properties')
+console.log('Practice refinements: clear empty properties')
 }
 
 // Goals and subheadings change the line you are on, in place; nothing is pushed down
@@ -183,7 +182,7 @@ console.log('Blocks: shortcuts, Enter/Backspace, select + delete, columns')
 // Section covers: art replaces each section's first page in print
 {
 const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
-assert(/const COVERS=\{build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement'/.test(src)&&/if\(opt\.cover\)root\.append\(artPage\('ridge'/.test(src)&&/if\(coverOf\(p\)\)\{root\.append\(artPage\(coverOf\(p\),p\.name\)\);continue\}/.test(src))
+assert(/const COVERS=\{intro:'intro',overview:'overview',tournaments:'tournaments',build:'build',experts:'experts',ideation:'ideation',innovate:'innovate',program:'program',refinement:'refinement'/.test(src)&&/if\(opt\.cover\)root\.append\(artPage\('ridge'/.test(src)&&/if\(coverOf\(p\)\)\{root\.append\(artPage\(coverOf\(p\),p\.name\)\);continue\}/.test(src))
 assert(/#print \.pp\.art img\{[^}]*max-height:none\}/.test(html)&&/i\.decode\(\)\.catch/.test(src))
 for(const f of ['ridge','build','experts','ideation','innovate','program','refinement'])assert(fs.existsSync(require('path').join(__dirname,'covers',f+'.png')),f)
 assert(/@page\{size:letter;margin:0\}/.test(html)&&!/@supports \(page:/.test(html)&&!/margin:\.6in \.8in \.55in/.test(html)&&/function framePage\(sec\)/.test(src)&&/forEach\(framePage\)/.test(src)&&/table\.ppframe>thead \.pgsp\{height:\.6in\}/.test(html)&&/object-fit:cover/.test(html))
@@ -256,7 +255,75 @@ assert(/<div id=kbar /.test(html)&&/body\.typing #kbar\{display:flex/.test(html)
 assert(/function openSketch\(/.test(html)&&/'data-photo','data-sketch'/.test(html)&&/\['Sketch',\(\)=>sketchHere\(\)/.test(html))
 console.log('Phone toolbar and design board')}
 
-// Home: today card with photo, sketch, open page and a talk-or-type note
+// Home: today card with photo, sketch, open page and no quick note box
 {const html=require('node:fs').readFileSync('index.html','utf8')
-assert(/<textarea id=say /.test(html)&&/function todayNote\(\)/.test(html)&&/function todayPhotos\(camera\)/.test(html)&&/tile\('cam','camera','Take photo'\)/.test(html)&&/document\.activeElement\?\.id==='say'/.test(html))
+assert(!/id=say\b|class=talk|data-act=say/.test(html)&&/function todayPhotos\(camera\)/.test(html)&&/tile\('cam','camera','Take photo'\)/.test(html)&&/document\.activeElement\?\.id==='goalin'/.test(html))
 console.log('Home: today card')}
+
+// Sections keep bullets: one blank line stays inside, Tab pulls a stray list in
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/n\.previousElementSibling\.remove\(\);n\.closest\('\.bracket'\)\.after\(n\)/.test(html)&&/n\.parentNode\.previousElementSibling\?\.matches\('\.bracket'\)/.test(html))
+console.log('Sections: bullets stay inside')}
+
+// Goals, split view on tabs, photo viewer, previous/next, readable colors
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function addGoal\(\)/.test(html)&&/function tickGoal\(/.test(html)&&/function renderSplit\(\)/.test(html)&&/function viewPhoto\(/.test(html)&&/function stepPage\(/.test(html)&&/--ink3: #74747a;/.test(html)&&/:is\(#edit,\.scontent\) \.bracket>\.badge/.test(html))
+console.log('Goals, split view, photo viewer')}
+
+// Moving blocks: pointer engine for mouse and touch, whole tasks, Move list, undo
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function slotsFor\(nodes,rect\)/.test(html)&&/function unitOf\(n\)/.test(html)&&/function moveToMenu\(/.test(html)&&/function renderArrange\(\)/.test(html)&&/function undoMove\(\)/.test(html)&&/\.agrip\{[^}]*touch-action:none/.test(html)&&!/dragstart|draggable=true id=grip/.test(html))
+console.log('Moving blocks: mouse, touch, tasks, Move list, undo')}
+
+// Keyboard: navigation, moving blocks, adding sections, help
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function stepSlot\(n,up\)/.test(html)&&/function showKeys\(\)/.test(html)&&/SUBKEYS=\{KeyB:'Build'/.test(html)&&/e\.altKey&&!mod&&arrow\)\{eat\(\);keyMove/.test(html)&&/id=keysb/.test(html))
+console.log('Keyboard: shortcuts and help')}
+
+// The block-moving code must not reuse a function name (a second one silently replaces the first)
+{const html=require('node:fs').readFileSync('index.html','utf8')
+let a=html.indexOf('/* moving blocks: one pointer engine'),b=html.indexOf('/* goals for today',a),rest=html.slice(0,a)+html.slice(b)
+let names=[...html.slice(a,b).matchAll(/^function (\w+)\(/gm)].map(m=>m[1])
+assert.deepEqual(names.filter(n=>new RegExp('function '+n+'\\(').test(rest)),[])
+console.log('Moving blocks: no clashing function names')}
+
+// Grid Notebook, black and white glass, countdown, typing tools on top, one-sheet covers
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function tilePreview\(d,q,top\)/.test(html)&&/class=evcard data-act=comp/.test(html)&&/backdrop-filter:var\(--frost\)/.test(html)&&/body\.typing #kbar\{top:var\(--vvtop,0px\);bottom:auto/.test(html)&&/html\.webkit #print \.pp\.art\{height:9\.2in/.test(html))
+console.log('Grid, glass, countdown, typing tools, covers')}
+
+// Tasks and subtasks: per-task camera and write, spoken labels file themselves, new tasks don't split old ones
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function ensureSub\(root,i,kind\)/.test(html)&&/function writeUnder\(i,kind\)/.test(html)&&/function fileLine\(p,move\)/.test(html)&&/p\.html='<h1><br><\/h1><p><br><\/p>';touch\(p\)/.test(html)&&!/hs\.at\(-1\)\.after\(h\)/.test(html))
+console.log('Tasks and subtasks')}
+
+// Every notebook section has its own cover, in color
+{const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
+for(const n of ['build','experts','ideation','innovate','program','refinement','intro','overview','tournaments','ridge'])assert(fs.existsSync('covers/'+n+'.png'),n)
+assert(/intro:'intro',overview:'overview',tournaments:'tournaments'/.test(html)&&!/grayscale\(1\)/.test(html))
+console.log('Section covers')}
+
+// Camera first, at the bottom of the page you're on, then offer to move it
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function camTarget\(\)/.test(html)&&/function placeAtEnd\(p,html,task\)/.test(html)&&/function whereTo\(at,html,what\)/.test(html)&&/placeholder='Search for a page'/.test(html)&&/if\(k==='snap'\)shootInto\(null\)/.test(html)&&!/function snap\(pre\)/.test(html))
+console.log('Camera placement')}
+
+// Phone home: today's tasks first, photos counted, task camera offers a destination
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function taskSummary\(list\)/.test(html)&&/placeAtEnd\(p,html,i\);at\.after=p\.html;flushPhotos\(\);whereTo\(/.test(html)&&/phone home: today's tasks come first/.test(html))
+console.log('Phone home')}
+
+// Desktop review, editing both sides of split view, readiness
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function openReview\(\)/.test(html)&&/function setReview\(p,back,note=''\)/.test(html)&&/seen:stamp\(p\)/.test(html)&&/tabs\.flip=!tabs\.flip/.test(html)&&/are unfinished/.test(html))
+console.log('Review, two-sided split, readiness')}
+
+// Notion photo and code importer, blank pages left out of the PDF
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/async function readZip\(blob\)/.test(html)&&/function parseNotion\(md\)/.test(html)&&/async function planImport\(file\)/.test(html)&&/deflate-raw/.test(html)&&/const worthPrinting=/.test(html))
+console.log('Notion importer')}
+
+// Tidying imported pages keeps every word; photo lines are cards that the import replaces
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function tidyPage\(p\)/.test(html)&&/words\(was\)!==words\(now\)/.test(html)&&/const isSlot=/.test(html)&&/function fillSlots\(first,nodes\)/.test(html))
+console.log('Tidy imported pages')}

@@ -6,23 +6,27 @@ body, .rp-light {
   color-scheme: light;
   /* surfaces and text */
   --bg: #ffffff;
-  --soft: #f7f7f5;
+  --soft: #f5f5f7;
   --hover: #f1f1ef;
   --pop: #ffffff;
-  --line: #e9e9e7;
+  --line: #e8e8ea;
   --line-strong: var(--ink3);
-  --ink: #37352f;
-  --ink2: #6b6a66;
-  --ink3: #8b8a85;
+  --ink: #111111;
+  --ink2: #55555a;
+  --ink3: #74747a;
+  --glass: rgba(255,255,255,0.62);
+  --glass-hi: rgba(0,0,0,0.06);
+  --glass-line: rgba(255,255,255,0.8);
+  --edge: rgba(0,0,0,0.09);
   /* accent */
-  --accent: #1a71c7;
-  --accent-soft: #eef5fc;
-  --accent-bg: #1a71c7;
+  --accent: #111111;
+  --accent-soft: #ececef;
+  --accent-bg: #111111;
   --on-accent: #ffffff;
-  --accent-bg-hover: #155ea6;
+  --accent-bg-hover: #333338;
   --focus: var(--accent);
   /* states */
-  --red: #da2323;
+  --red: #d32f2f;
   --danger-soft: #fef4f4;
   --success: #0f7b6c;
   --success-soft: #ecf6f3;
@@ -30,16 +34,16 @@ body, .rp-light {
   --warning-soft: #fbf3db;
   --on-label: #ffffff;
   /* section labels (screen) */
-  --s-problem: #da2323;
+  --s-problem: #d32f2f;
   --s-build: #0b6e99;
   --s-brainstorm: #64473a;
   --s-solution: #ad1a72;
-  --s-test: #ab5b0a;
-  --s-reflection: #71706d;
+  --s-test: #a95a08;
+  --s-reflection: #6f6e6a;
   --s-program: #0f7b6c;
   --s-cad: #6940a5;
-  --s-research: #8f6809;
-  --s-design: #4e7a12;
+  --s-research: #8c6606;
+  --s-design: #4b7513;
   --s-prototyping: #0b6e99;
   --s-drive: #706f6c;
   --s-strategy: #6940a5;
@@ -67,6 +71,7 @@ body, .rp-light {
   --hero-btn-ink: #16324d;
   --hero-ghost-bg: rgba(9,21,38,0.35);
   /* shadows */
+  --float: 0 8px 30px rgba(0,0,0,0.1);
   --sh-1: 0 1px 2px rgba(15,15,15,0.08);
   --sh-2: 0 0 0 1px rgba(15,15,15,0.05), 0 4px 8px rgba(15,15,15,0.08), 0 12px 32px rgba(15,15,15,0.16);
   /* print (theme-independent) */
@@ -101,6 +106,8 @@ body, .rp-light {
   --r-sm: 6px;
   --r-md: 8px;
   --r-lg: 12px;
+  --r-xl: 18px;
+  --r-2xl: 24px;
   --r-pill: 999px;
   /* type */
   --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -118,6 +125,7 @@ body, .rp-light {
   --w-semibold: 600;
   --w-bold: 700;
   /* controls */
+  --frost: blur(22px) saturate(180%);
   --c-sm: 28px;
   --c-md: 32px;
   --c-lg: 40px;
@@ -135,21 +143,25 @@ body, .rp-light {
 body.dark, .rp-dark {
   color-scheme: dark;
   /* surfaces and text */
-  --bg: #191919;
-  --soft: #202020;
+  --bg: #0b0b0c;
+  --soft: #19191b;
   --hover: rgba(255,255,255,0.055);
   --pop: #252525;
-  --line: rgba(255,255,255,0.09);
+  --line: #29292c;
   --line-strong: var(--ink3);
-  --ink: rgba(255,255,255,0.86);
-  --ink2: rgba(255,255,255,0.5);
-  --ink3: rgba(255,255,255,0.4);
+  --ink: #f5f5f7;
+  --ink2: #b0b0b6;
+  --ink3: #8a8a90;
+  --glass: rgba(38,38,41,0.6);
+  --glass-hi: rgba(255,255,255,0.1);
+  --glass-line: rgba(255,255,255,0.12);
+  --edge: rgba(0,0,0,0.6);
   /* accent */
-  --accent: #3c91e5;
-  --accent-soft: #1b2733;
-  --accent-bg: #1a71c7;
-  --on-accent: #ffffff;
-  --accent-bg-hover: #155ea6;
+  --accent: #f5f5f7;
+  --accent-soft: #2a2a2e;
+  --accent-bg: #f5f5f7;
+  --on-accent: #0b0b0c;
+  --accent-bg-hover: #d8d8dd;
   --focus: var(--accent);
   /* states */
   --red: #ff7369;
@@ -197,8 +209,13 @@ body.dark, .rp-dark {
   --hero-btn-ink: #0d1a2b;
   --hero-ghost-bg: rgba(9,21,38,0.5);
   /* shadows */
+  --float: 0 8px 30px rgba(0,0,0,0.5);
   --sh-1: 0 1px 2px rgba(0,0,0,0.4);
   --sh-2: 0 0 0 1px rgba(255,255,255,0.08), 0 4px 8px rgba(0,0,0,0.3), 0 12px 32px rgba(0,0,0,0.45);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body, .rp-light, .rp-dark { --glass: var(--bg); --frost: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

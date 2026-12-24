@@ -4,17 +4,17 @@ Handoff for the coding agent. Files: `design/tokens.css` (tokens), `design/syste
 
 ## Summary
 
-**What changed and why.** The look stays Notion-like and warm, but every value now comes from one token set: 5 radii instead of 11, 8 type sizes instead of 22, 3 motion durations instead of 15, and no raw colours outside `tokens.css`. Each job has one pattern (one back button, one row, one dialog/sheet, one primary button). Contrast now passes AA in both themes with the same hues. Phones get 44px targets, a blue camera button in the bottom bar and sheets for every overlay.
+**What changed and why.** The look is the black-and-white glass design, and every value comes from one token set: 7 radii instead of 11, 8 type sizes instead of 22, 3 motion durations instead of 15, and no raw colours outside `tokens.css`. Each job has one pattern (one back button, one row, one dialog/sheet, one primary button). Contrast now passes AA in both themes with the same label hues. Phones get 44px targets, an ink camera button in the bottom bar and sheets for every overlay.
 
 **Top 10 changes by impact**
 
 1. Tokens replaced with `design/tokens.css`: AA contrast for secondary text, icons, the accent and four label colours (must).
-2. One blue back button everywhere; grey breadcrumbs removed (must).
-3. One primary per screen, in blue; + New becomes secondary (must).
+2. One back button everywhere; grey breadcrumbs removed (must).
+3. One primary per screen, in ink; + New becomes secondary (must).
 4. 44px tap targets and no hover-only controls on phones (must).
 5. Times and counts move from `ink3` to `ink2` so they can be read (must).
 6. Dialog titles match the menu item that opens them; one name per thing (must).
-7. Sync dot readable without colour: shape + word; saving is blue, not amber (must).
+7. Sync dot readable without colour: shape + word; saving pulses in the accent, not amber (must).
 8. One list row for every list (Home, Search, Team, Competition check) (should).
 9. Radii, type sizes and motion snapped to the scales (should).
 10. Event ready counts what is done ("21 of 54 entries ready") (should).
@@ -23,10 +23,10 @@ Handoff for the coding agent. Files: `design/tokens.css` (tokens), `design/syste
 
 Use X for Y, never Z. These are the rules the app follows everywhere.
 
-- **Back navigation** is always the blue `rp-back` button with the parent's name ("‹ Practices"). Never a grey path, slashes, "›" chains or text arrows.
+- **Back navigation** is always the `rp-back` button with the parent's name ("‹ Practices"). Never a grey path, slashes, "›" chains or text arrows.
 - **Top-level navigation** is the top bar on desktop (R menu, Home icon, Notebook, Search, page tabs) and the bottom bar on phones (Home, Notebook, camera, Jobs, Search). Never a sidebar, never both bars on one device.
 - **Home tab** is always icon-only with `aria-label="Home"`. **Notebook** and **Search** always show their labels. Page tabs always show icon, title and ×.
-- **The main action** is one `rp-btn--primary` on the right of a footer or toolbar, or the white `rp-btn--hero` on the ridge art. Never two primaries, never a primary inside a card.
+- **The main action** is one `rp-btn--primary` on the right of a footer or toolbar, or `rp-btn--hero` on Home. Never two primaries, never a primary inside a card.
 - **Creating things** goes through **+ New** (Today's practice, Add photo, Blank page, templates). Never a second create button elsewhere in the top bar.
 - **Photos** start from the camera (phone bottom bar), Add photo (hero), Photo (page header) or + New, and always open the same Add photo flow: page, section, caption. Never a different photo picker per place.
 - **Overlays** are `rp-dialog` centred on desktop and `rp-sheet` from the bottom on phones (≤760px). A dialog's title is exactly the label of the menu item that opened it. Never a full-page settings screen.
@@ -152,7 +152,7 @@ The desktop top bar is the one row of global navigation: R menu, Home, Notebook,
 - **Tabs** (`rp-tab`): height `c-md`, padding 0 10px, radius `r-md`, `t-base` 14/500, `ink2`; hover and current: `hover` fill, `ink`. Home is always icon-only (`home`, aria-label "Home"). Notebook and Search always show their label. Search shows the shortcut in an `rp-kbd` ("Ctrl K", "⌘K" on Mac).
 - **Page tabs**: page icon, title (ellipsis at 200px), a lock icon if locked, and a close × (20px box) that is always visible. A 1px `rp-tabsep` separates fixed tabs from page tabs.
 - **Sync dot**: shape and colour together, plus a word when it is not synced. Synced: `success` dot, no word (title "All changes saved"). Saving: `accent` dot pulsing, "Saving…". Offline: hollow `ink3` ring, "Offline". Problem: `red` diamond, "Not saved" in red; click opens the reason.
-- **+ New** is a secondary button (the page's own main action is the only blue one). **Avatar** 28px opens Account.
+- **+ New** is a secondary button (the page's own main action is the only filled one). **Avatar** 28px opens Account.
 
 ### PhoneBars
 
@@ -215,7 +215,7 @@ A notebook section card opens one top-level section or folder on the Notebook sc
 - Grid 40px icon box · title/subtitle · chevron. Padding `sp-4`, border `line`, radius `r-lg`.
 - Icon box: 40px, `soft` fill, `accent` icon 20px, radius `r-md`.
 - Title `t-md` 16/600 one line with ellipsis; subtitle `t-sm` `ink2`: "2 pages" (never "2 pages →").
-- Chevron `right` in `ink3` at the end. The card's ⋯ shows on hover or keyboard focus with a mouse and always on touch; right-click opens the same menu. On touch, a long-press lifts the card to drag it to another section.
+- A section is a grid tile: a preview of its pages, the title, then the page count. ⋯ is always on the tile and right-click opens the same menu; on touch, a long-press lifts the tile to drag it.
 - Hover: border `accent` and `sh-1`.
 - Locked: a `rp-lock` badge ("Locked") before the count; the icon turns `ink2`.
 - Desktop: grid, min 260px columns, gap 12. Phone: one column list, same card.
@@ -241,10 +241,10 @@ An empty state says what would be here and, if there is one, the next step.
 
 ### Hero
 
-The hero is the top of Home: the ridge art, a greeting, the next event and the screen's one main action.
+The hero is the top of Home: flat on the page, a greeting, the next event and the screen's one main action.
 
 - Radius `r-lg`, border `line`, min height 232; text `hero-ink`. The art (`[data-art]`, drawn by `RidgePaper.ridge()`) uses the `art-*` tokens: day sky with sun in light, night sky with moon and stars in dark.
-- Date `t-sm` 500; welcome `hero-title` (40px, 28px on phones). Chips (`rp-evchip`, `hero-chip-bg`): next event "UND Signature Event · Jan 15–16 · 27 days"; for Archer only, "Invite your team" until everyone has joined; a blue "2 new messages" chip (`rp-evchip--new`) when there are unread messages.
+- Date `t-sm` 500; welcome `hero-title` (40px, 28px on phones). Chips (`rp-evchip`, `hero-chip-bg`): next event "UND Signature Event · Jan 15–16 · 27 days"; for Archer only, "Invite your team" until everyone has joined; an ink "2 new messages" chip (`rp-evchip--new`) when there are unread messages.
 - Actions: **Start today’s practice** (or **Continue today’s practice**) as `rp-btn--hero` (white pill, the main action) and **Add photo** as `rp-btn--heroghost`. Both 40px pills (44 on phones, full width, side by side).
 - "Pick up where you left off: <page>" link chip under the actions; hidden when there is no recent page.
 
@@ -365,7 +365,7 @@ The event chip shows the next competition and opens Competition check.
 
 - On the ridge art: `hero-chip-bg` / `hero-chip-ink`, height 28, `r-pill`, `t-sm` 500, event name 600, `flag` icon. Format: "<Event> · Jan 15–16 · 27 days" ("Tomorrow", "Today" when close).
 - Off the art (Competition check header): `rp-evchip--plain` (`soft` / `ink2`).
-- New messages: `rp-evchip--new` (`accent-bg`, white, 600) — the one blue thing on the hero, so it is seen.
+- New messages: `rp-evchip--new` (`accent-bg`, white, 600) — the one filled thing on the hero, so it is seen.
 
 ### LockBadge
 
@@ -407,7 +407,7 @@ Home cards no longer stagger in. Nothing moves on its own except the saving dot.
 
 ## Visual foundations
 
-**Colour.** Surfaces: `bg` (page), `soft` (quiet fills: back button, inputs, banners), `hover` (hover and current), `pop` (menus, dialogs). Hairlines `line`; control edges `line-strong`. Text: `ink` main, `ink2` secondary (always ≥4.5:1), `ink3` for icons, placeholders and disabled only (≥3:1, never body text). The one blue: `accent` for text, links and focus; `accent-bg` + `on-accent` for the primary fill; `accent-soft` for selected and hover tints. States: `red` / `danger-soft`, `success` / `success-soft`, `warning` / `warning-soft`. Every text pair is checked in both themes (see Contrast).
+**Colour.** Surfaces: `bg` (page), `soft` (quiet fills: back button, inputs, banners), `hover` (hover and current), `pop` (menus, dialogs). Hairlines `line`; control edges `line-strong`. Text: `ink` main, `ink2` secondary (always ≥4.5:1), `ink3` for icons, placeholders and disabled only (≥3:1, never body text). The accent is ink (`#111`, `#f5f5f7` in dark): `accent` for links and focus; `accent-bg` + `on-accent` for the primary fill and the camera; `accent-soft` for selected and hover tints. States: `red` / `danger-soft`, `success` / `success-soft`, `warning` / `warning-soft`. Every text pair is checked in both themes (see Contrast).
 
 **Section labels.** `s-problem`, `s-build`, `s-brainstorm`, `s-solution`, `s-test`, `s-reflection`, `s-program`, `s-cad`, `s-research` are filled pills with `on-label` text; `s-prototyping`, `s-drive`, `s-strategy` are outlined. Print uses `p-<label>`, today's printout colours, on `p-paper`.
 
@@ -415,19 +415,19 @@ Home cards no longer stagger in. Nothing moves on its own except the saving dot.
 
 **Spacing.** 4px steps: `sp-1` 4 · `sp-2` 8 · `sp-3` 12 · `sp-4` 16 · `sp-5` 20 · `sp-6` 24 · `sp-8` 32 · `sp-10` 40. Card and dialog padding `sp-4`/`sp-6`; gaps between cards `sp-4`; view padding `sp-10` on desktop, `sp-3` on phones.
 
-**Radii.** `r-xs` 4 (checkbox, code), `r-sm` 6 (menu rows, small chips), `r-md` 8 (buttons, inputs, tabs, rows, menus), `r-lg` 12 (cards, hero, dialogs, sheets), `r-pill` (pills, chips, avatars). No other radius.
+**Radii.** `r-xs` 4 (checkbox, code), `r-sm` 6 (menu rows, small chips), `r-md` 8 (buttons, inputs, tabs, rows), `r-lg` 12 (small panels), `r-xl` 18 (menus, task rows, action tiles), `r-2xl` 24 (Home cards, notebook tiles, dialogs, sheets), `r-pill` (pills, chips, bottom bar, toast).
 
 **Controls.** Heights `c-sm` 28, `c-md` 32 (default), `c-lg` 40 (dialog footers, sign-in), `c-tap` 44 (minimum on touch).
 
-**Borders and shadows.** Cards and rows use a 1px `line` border, no shadow. Only floating things get shadows: `sh-1` for the segmented thumb and hovered section cards, `sh-2` for menus, dialogs, sheets and toasts.
+**Borders, shadows and glass.** Home cards are `soft` fills with no border. Rows divide with a 1px `line`. What floats (top bar, menus, dialogs, sheets, toast, bottom bar) is `glass` with `frost`, a `glass-line` edge and the `float` shadow; with reduced transparency it turns solid.
 
 **Focus.** Every focusable element shows a 2px solid `focus` ring with a 2px offset on `:focus-visible` (inset in menus). It passes 3:1 on `bg`, `soft` and `pop` in both themes.
 
-**Imagery.** The only illustration is the ridge art: layered mountain bands (`art-band-1` … `art-band-6`) under a day sky with a sun (light) or a night sky with moon and stars (dark), drawn by `RidgePaper.ridge()`. It appears on the Home hero and behind the sign-in card, nowhere else. Robot photos sit in pages at full width (max 420px tall, `r-xs`), caption below in `ink2` `t-sm`.
+**Imagery.** The only illustration is the ridge art: layered mountain bands (`art-band-1` … `art-band-6`) under a day sky with a sun (light) or a night sky with moon and stars (dark), drawn by `RidgePaper.ridge()`. It appears behind the sign-in card and on printed covers, nowhere else; Home is flat. Robot photos sit in pages at full width (max 420px tall, `r-xs`), caption below in `ink2` `t-sm`.
 
 **Motion.** `dur-fast` 150ms for hover, press and menu open; `dur` 200ms for dialogs, views and toasts; `dur-slow` 250ms for sheets, job fold-away and the ring; easing `ease` (cubic-bezier(.2,.8,.2,1)). Under `prefers-reduced-motion: reduce` every animation and transition is off and the saving dot stops pulsing.
 
-**Layout.** Desktop: 48px top bar; Home is a hero across the top and cards in a grid (two flexible columns and one 320px column); pages are a 760px reading column. Phone (≤760px): 52px top bar, bottom bar, one column, sheets for every overlay.
+**Layout.** Desktop: 48px top bar; Home is a greeting with the event card beside today’s tasks, then messages and jobs; pages are a 760px reading column. Phone (≤760px): 52px top bar, bottom bar, one column, sheets for every overlay.
 
 ## Iconography
 
@@ -443,64 +443,64 @@ Every text and mark pair the components use, measured with the WCAG 2 formula (s
 
 | Use | Pair | Needs | Light | Dark | |
 |---|---|---|---|---|---|
-| Body text | `ink` on `bg` | 4.5:1 | 12.26 | 13.17 | pass |
-| Text on soft | `ink` on `soft` | 4.5:1 | 11.43 | 12.32 | pass |
-| Text on hover row | `ink` on `hover` | 4.5:1 | 10.84 | 11.53 | pass |
-| Text in menus, dialogs | `ink` on `pop` | 4.5:1 | 12.26 | 11.66 | pass |
-| Secondary text | `ink2` on `bg` | 4.5:1 | 5.41 | 5.23 | pass |
-| Secondary text on soft | `ink2` on `soft` | 4.5:1 | 5.05 | 5.07 | pass |
-| Secondary text on hover | `ink2` on `hover` | 4.5:1 | 4.79 | 4.89 | pass |
-| Descriptions in menus | `ink2` on `pop` | 4.5:1 | 5.41 | 4.93 | pass |
-| Icons, placeholders | `ink3` on `bg` | 3:1 | 3.46 | 3.82 | pass |
-| Icons on soft | `ink3` on `soft` | 3:1 | 3.22 | 3.75 | pass |
-| Icons in menus | `ink3` on `pop` | 3:1 | 3.46 | 3.68 | pass |
-| Links | `accent` on `bg` | 4.5:1 | 4.96 | 5.34 | pass |
-| Back button text | `accent` on `soft` | 4.5:1 | 4.63 | 4.95 | pass |
-| Back button hover, selected chip | `accent` on `accent-soft` | 4.5:1 | 4.52 | 4.60 | pass |
-| Links in dialogs | `accent` on `pop` | 4.5:1 | 4.96 | 4.65 | pass |
-| Primary button | `on-accent` on `accent-bg` | 4.5:1 | 4.96 | 4.96 | pass |
-| Focus ring | `focus` on `bg` | 3:1 | 4.96 | 5.34 | pass |
-| Focus ring on soft | `focus` on `soft` | 3:1 | 4.63 | 4.95 | pass |
-| Focus ring in dialogs | `focus` on `pop` | 3:1 | 4.96 | 4.65 | pass |
-| Error text, destructive | `red` on `bg` | 4.5:1 | 4.95 | 6.62 | pass |
-| Destructive menu item | `red` on `pop` | 4.5:1 | 4.95 | 5.77 | pass |
-| Late chip, Not invited yet | `red` on `danger-soft` | 4.5:1 | 4.58 | 5.73 | pass |
-| Done text | `success` on `bg` | 4.5:1 | 5.16 | 6.37 | pass |
+| Body text | `ink` on `bg` | 4.5:1 | 18.88 | 18.07 | pass |
+| Text on soft | `ink` on `soft` | 4.5:1 | 17.34 | 16.12 | pass |
+| Text on hover row | `ink` on `hover` | 4.5:1 | 16.70 | 16.30 | pass |
+| Text in menus, dialogs | `ink` on `pop` | 4.5:1 | 18.88 | 14.08 | pass |
+| Secondary text | `ink2` on `bg` | 4.5:1 | 7.41 | 9.12 | pass |
+| Secondary text on soft | `ink2` on `soft` | 4.5:1 | 6.81 | 8.14 | pass |
+| Secondary text on hover | `ink2` on `hover` | 4.5:1 | 6.55 | 8.22 | pass |
+| Descriptions in menus | `ink2` on `pop` | 4.5:1 | 7.41 | 7.10 | pass |
+| Icons, placeholders | `ink3` on `bg` | 3:1 | 4.64 | 5.73 | pass |
+| Icons on soft | `ink3` on `soft` | 3:1 | 4.27 | 5.12 | pass |
+| Icons in menus | `ink3` on `pop` | 3:1 | 4.64 | 4.47 | pass |
+| Links | `accent` on `bg` | 4.5:1 | 18.88 | 18.07 | pass |
+| Back button text | `accent` on `soft` | 4.5:1 | 17.34 | 16.12 | pass |
+| Back button hover, selected chip | `accent` on `accent-soft` | 4.5:1 | 16.02 | 13.13 | pass |
+| Links in dialogs | `accent` on `pop` | 4.5:1 | 18.88 | 14.08 | pass |
+| Primary button | `on-accent` on `accent-bg` | 4.5:1 | 18.88 | 18.07 | pass |
+| Focus ring | `focus` on `bg` | 3:1 | 18.88 | 18.07 | pass |
+| Focus ring on soft | `focus` on `soft` | 3:1 | 17.34 | 16.12 | pass |
+| Focus ring in dialogs | `focus` on `pop` | 3:1 | 18.88 | 14.08 | pass |
+| Error text, destructive | `red` on `bg` | 4.5:1 | 4.98 | 7.41 | pass |
+| Destructive menu item | `red` on `pop` | 4.5:1 | 4.98 | 5.77 | pass |
+| Late chip, Not invited yet | `red` on `danger-soft` | 4.5:1 | 4.61 | 5.73 | pass |
+| Done text | `success` on `bg` | 4.5:1 | 5.16 | 7.13 | pass |
 | Active pill | `success` on `success-soft` | 4.5:1 | 4.68 | 5.17 | pass |
-| Due soon text | `warning` on `bg` | 4.5:1 | 5.24 | 10.91 | pass |
+| Due soon text | `warning` on `bg` | 4.5:1 | 5.24 | 12.21 | pass |
 | Invited pill, due soon chip | `warning` on `warning-soft` | 4.5:1 | 4.73 | 8.17 | pass |
 | Toast text | `inverse-ink` on `inverse-bg` | 4.5:1 | 13.42 | 14.74 | pass |
 | Toast action | `inverse-accent` on `inverse-bg` | 4.5:1 | 7.80 | 5.36 | pass |
-| Checkbox edge | `line-strong` on `bg` | 3:1 | 3.46 | 3.82 | pass |
-| Checkbox edge in dialogs | `line-strong` on `pop` | 3:1 | 3.46 | 3.68 | pass |
+| Checkbox edge | `line-strong` on `bg` | 3:1 | 4.64 | 5.73 | pass |
+| Checkbox edge in dialogs | `line-strong` on `pop` | 3:1 | 4.64 | 4.47 | pass |
 | Hero date (top of sky) | `hero-ink` on `art-sky-1` | 4.5:1 | 7.45 | 16.24 | pass |
 | Hero welcome line | `hero-ink` on `art-sky-2` | 4.5:1 | 11.36 | 12.99 | pass |
 | Event chip | `hero-chip-ink` on `hero-chip-bg` | 4.5:1 | 11.24 | 13.09 | pass |
 | Hero primary button | `hero-btn-ink` on `hero-btn-bg` | 4.5:1 | 13.15 | 15.70 | pass |
-| Add photo on ridge (over band 4) | `on-accent` on `hero-ghost-bg` | 4.5:1 | 8.44 | 16.41 | pass |
-| problem pill | `on-label` on `s-problem` | 4.5:1 | 4.95 | 6.62 | pass |
-| problem bracket line | `s-problem` on `bg` | 3:1 | 4.95 | 6.62 | pass |
+| Add photo on ridge (over band 4) | `hero-btn-bg` on `hero-ghost-bg` | 4.5:1 | 8.44 | 14.72 | pass |
+| problem pill | `on-label` on `s-problem` | 4.5:1 | 4.98 | 6.62 | pass |
+| problem bracket line | `s-problem` on `bg` | 3:1 | 4.98 | 7.41 | pass |
 | build pill | `on-label` on `s-build` | 4.5:1 | 5.67 | 5.83 | pass |
-| build bracket line | `s-build` on `bg` | 3:1 | 5.67 | 5.83 | pass |
+| build bracket line | `s-build` on `bg` | 3:1 | 5.67 | 6.53 | pass |
 | brainstorm pill | `on-label` on `s-brainstorm` | 4.5:1 | 8.39 | 6.19 | pass |
-| brainstorm bracket line | `s-brainstorm` on `bg` | 3:1 | 8.39 | 6.19 | pass |
+| brainstorm bracket line | `s-brainstorm` on `bg` | 3:1 | 8.39 | 6.93 | pass |
 | solution pill | `on-label` on `s-solution` | 4.5:1 | 6.63 | 5.31 | pass |
-| solution bracket line | `s-solution` on `bg` | 3:1 | 6.63 | 5.31 | pass |
-| test pill | `on-label` on `s-test` | 4.5:1 | 4.96 | 8.85 | pass |
-| test bracket line | `s-test` on `bg` | 3:1 | 4.96 | 8.85 | pass |
-| reflection pill | `on-label` on `s-reflection` | 4.5:1 | 4.95 | 6.21 | pass |
-| reflection bracket line | `s-reflection` on `bg` | 3:1 | 4.95 | 6.21 | pass |
+| solution bracket line | `s-solution` on `bg` | 3:1 | 6.63 | 5.94 | pass |
+| test pill | `on-label` on `s-test` | 4.5:1 | 5.06 | 8.85 | pass |
+| test bracket line | `s-test` on `bg` | 3:1 | 5.06 | 9.91 | pass |
+| reflection pill | `on-label` on `s-reflection` | 4.5:1 | 5.10 | 6.21 | pass |
+| reflection bracket line | `s-reflection` on `bg` | 3:1 | 5.10 | 6.94 | pass |
 | program pill | `on-label` on `s-program` | 4.5:1 | 5.16 | 6.37 | pass |
-| program bracket line | `s-program` on `bg` | 3:1 | 5.16 | 6.37 | pass |
+| program bracket line | `s-program` on `bg` | 3:1 | 5.16 | 7.13 | pass |
 | cad pill | `on-label` on `s-cad` | 4.5:1 | 7.30 | 5.39 | pass |
-| cad bracket line | `s-cad` on `bg` | 3:1 | 7.30 | 5.39 | pass |
-| research pill | `on-label` on `s-research` | 4.5:1 | 5.06 | 9.31 | pass |
-| research bracket line | `s-research` on `bg` | 3:1 | 5.06 | 9.31 | pass |
-| design pill | `on-label` on `s-design` | 4.5:1 | 5.10 | 9.62 | pass |
-| design bracket line | `s-design` on `bg` | 3:1 | 5.10 | 9.62 | pass |
-| prototyping outlined pill text | `s-prototyping` on `bg` | 4.5:1 | 5.67 | 5.83 | pass |
-| drive outlined pill text | `s-drive` on `bg` | 4.5:1 | 5.02 | 6.25 | pass |
-| strategy outlined pill text | `s-strategy` on `bg` | 4.5:1 | 7.30 | 5.39 | pass |
+| cad bracket line | `s-cad` on `bg` | 3:1 | 7.30 | 6.03 | pass |
+| research pill | `on-label` on `s-research` | 4.5:1 | 5.23 | 9.31 | pass |
+| research bracket line | `s-research` on `bg` | 3:1 | 5.23 | 10.42 | pass |
+| design pill | `on-label` on `s-design` | 4.5:1 | 5.45 | 9.62 | pass |
+| design bracket line | `s-design` on `bg` | 3:1 | 5.45 | 10.76 | pass |
+| prototyping outlined pill text | `s-prototyping` on `bg` | 4.5:1 | 5.67 | 6.53 | pass |
+| drive outlined pill text | `s-drive` on `bg` | 4.5:1 | 5.02 | 6.99 | pass |
+| strategy outlined pill text | `s-strategy` on `bg` | 4.5:1 | 7.30 | 6.03 | pass |
 
 ## Print
 
@@ -554,7 +554,7 @@ Status: every **must** and **should** item (1–26) is applied in `index.html`. 
 |---|---|---|---|
 | 1 | Replace `body{--…}` / `body.dark{…}` with `design/tokens.css` (new values for `ink2`, `ink3`, `accent`, `red`, four light label colours, two dark label colours) | All | must |
 | 2 | One back button (`rp-back`) on pages and folders, desktop and phone; remove `.crumb` grey path and `.sl` separators | Page, Notebook folder | must |
-| 3 | Primary buttons become `rp-btn--primary` (blue). `.go`, `dialog .primary`, `.cbtns .primary`, `.tinv.pri`, `.sendmsg`, `.snapbtns .primary` all map to it | Sign in, dialogs, Team, Add photo | must |
+| 3 | Primary buttons become `rp-btn--primary` (ink). `.go`, `dialog .primary`, `.cbtns .primary`, `.tinv.pri`, `.sendmsg`, `.snapbtns .primary` all map to it | Sign in, dialogs, Team, Add photo | must |
 | 4 | + New becomes a secondary button (`.newb` → `rp-btn--secondary`) | Top bar | must |
 | 5 | Meta text (times, counts, "Edited 45 min", card counts, due dates) moves from `ink3` to `ink2` | Home, Search, Page | must |
 | 6 | White text on Problem, Test, Reflection, Research pills passes with the new `s-*` values; dark pills use `on-label` (near-black) text | Page, Search, Help | must |
@@ -562,13 +562,13 @@ Status: every **must** and **should** item (1–26) is applied in `index.html`. 
 | 8 | Camera button: `accent-bg` instead of ink, 64×52 | Phone bottom bar | must |
 | 9 | Hover-only controls (job delete, section card ⋯, code block buttons) get a visible or long-press route on touch | Home, Notebook, Page | must |
 | 10 | Dialog titles match menu labels: "Export PDF" → "Print or save as PDF"; "Notebook check" → "Event ready" card opening "Competition check" | Home, dialogs | must |
-| 11 | Sync dot: saving is a pulsing blue dot with "Saving…"; offline a hollow ring with "Offline"; problem a red diamond with "Not saved" | Top bar | must |
+| 11 | Sync dot: saving is a pulsing accent dot with "Saving…"; offline a hollow ring with "Offline"; problem a red diamond with "Not saved" | Top bar | must |
 | 12 | One row (`rp-row`) for `.tp`, `.rc`, `.pg`, `.td`, `.res`, `.trow`, `.chk`, `.crow` | Home, Search, Team, Competition check | should |
 | 13 | Text arrows removed: "2 pages →", "See all →"; links use `rp-link` + `right` icon | Notebook, Home | should |
 | 14 | Radii reduced to `r-xs`/`r-sm`/`r-md`/`r-lg`/`r-pill`; cards and dialogs 12 (dialogs were 14, hero 14, notebook cards 16) | All | should |
 | 15 | Type sizes snapped to the 8-step scale (13.5 → 14, 12.5 → 13, 11.5 → 12, 15 → 16, 10.5 → 12) | All | should |
 | 16 | Event ready counts what is done: "21 of 54 entries ready"; ring uses `success`, `warning` below 50% | Home | should |
-| 17 | Notebook section cards: grid card with 40px icon box, "38 pages", `right` chevron, lock badge; ⋯ on hover/focus (always on touch) and right-click; long-press drags | Notebook | should |
+| 17 | Notebook sections: grid tiles with a page preview, title, page count and lock badge; ⋯ on the tile and right-click; long-press drags | Notebook | should |
 | 18 | Search result rows: path on its own line, small section pill in the snippet, `accent-soft` marks | Search | should |
 | 19 | Phone Home stacks cards (Jobs, Event ready, Messages, Recent) instead of the `.switcher` tabs | Home (phone) | should |
 | 20 | Dialogs: one head (title + `x`), footer only with an action, sheet on phones for every dialog including Team and Competition check | Dialogs | should |
@@ -595,8 +595,7 @@ Not designed here (no new features); listed for Archer to decide.
 
 ## Open questions for Archer
 
-1. Primary buttons move from black to blue so the main action is obvious and matches the back button. OK, or keep black primaries and use blue only for navigation?
-2. Input borders: keep the light hairline (calm, but below 3:1) or darken to `line-strong` (clearer, a bit heavier)?
-3. Print colours stay exactly as today's printouts (Build stays #0b57d0 in print while the screen uses #0b6e99). Keep that, or align print to screen colours for new printouts?
-4. Phone Home: stacked cards (proposed) or keep the tab switcher under the hero?
+1. Input borders: keep the light hairline (calm, but below 3:1) or darken to `line-strong` (clearer, a bit heavier)?
+2. Print colours stay exactly as today's printouts (Build stays #0b57d0 in print while the screen uses #0b6e99). Keep that, or align print to screen colours for new printouts?
+3. Phone Home: stacked cards (proposed) or keep the tab switcher under the hero?
 5. Should "Invite your team" stay on the hero for Archer, or move into the Team dialog only once most people have joined?

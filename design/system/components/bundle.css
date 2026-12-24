@@ -336,7 +336,7 @@ button.rp-prop__v:hover, .rp-prop__v.is-hover { background: var(--hover); }
 .rp-hero__acts .rp-btn { height: var(--c-lg); border-radius: var(--r-pill); padding: 0 var(--sp-4); }
 .rp-btn--hero { background: var(--hero-btn-bg); color: var(--hero-btn-ink); }
 .rp-btn--hero:hover { background: var(--hero-btn-bg); box-shadow: var(--sh-1); }
-.rp-btn--heroghost { background: var(--hero-ghost-bg); color: var(--on-accent); border-color: color-mix(in srgb, var(--on-accent) 45%, transparent); }
+.rp-btn--heroghost { background: var(--hero-ghost-bg); color: var(--hero-btn-bg); border-color: color-mix(in srgb, var(--hero-btn-bg) 45%, transparent); }
 .rp-hero__pick { margin-top: var(--sp-3); display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 var(--sp-3) 0 var(--sp-2); border-radius: var(--r-pill); background: var(--hero-chip-bg); color: var(--hero-chip-ink); font-size: var(--t-sm); max-width: 100%; }
 .rp-hero__pick b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -403,3 +403,28 @@ button.rp-prop__v:hover, .rp-prop__v.is-hover { background: var(--hover); }
 .rp-frame__body { flex: 1; overflow: hidden; position: relative; min-height: 0; }
 .rp-scale { flex: none; }
 .rp-scale > .rp-frame { transform-origin: 0 0; }
+
+/* ===== the black-and-white glass look ===== */
+/* glass only on what floats over the page */
+.rp-top, .rp-bnav, .rp-menu, .rp-dialog, .rp-toast { background: var(--glass); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); }
+.rp-menu, .rp-dialog, .rp-toast, .rp-bnav { border: 1px solid var(--glass-line); box-shadow: var(--float), inset 0 1px 0 var(--glass-line), 0 0 0 .5px var(--edge); }
+.rp-menu { border-radius: var(--r-xl); }
+.rp-dialog { border-radius: var(--r-2xl); }
+.rp-sheet { border-radius: var(--r-2xl) var(--r-2xl) 0 0; }
+.rp-toast { border-radius: var(--r-pill); color: var(--ink); }
+.rp-toast button, .rp-toast a { color: var(--ink); font-weight: 700; }
+.rp-bnav { margin: 0 var(--sp-3) var(--sp-2); padding: 6px; border-radius: var(--r-pill); gap: 2px; }
+.rp-bnav__item { border-radius: var(--r-pill); }
+.rp-bnav__item.is-on { background: var(--glass-hi); }
+.rp-bnav__cam { width: 54px; height: 54px; border-radius: 50%; }
+.rp-card { border: 0; background: var(--soft); border-radius: var(--r-2xl); }
+.rp-card .rp-seg, .rp-card input, .rp-card textarea, .rp-card select { background: var(--bg); }
+.rp-btn--primary, .rp-chip.is-on { border-radius: var(--r-pill); }
+/* the hero is flat: greeting and event on the page; ridge art stays on sign-in only */
+.rp-hero { background: none; border: 0; border-radius: 0; color: var(--ink); min-height: 0; }
+.rp-hero > svg.rp-art { display: none; }
+.rp-hero__in { padding: var(--sp-2) 0; }
+.rp-hero .rp-evchip, .rp-hero .rp-hero__pick { background: var(--soft); color: var(--ink); }
+.rp-hero .rp-evchip--new { background: var(--accent-bg); color: var(--on-accent); }
+.rp-hero .rp-btn--hero { background: var(--accent-bg); color: var(--on-accent); }
+.rp-hero .rp-btn--heroghost { background: var(--soft); color: var(--ink); border-color: transparent; }

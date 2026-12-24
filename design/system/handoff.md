@@ -65,7 +65,7 @@ Priority: **must** (inconsistency, accessibility or Kyle's phone flow), **should
 |---|---|---|---|
 | 1 | Replace `body{--…}` / `body.dark{…}` with `design/tokens.css` (new values for `ink2`, `ink3`, `accent`, `red`, four light label colours, two dark label colours) | All | must |
 | 2 | One back button (`rp-back`) on pages and folders, desktop and phone; remove `.crumb` grey path and `.sl` separators | Page, Notebook folder | must |
-| 3 | Primary buttons become `rp-btn--primary` (blue). `.go`, `dialog .primary`, `.cbtns .primary`, `.tinv.pri`, `.sendmsg`, `.snapbtns .primary` all map to it | Sign in, dialogs, Team, Add photo | must |
+| 3 | Primary buttons become `rp-btn--primary` (ink). `.go`, `dialog .primary`, `.cbtns .primary`, `.tinv.pri`, `.sendmsg`, `.snapbtns .primary` all map to it | Sign in, dialogs, Team, Add photo | must |
 | 4 | + New becomes a secondary button (`.newb` → `rp-btn--secondary`) | Top bar | must |
 | 5 | Meta text (times, counts, "Edited 45 min", card counts, due dates) moves from `ink3` to `ink2` | Home, Search, Page | must |
 | 6 | White text on Problem, Test, Reflection, Research pills passes with the new `s-*` values; dark pills use `on-label` (near-black) text | Page, Search, Help | must |
@@ -73,7 +73,7 @@ Priority: **must** (inconsistency, accessibility or Kyle's phone flow), **should
 | 8 | Camera button: `accent-bg` instead of ink, 64×52 | Phone bottom bar | must |
 | 9 | Hover-only controls (job delete, section card ⋯, code block buttons) get a visible or long-press route on touch | Home, Notebook, Page | must |
 | 10 | Dialog titles match menu labels: "Export PDF" → "Print or save as PDF"; "Notebook check" → "Event ready" card opening "Competition check" | Home, dialogs | must |
-| 11 | Sync dot: saving is a pulsing blue dot with "Saving…"; offline a hollow ring with "Offline"; problem a red diamond with "Not saved" | Top bar | must |
+| 11 | Sync dot: saving is a pulsing accent dot with "Saving…"; offline a hollow ring with "Offline"; problem a red diamond with "Not saved" | Top bar | must |
 | 12 | One row (`rp-row`) for `.tp`, `.rc`, `.pg`, `.td`, `.res`, `.trow`, `.chk`, `.crow` | Home, Search, Team, Competition check | should |
 | 13 | Text arrows removed: "2 pages →", "See all →"; links use `rp-link` + `right` icon | Notebook, Home | should |
 | 14 | Radii reduced to `r-xs`/`r-sm`/`r-md`/`r-lg`/`r-pill`; cards and dialogs 12 (dialogs were 14, hero 14, notebook cards 16) | All | should |
@@ -106,8 +106,7 @@ Not designed here (no new features); listed for Archer to decide.
 
 ## Open questions for Archer
 
-1. Primary buttons move from black to blue so the main action is obvious and matches the back button. OK, or keep black primaries and use blue only for navigation?
-2. Input borders: keep the light hairline (calm, but below 3:1) or darken to `line-strong` (clearer, a bit heavier)?
-3. Print colours stay exactly as today's printouts (Build stays #0b57d0 in print while the screen uses #0b6e99). Keep that, or align print to screen colours for new printouts?
-4. Phone Home: stacked cards (proposed) or keep the tab switcher under the hero?
+1. Input borders: keep the light hairline (calm, but below 3:1) or darken to `line-strong` (clearer, a bit heavier)?
+2. Print colours stay exactly as today's printouts (Build stays #0b57d0 in print while the screen uses #0b6e99). Keep that, or align print to screen colours for new printouts?
+3. Phone Home: stacked cards (proposed) or keep the tab switcher under the hero?
 5. Should "Invite your team" stay on the hero for Archer, or move into the Team dialog only once most people have joined?

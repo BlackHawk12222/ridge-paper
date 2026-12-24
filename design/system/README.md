@@ -5,19 +5,19 @@ Build every screen from the `rp-` components in this system and the tokens in `t
 ## Principles
 
 1. **One clear main action per screen.** Exactly one `rp-btn--primary` (or `rp-btn--hero` on Home) per screen or dialog. Everything else is secondary, ghost, or in a menu.
-2. **One pattern per job.** Back is the blue back button. Lists are `rp-row`. Choices are chips or a segmented control. Overlays are dialogs on desktop and sheets on phones. If two things look different, they must do different things.
+2. **One pattern per job.** Back is the one back button. Lists are `rp-row`. Choices are chips or a segmented control. Overlays are dialogs on desktop and sheets on phones. If two things look different, they must do different things.
 3. **Phone first for the builder.** Every tap target is at least `c-tap` 44px on a coarse pointer. The camera is one tap away on every phone screen. Nothing important hides behind hover.
-4. **Quiet surfaces, one blue.** Warm neutrals (`bg`, `soft`, `hover`, `line`), ink text, and a single accent (`accent`). Colour carries meaning only in section labels and states.
+4. **Black and white, with glass.** White (near-black in dark), shades of black for text and quiet fills, and ink as the only accent. Colour carries meaning only in section labels and states. Glass is for what floats over the page.
 5. **Calm motion.** 150–250ms, purposeful, and fully off under reduced motion.
 
 ## Pattern rules
 
 Use X for Y, never Z. These are the rules the app follows everywhere.
 
-- **Back navigation** is always the blue `rp-back` button with the parent's name ("‹ Practices"). Never a grey path, slashes, "›" chains or text arrows.
+- **Back navigation** is always the `rp-back` button with the parent's name ("‹ Practices"). Never a grey path, slashes, "›" chains or text arrows.
 - **Top-level navigation** is the top bar on desktop (R menu, Home icon, Notebook, Search, page tabs) and the bottom bar on phones (Home, Notebook, camera, Jobs, Search). Never a sidebar, never both bars on one device.
 - **Home tab** is always icon-only with `aria-label="Home"`. **Notebook** and **Search** always show their labels. Page tabs always show icon, title and ×.
-- **The main action** is one `rp-btn--primary` on the right of a footer or toolbar, or the white `rp-btn--hero` on the ridge art. Never two primaries, never a primary inside a card.
+- **The main action** is one `rp-btn--primary` on the right of a footer or toolbar, or `rp-btn--hero` on Home. Never two primaries, never a primary inside a card.
 - **Creating things** goes through **+ New** (Today's practice, Add photo, Blank page, templates). Never a second create button elsewhere in the top bar.
 - **Photos** start from the camera (phone bottom bar), Add photo (hero), Photo (page header) or + New, and always open the same Add photo flow: page, section, caption. Never a different photo picker per place.
 - **Overlays** are `rp-dialog` centred on desktop and `rp-sheet` from the bottom on phones (≤760px). A dialog's title is exactly the label of the menu item that opened it. Never a full-page settings screen.
@@ -43,7 +43,7 @@ Use X for Y, never Z. These are the rules the app follows everywhere.
 
 ## Visual foundations
 
-**Colour.** Surfaces: `bg` (page), `soft` (quiet fills: back button, inputs, banners), `hover` (hover and current), `pop` (menus, dialogs). Hairlines `line`; control edges `line-strong`. Text: `ink` main, `ink2` secondary (always ≥4.5:1), `ink3` for icons, placeholders and disabled only (≥3:1, never body text). The one blue: `accent` for text, links and focus; `accent-bg` + `on-accent` for the primary fill; `accent-soft` for selected and hover tints. States: `red` / `danger-soft`, `success` / `success-soft`, `warning` / `warning-soft`. Every text pair is checked in both themes (see Contrast).
+**Colour.** Surfaces: `bg` (page), `soft` (quiet fills: back button, inputs, banners), `hover` (hover and current), `pop` (menus, dialogs). Hairlines `line`; control edges `line-strong`. Text: `ink` main, `ink2` secondary (always ≥4.5:1), `ink3` for icons, placeholders and disabled only (≥3:1, never body text). The accent is ink (`#111`, `#f5f5f7` in dark): `accent` for links and focus; `accent-bg` + `on-accent` for the primary fill and the camera; `accent-soft` for selected and hover tints. States: `red` / `danger-soft`, `success` / `success-soft`, `warning` / `warning-soft`. Every text pair is checked in both themes (see Contrast).
 
 **Section labels.** `s-problem`, `s-build`, `s-brainstorm`, `s-solution`, `s-test`, `s-reflection`, `s-program`, `s-cad`, `s-research` are filled pills with `on-label` text; `s-prototyping`, `s-drive`, `s-strategy` are outlined. Print uses `p-<label>`, today's printout colours, on `p-paper`.
 
@@ -51,19 +51,19 @@ Use X for Y, never Z. These are the rules the app follows everywhere.
 
 **Spacing.** 4px steps: `sp-1` 4 · `sp-2` 8 · `sp-3` 12 · `sp-4` 16 · `sp-5` 20 · `sp-6` 24 · `sp-8` 32 · `sp-10` 40. Card and dialog padding `sp-4`/`sp-6`; gaps between cards `sp-4`; view padding `sp-10` on desktop, `sp-3` on phones.
 
-**Radii.** `r-xs` 4 (checkbox, code), `r-sm` 6 (menu rows, small chips), `r-md` 8 (buttons, inputs, tabs, rows, menus), `r-lg` 12 (cards, hero, dialogs, sheets), `r-pill` (pills, chips, avatars). No other radius.
+**Radii.** `r-xs` 4 (checkbox, code), `r-sm` 6 (menu rows, small chips), `r-md` 8 (buttons, inputs, tabs, rows), `r-lg` 12 (small panels), `r-xl` 18 (menus, task rows, action tiles), `r-2xl` 24 (Home cards, notebook tiles, dialogs, sheets), `r-pill` (pills, chips, bottom bar, toast).
 
 **Controls.** Heights `c-sm` 28, `c-md` 32 (default), `c-lg` 40 (dialog footers, sign-in), `c-tap` 44 (minimum on touch).
 
-**Borders and shadows.** Cards and rows use a 1px `line` border, no shadow. Only floating things get shadows: `sh-1` for the segmented thumb and hovered section cards, `sh-2` for menus, dialogs, sheets and toasts.
+**Borders, shadows and glass.** Home cards are `soft` fills with no border. Rows divide with a 1px `line`. What floats (top bar, menus, dialogs, sheets, toast, bottom bar) is `glass` with `frost`, a `glass-line` edge and the `float` shadow; with reduced transparency it turns solid.
 
 **Focus.** Every focusable element shows a 2px solid `focus` ring with a 2px offset on `:focus-visible` (inset in menus). It passes 3:1 on `bg`, `soft` and `pop` in both themes.
 
-**Imagery.** The only illustration is the ridge art: layered mountain bands (`art-band-1` … `art-band-6`) under a day sky with a sun (light) or a night sky with moon and stars (dark), drawn by `RidgePaper.ridge()`. It appears on the Home hero and behind the sign-in card, nowhere else. Robot photos sit in pages at full width (max 420px tall, `r-xs`), caption below in `ink2` `t-sm`.
+**Imagery.** The only illustration is the ridge art: layered mountain bands (`art-band-1` … `art-band-6`) under a day sky with a sun (light) or a night sky with moon and stars (dark), drawn by `RidgePaper.ridge()`. It appears behind the sign-in card and on printed covers, nowhere else; Home is flat. Robot photos sit in pages at full width (max 420px tall, `r-xs`), caption below in `ink2` `t-sm`.
 
 **Motion.** `dur-fast` 150ms for hover, press and menu open; `dur` 200ms for dialogs, views and toasts; `dur-slow` 250ms for sheets, job fold-away and the ring; easing `ease` (cubic-bezier(.2,.8,.2,1)). Under `prefers-reduced-motion: reduce` every animation and transition is off and the saving dot stops pulsing.
 
-**Layout.** Desktop: 48px top bar; Home is a hero across the top and cards in a grid (two flexible columns and one 320px column); pages are a 760px reading column. Phone (≤760px): 52px top bar, bottom bar, one column, sheets for every overlay.
+**Layout.** Desktop: 48px top bar; Home is a greeting with the event card beside today’s tasks, then messages and jobs; pages are a 760px reading column. Phone (≤760px): 52px top bar, bottom bar, one column, sheets for every overlay.
 
 ## Iconography
 
@@ -75,7 +75,7 @@ Use X for Y, never Z. These are the rules the app follows everywhere.
 
 ## Contrast
 
-All text pairs pass WCAG AA in both themes (table in Contrast). Fixed from today's values: `ink2` #787774 → #6b6a66, `ink3` #a5a4a0 → #8b8a85 (dark .32 → .40), `accent` #2383e2 → #1a71c7 (dark #3c91e5), `red`/`s-problem` #e03e3e → #da2323, `s-test` #d9730d → #ab5b0a, `s-reflection` #9b9a97 → #71706d, `s-research` #b8860b → #8f6809, `s-drive` #787774 → #706f6c, dark `s-solution` → #e35ca5, dark `s-cad`/`s-strategy` → #a47bdb, print meta #888 → `p-meta` #666, print Test #c75a00 → #b35000. Hues are unchanged. One accepted exception: the 1px `line` border on inputs is below 3:1; inputs are identified by their `soft` fill and label.
+All text pairs pass WCAG AA in both themes (table in Contrast). Fixed from today's values: `ink2` #55555a, `ink3` #74747a (dark #8a8a90), `red`/`s-problem` #d32f2f, `s-test` #a95a08, `s-reflection` #6f6e6a, `s-research` #8c6606, `s-drive` #706f6c, dark `s-solution` → #e35ca5, dark `s-cad`/`s-strategy` → #a47bdb, print meta #888 → `p-meta` #666, print Test #c75a00 → #b35000. Label hues are unchanged. One accepted exception: the 1px `line` border on inputs is below 3:1; inputs are identified by their `soft` fill and label.
 
 ## Files
 

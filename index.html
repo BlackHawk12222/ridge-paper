@@ -423,7 +423,6 @@ dialog label{display:flex;align-items:center;padding:6px 4px;border-radius:var(-
 #signin .link:hover{background:none;color:var(--ink);text-decoration:underline}
 #signin .ok,dialog .ok{color:var(--success);font-size:var(--t-sm);min-height:20px;margin:10px 0 0}
 #signin .hint{font-size:var(--t-xs);color:var(--ink3);margin:-8px 0 14px}
-#setpw .mark{display:grid}#setpw .mark .ic{color:var(--bg)}
 dialog .msg{font-size:var(--t-sm);min-height:18px;margin:8px 2px 0;color:var(--ink2)}dialog .msg.bad{color:var(--red)}dialog .msg.good{color:var(--success)}
 dialog .hint{font-size:var(--t-xs);color:var(--ink3);margin:2px 2px 6px}
 dialog .row2{display:flex;gap:8px}dialog .row2>*{flex:1}
@@ -1137,7 +1136,7 @@ body,body.dark{--ink3:var(--p-meta)}
 <div class=card id=joincard hidden><img class=mark id=joinmark src=icons/logo.png alt=""><h1>Join Team Ridge</h1><p id=joinlead></p>
 <form id=joinform><label>Your name</label><div class="chips big" id=joinnames></div><label for=jem>Email</label><input id=jem type=email autocomplete=username required><label for=jp1>Password</label><input id=jp1 type=password autocomplete=new-password minlength=8 required><div class=hint>At least 8 characters.</div><label for=jp2>Confirm password</label><input id=jp2 type=password autocomplete=new-password minlength=8 required><button class=go id=joingo>Create account</button></form>
 <div class=err id=joinerr role=alert></div><button class=alt id=joinback type=button>I already have an account</button></div>
-<div class=card id=setpw hidden><div class=mark id=setmark>R</div><h1 id=settitle>Set your password</h1><p id=setlead>Choose a password for your Ridge Paper account.</p>
+<div class=card id=setpw hidden><img class=mark id=setmark src=icons/logo.png alt=""><h1 id=settitle>Set your password</h1><p id=setlead>Choose a password for your Ridge Paper account.</p>
 <form id=setform><label for=np1>New password</label><input id=np1 type=password autocomplete=new-password minlength=8 required><div class=hint>At least 8 characters.</div><label for=np2>Confirm password</label><input id=np2 type=password autocomplete=new-password minlength=8 required><button class=go id=setgo>Set password and continue</button></form>
 <div class=err id=seterr role=alert></div><button class=alt id=setback type=button>Back to sign in</button></div></div>
 <div class=top id=top>
@@ -1508,7 +1507,7 @@ $('peek').onclick=()=>{let show=$('pw').type==='password';$('pw').type=show?'tex
 const focusSign=()=>($('em').hidden?$('pw'):$('em')).focus()
 async function signIn(email,password){keepSigned=$('keep')?.checked!==false;let s=await authCall('/auth/v1/token?grant_type=password','POST',{email,password});if(isTemp(s)){if(modal.open)modal.close();showSetPassword(s,'temp');return}await connect(CFG.url,CFG.key,null,null,s)}
 let pendingAuth=null
-function showSetPassword(s,mode){pendingAuth=s;document.body.classList.add('signedout');$('signcard').hidden=true;$('setpw').hidden=false;$('setmark').innerHTML=ic('pkey',20,1.8)
+function showSetPassword(s,mode){pendingAuth=s;document.body.classList.add('signedout');$('signcard').hidden=true;$('setpw').hidden=false
 let t={invite:['Welcome to Ridge Paper','Your invite worked. Choose a password to finish setting up your account.'],recovery:['Reset your password','Choose a new password for your Ridge Paper account.'],temp:['Set your password','You signed in with a temporary password. Choose your own before you continue.']}[mode]||['Set your password','Choose a password for your Ridge Paper account.']
 $('settitle').textContent=t[0];$('setlead').textContent=t[1]+(s?.user?.email?' Account: '+s.user.email+'.':'');$('seterr').textContent='';$('np1').value=$('np2').value='';setTimeout(()=>$('np1').focus())}
 function hideSetPassword(){pendingAuth=null;$('setpw').hidden=true;$('signcard').hidden=false}

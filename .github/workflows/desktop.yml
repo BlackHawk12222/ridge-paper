@@ -1,0 +1,36 @@
+name: Desktop apps
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: macos-latest, flag: --mac, file: '*.dmg' }
+          - { os: windows-latest, flag: --win, file: '*.exe' }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+        working-directory: desktop
+      - run: npx electron-builder ${{ matrix.flag }} --publish never
+        working-directory: desktop
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ matrix.os }}', path: 'desktop/dist/${{ matrix.file }}' }
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: |
+          gh release view desktop >/dev/null 2>&1 || gh release create desktop --target "$GITHUB_SHA" --title "Ridge Paper for Mac and Windows" --notes "Download the file for your computer. See the README for how to open it the first time."
+          gh release upload desktop out/*.dmg out/*.exe --clobber

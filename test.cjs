@@ -327,3 +327,11 @@ console.log('Notion importer')}
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/function tidyPage\(p\)/.test(html)&&/words\(was\)!==words\(now\)/.test(html)&&/const isSlot=/.test(html)&&/function fillSlots\(first,nodes\)/.test(html))
 console.log('Tidy imported pages')}
+
+// The app installs on a Mac with its own icon
+{const fs=require('node:fs'),m=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'))
+for(const i of m.icons)assert(fs.existsSync(i.src),i.src)
+assert(fs.existsSync('icons/logo.png')&&/function openInstall\(\)/.test(fs.readFileSync('index.html','utf8')))
+new Function(fs.readFileSync('desktop/main.js','utf8'))
+const d=JSON.parse(fs.readFileSync('desktop/package.json','utf8'));assert(d.main==='main.js'&&fs.existsSync('desktop/build/icon.png'))
+console.log('Mac app and logo')}

@@ -1,0 +1,19 @@
+{
+  "name": "ridge-paper",
+  "productName": "Ridge Paper",
+  "version": "1.0.0",
+  "description": "Team Ridge engineering notebook",
+  "author": "Team Ridge",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "45.8.3", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "com.teamridge.paper",
+    "files": ["main.js"],
+    "publish": null,
+    "mac": { "target": [{ "target": "dmg", "arch": "universal" }], "category": "public.app-category.productivity", "identity": "-", "hardenedRuntime": false, "artifactName": "Ridge-Paper-Mac.dmg" },
+    "win": { "target": [{ "target": "nsis", "arch": "x64" }], "artifactName": "Ridge-Paper-Windows.exe" },
+    "nsis": { "oneClick": true, "perMachine": false }
+  }
+}

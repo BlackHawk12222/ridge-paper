@@ -8,6 +8,14 @@ Home shows how many entries are waiting. Mark each one **Reviewed**, or **Send b
 
 In split view, click the text on either side to edit it there. The competition check also lists unfinished entries.
 
+## Desktop apps (Mac and Windows)
+
+Download from the [desktop release](https://github.com/BlackHawk12222/ridge-paper/releases/tag/desktop), or in the app: workspace menu → **Get the desktop app**. The desktop app is the live website in its own window, so it updates when the site does.
+
+The builds are not signed with a paid developer certificate, so the first launch needs one extra step. Mac: open it, then System Settings → Privacy & Security → **Open Anyway**. Windows: **More info → Run anyway**.
+
+The installers are built by `.github/workflows/desktop.yml` when anything in `desktop/` changes on `main`.
+
 ## Tidy pages from Notion (Archer)
 
 Workspace menu → **Tidy pages from Notion**: rejoins broken sentences, makes real lists, puts Pros and Cons under their bullet. No words change, and there is an Undo. Lines like “[Photo: …]” show as photo cards until the import replaces them.

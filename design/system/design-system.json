@@ -22,37 +22,44 @@
         "icon-maskable-512.png",
         "icon-192.png",
         "apple-touch-icon.png",
-        "favicon-32.png"
+        "favicon-32.png",
+        "logo.png"
       ],
       "files": {
         "icon-512.png": {
           "name": "icon-512.png",
-          "blob": "e60b550e9adc8057c76ea15cbead6c50",
-          "size": 17919,
+          "blob": "5c9880bb86d25f4964e1eee33c3f0481",
+          "size": 151582,
           "type": "image/png"
         },
         "icon-maskable-512.png": {
           "name": "icon-maskable-512.png",
-          "blob": "3463b7cea85b78aca0aa0d7f67a372cd",
-          "size": 7995,
+          "blob": "127ee9c4ce63b490e6954b35acfa66c3",
+          "size": 169253,
           "type": "image/png"
         },
         "icon-192.png": {
           "name": "icon-192.png",
-          "blob": "2f7c62452965782e2f67a1cfaafcdca7",
-          "size": 6714,
+          "blob": "ffa34fb9dee566ef3904b3d0ec54c58b",
+          "size": 30778,
           "type": "image/png"
         },
         "apple-touch-icon.png": {
           "name": "apple-touch-icon.png",
-          "blob": "9f1e9140858d8b58e838c2c5a7556927",
-          "size": 3383,
+          "blob": "6e41b5daf37ab30040ea3a9d29f7ff18",
+          "size": 28947,
           "type": "image/png"
         },
         "favicon-32.png": {
           "name": "favicon-32.png",
-          "blob": "c209768011d38ac8ddb1d5233f55bfd3",
-          "size": 1157,
+          "blob": "a7131bff05af9cf202d2a75f0e8aef1d",
+          "size": 2433,
+          "type": "image/png"
+        },
+        "logo.png": {
+          "name": "logo.png",
+          "blob": "79772830a2d35fd296b6c8edc61fcc2c",
+          "size": 66664,
           "type": "image/png"
         }
       }
@@ -486,8 +493,8 @@
   },
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-24T04:42:35Z",
+    "at": "2026-12-30T23:11:42Z",
     "via": "Claude Code",
-    "note": "Black-and-white glass look; Design section label"
+    "note": "New ridge logo"
   }
 }

@@ -71,7 +71,7 @@ Use X for Y, never Z. These are the rules the app follows everywhere.
 - The set is Ridge Paper's own (copied from the app); four additions follow the same rules: `left` (back), `help`, `wifioff`, `unlock`. They are in the Icons asset group and in `RidgePaper.icons`.
 - Icons by place: Home `home` · Notebook `book` · Search `search` · New `plus` · camera `camera` · Jobs `todo` · back `left` · forward link and row end `right` · close `x` · page menu `more` · favourite `star` · lock `lock` · unlock `unlock` · Photo `camera` · photos `image` · R menu items: How the notebook works `help`, Competition check `trophy`, Print or save as PDF `print`, Trash `trash`, Team `users`, Assigned pages `todo`, Settings & backup `gear`, Account `user` · Date `cal` · Duration `clock` · Attending `users` · Focus `flag` · event chip `flag` · invite `uplus` · messages `msg` · send `send` · recent changes `hist` · problems in checks `alert` · done `check` · offline `wifioff` · backup `download` / `upload` · password `pkey` · sign out `logout` · templates `wrench`, `chart`, `code`.
 - Asset SVG files are drawn in `ink` (#37352f); in a page use the inline version so it takes `currentColor`.
-- The app icon is the "R" mark: a rounded ink square with a white R (Logos group). In the interface it is `rp-mark`.
+- The app icon is the ridge logo: liquid-glass mountain ridges on a dark rounded square (Logos group). In the interface it is `rp-mark`, 22px in the top bar and 64px on sign-in.
 
 ## Contrast
 

@@ -52,7 +52,7 @@ What is inconsistent in today's app (from the brief and from `index.html`'s styl
 | 4 | Text arrows "→" mixed with icon arrows (`arrow`, `right`) | Section cards ("2 pages →"), "See all", Recent | Forward links are `rp-link` + `right` icon; row ends are the `right` icon in `ink3`. No arrow characters in copy. |
 | 5 | Different row heights and gaps for the same kind of row: `.tp` 9px/11px gap, `.rc` 8px/10px, `.pg` 6px/9px, `.td` 5px/9px, `.res` 10px/12px, `.trow` 9px/10px | Home cards, Search, Team | One `rp-row`: 40px min (44 touch), padding 6×8, gap 12. Variants only add parts (checkbox, icon box, snippet, status). |
 | 6 | Five primary button styles: `.go`, `dialog .primary`, `.newb`, `.sendmsg`, `.tinv.pri`, plus `.hacts .pri` (white) and `.cbtns .primary` | Sign in, dialogs, top bar, messages, team | `rp-btn--primary` (accent fill) once per screen; `rp-btn--hero` only on the ridge art. + New becomes secondary. Send becomes an icon button. |
-| 7 | Primary is ink-black while the "one accent" is blue; blue appears only in links and the back button | Everywhere | Primary = `accent-bg`. Black fills are gone except the R mark. |
+| 7 | Primary is ink-black while the "one accent" is blue; blue appears only in links and the back button | Everywhere | Primary = `accent-bg`. Black fills are gone except primary actions. |
 | 8 | 11 different radii (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16) | All CSS | Five: `r-xs` 4, `r-sm` 6, `r-md` 8, `r-lg` 12, `r-pill`. |
 | 9 | 22 font sizes (9 … 46px, including 10.5, 11.5, 12.5, 13.5, 14.5) | All CSS | Eight: 12, 13, 14, 16, 20, 24, 28, 40. Print keeps its own point sizes. |
 | 10 | ~70 raw hex colours outside tokens (hero, chips, status pills, toast, sync dot, star) | Hero, Team, due chips, toast | Every colour is a token (`hero-*`, `art-*`, `success`/`warning`/`danger` pairs, `inverse-*`). |
@@ -148,7 +148,7 @@ The back button is the only way to show "where you are and how to go up": accent
 The desktop top bar is the one row of global navigation: R menu, Home, Notebook, Search, open pages, then sync, + New and your avatar.
 
 - Height 48px, padding 0 `sp-3`, bottom border `line`, background `bg`.
-- **R menu button** (`rp-logo`): 22px `rp-mark` (ink square, bg "R") + "Ridge Paper" 14/600. Opens the R menu.
+- **R menu button** (`rp-logo`): 22px `rp-mark` (the ridge logo) + "Ridge Paper" 14/600. Opens the R menu.
 - **Tabs** (`rp-tab`): height `c-md`, padding 0 10px, radius `r-md`, `t-base` 14/500, `ink2`; hover and current: `hover` fill, `ink`. Home is always icon-only (`home`, aria-label "Home"). Notebook and Search always show their label. Search shows the shortcut in an `rp-kbd` ("Ctrl K", "⌘K" on Mac).
 - **Page tabs**: page icon, title (ellipsis at 200px), a lock icon if locked, and a close × (20px box) that is always visible. A 1px `rp-tabsep` separates fixed tabs from page tabs.
 - **Sync dot**: shape and colour together, plus a word when it is not synced. Synced: `success` dot, no word (title "All changes saved"). Saving: `accent` dot pulsing, "Saving…". Offline: hollow `ink3` ring, "Offline". Problem: `red` diamond, "Not saved" in red; click opens the reason.
@@ -158,7 +158,7 @@ The desktop top bar is the one row of global navigation: R menu, Home, Notebook,
 
 On phones (≤760px) navigation splits: a short top bar and a bottom bar with the camera in the middle, always one tap away.
 
-**Phone top bar** (`rp-mtop`, 52px): R mark (44px target), the current page title (`t-md` 600, ellipsis), sync dot (word hidden; the dot keeps its shape), + (icon button) and avatar. No tabs.
+**Phone top bar** (`rp-mtop`, 52px): logo button (44px target), the current page title (`t-md` 600, ellipsis), sync dot (word hidden; the dot keeps its shape), + (icon button) and avatar. No tabs.
 
 **Bottom bar** (`rp-bnav`): Home, Notebook, camera, Jobs, Search. Items are 52px tall, icon 20px over a `t-xs` label; current item: `ink` 600 label and `accent` icon. The camera is a 64×52 `accent-bg` button, radius `r-lg`, white `camera` icon 24px, label "Add photo" for screen readers. Red `rp-count` badges show open jobs and unread messages. Respect `env(safe-area-inset-bottom)`.
 
@@ -435,7 +435,7 @@ Home cards no longer stagger in. Nothing moves on its own except the saving dot.
 - The set is Ridge Paper's own (copied from the app); four additions follow the same rules: `left` (back), `help`, `wifioff`, `unlock`. They are in the Icons asset group and in `RidgePaper.icons`.
 - Icons by place: Home `home` · Notebook `book` · Search `search` · New `plus` · camera `camera` · Jobs `todo` · back `left` · forward link and row end `right` · close `x` · page menu `more` · favourite `star` · lock `lock` · unlock `unlock` · Photo `camera` · photos `image` · R menu items: How the notebook works `help`, Competition check `trophy`, Print or save as PDF `print`, Trash `trash`, Team `users`, Assigned pages `todo`, Settings & backup `gear`, Account `user` · Date `cal` · Duration `clock` · Attending `users` · Focus `flag` · event chip `flag` · invite `uplus` · messages `msg` · send `send` · recent changes `hist` · problems in checks `alert` · done `check` · offline `wifioff` · backup `download` / `upload` · password `pkey` · sign out `logout` · templates `wrench`, `chart`, `code`.
 - Asset SVG files are drawn in `ink` (#37352f); in a page use the inline version so it takes `currentColor`.
-- The app icon is the "R" mark: a rounded ink square with a white R (Logos group). In the interface it is `rp-mark`.
+- The app icon is the ridge logo: liquid-glass mountain ridges on a dark rounded square (Logos group). In the interface it is `rp-mark`, 22px in the top bar and 64px on sign-in.
 
 ## Contrast
 

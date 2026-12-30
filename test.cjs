@@ -335,3 +335,8 @@ assert(fs.existsSync('icons/logo.png')&&/function openInstall\(\)/.test(fs.readF
 new Function(fs.readFileSync('desktop/main.js','utf8'))
 const d=JSON.parse(fs.readFileSync('desktop/package.json','utf8'));assert(d.main==='main.js'&&fs.existsSync('desktop/build/icon.png'))
 console.log('Mac app and logo')}
+
+// Sign-in remembers who uses this device and can show the password
+{const html=require('node:fs').readFileSync('index.html','utf8')
+assert(/function greet\(\)/.test(html)&&/id=peek/.test(html)&&!/lastuser[^\n]{0,80}password/.test(html))
+console.log('Sign-in')}

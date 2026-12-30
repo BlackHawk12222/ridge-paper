@@ -1052,7 +1052,13 @@ dialog input.zipin{width:100%;margin:8px 0;font-size:var(--t-base)}.imp details{
 #print .pp p.slot{display:none}
 :is(#edit,.scontent) .bracket>.body>p:not(.slot,.cap),:is(#edit,.scontent)>p:not(.slot,.cap){margin-bottom:10px}
 .imp .rname{display:block;width:100%;text-align:left;padding:5px 0 5px 14px;white-space:normal}
-#signin img.mark{background:none;width:64px;height:64px;border-radius:0}
+#signin img.mark{background:none;width:88px;height:88px;border-radius:0;margin:0 auto}
+#signin [hidden]{display:none!important}
+#signcard{text-align:center!important}#signcard form{text-align:left}#signcard .link{display:block;margin:8px auto 0}
+#signin input#em,#signin input#pw{font-size:var(--t-md);padding:11px 12px;border-radius:var(--r-md)}
+.pwrow{position:relative}#signin .pwrow input{padding-right:64px!important}#peek{position:absolute;right:4px;top:4px;height:36px;padding:0 10px;font-size:var(--t-sm);color:var(--ink2)}
+#signin .go{border-radius:var(--r-md);padding:12px;font-size:var(--t-md)}
+@media(pointer:coarse){#peek{height:var(--c-tap);top:1px}}
 .dl{display:block;text-align:center;padding:10px;margin:6px 0;border-radius:var(--r-md);background:var(--accent-bg);color:var(--on-accent);text-decoration:none;font-weight:600}
 .dl+.dl{background:var(--soft);color:var(--ink)}
 .appicon{width:96px;height:96px;display:block;margin:0 auto 6px}
@@ -1125,9 +1131,9 @@ body,body.dark{--ink3:var(--p-meta)}
 }
 </style>
 <body class=signedout>
-<div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><img class=mark src=icons/logo.png alt=""><h1>Ridge Paper</h1><p>Team Ridge engineering notebook. Sign in with your approved team account.</p>
-<form id=signform><label for=em>Email</label><input id=em type=email autocomplete=username required><label for=pw>Password</label><input id=pw type=password autocomplete=current-password required><label class=keep><input type=checkbox id=keep checked><span>Keep me signed in on this device</span></label><button class=go id=go>Sign in</button></form>
-<button type=button class=link id=forgot>Forgot password?</button><div class=err id=signerr role=alert></div><button class=alt id=local>Use the local notebook on this device</button></div>
+<div id=signin><canvas id=sky0 aria-hidden=true></canvas><div class=card id=signcard><img class=mark src=icons/logo.png alt=""><h1 id=sihi>Ridge Paper</h1><p id=silead>For Team Ridge only. New here? Ask Archer for your invite link.</p>
+<form id=signform><label for=em id=emlabel>Email</label><input id=em type=email autocomplete=username required><label for=pw>Password</label><div class=pwrow><input id=pw type=password autocomplete=current-password required><button type=button id=peek aria-pressed=false>Show</button></div><label class=keep><input type=checkbox id=keep checked><span>Keep me signed in on this device</span></label><button class=go id=go>Sign in</button></form>
+<button type=button class=link id=forgot>Forgot password?</button><button type=button class=link id=notme hidden></button><div class=err id=signerr role=alert></div><button class=alt id=local>Use the local notebook on this device</button></div>
 <div class=card id=joincard hidden><img class=mark id=joinmark src=icons/logo.png alt=""><h1>Join Team Ridge</h1><p id=joinlead></p>
 <form id=joinform><label>Your name</label><div class="chips big" id=joinnames></div><label for=jem>Email</label><input id=jem type=email autocomplete=username required><label for=jp1>Password</label><input id=jp1 type=password autocomplete=new-password minlength=8 required><div class=hint>At least 8 characters.</div><label for=jp2>Confirm password</label><input id=jp2 type=password autocomplete=new-password minlength=8 required><button class=go id=joingo>Create account</button></form>
 <div class=err id=joinerr role=alert></div><button class=alt id=joinback type=button>I already have an account</button></div>
@@ -1387,7 +1393,8 @@ if(i>=0&&sv&&sv===versions[x.id]){x.shut=pages[i].shut;pages[i]=x;continue}
 if(i<0&&snap&&!sv&&!versions[x.id]){pages.push(x);continue}
 pages.push({...x,id:crypto.randomUUID(),parent:'',name:x.name+' · recovered draft',trash:null})}}
 db={pages,id:pages.find(p=>!p.parent&&!p.trash&&!p.system)?.id||pages[0].id,who,dark:db.dark}
-localStorage.setItem('ridge.config',JSON.stringify(config));cur=get(db.id);loadTabs();document.body.classList.remove('signedout');renderAvatars();show(tabs.active);$('cloud').textContent=who+' · Supabase';$('status').textContent='Connected';offlineMode=false;rememberSession();cacheCloud();startLive();loadTeam();restorePhotoQueue();if(pending().length)queueCloud()
+localStorage.setItem('ridge.config',JSON.stringify(config));cur=get(db.id);loadTabs();document.body.classList.remove('signedout');try{if(session.user?.email)localStorage.setItem('ridge.lastuser',JSON.stringify({email:session.user.email,name:who}))}catch{}
+$('pw').value='';greet();renderAvatars();show(tabs.active);$('cloud').textContent=who+' · Supabase';$('status').textContent='Connected';offlineMode=false;rememberSession();cacheCloud();startLive();loadTeam();restorePhotoQueue();if(pending().length)queueCloud()
 }catch(e){session=null;throw e}finally{busy=false}
 }
 let client,live=false,reconcile=false,inbox=new Map()
@@ -1490,6 +1497,15 @@ return m||'Supabase error '+status}
 async function authCall(path,method,body,token){let r=await fetch(CFG.url+path,{method,headers:{apikey:CFG.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});let j=await r.json().catch(()=>({}));if(!r.ok)throw Error(authError(j,r.status));return j}
 function isTemp(s){return s?.user?.user_metadata?.temp_password===true}
 async function freshSession(force){if(session&&(force||!busy)&&session.expires_at*1000<Date.now()+60000){adoptStoredToken();let next=await authCall('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token});session=next;rememberSession();if(client)await client.realtime.setAuth(session.access_token)}return session}
+const LAST='ridge.lastuser'
+/* a device that has signed in before greets that person and only asks for the password */
+function greet(){let l=readJSON(LAST),known=!!(l?.email&&l?.name);for(let id of ['em','emlabel'])$(id).hidden=known;$('notme').hidden=!known
+$('sihi').textContent=known?'Hi, '+l.name:'Ridge Paper';$('silead').textContent=known?'Enter your password to open the notebook.':'For Team Ridge only. New here? Ask Archer for your invite link.'
+if(known){$('em').value=l.email;$('notme').textContent='Not '+l.name+'?'}
+let mine=false;try{mine=!!localStorage.getItem(keyLocal)}catch{};$('local').hidden=!mine}
+$('notme').onclick=()=>{try{localStorage.removeItem(LAST)}catch{};$('em').value='';$('pw').value='';greet();$('em').focus()}
+$('peek').onclick=()=>{let show=$('pw').type==='password';$('pw').type=show?'text':'password';$('peek').textContent=show?'Hide':'Show';$('peek').setAttribute('aria-pressed',show);$('pw').focus()}
+const focusSign=()=>($('em').hidden?$('pw'):$('em')).focus()
 async function signIn(email,password){keepSigned=$('keep')?.checked!==false;let s=await authCall('/auth/v1/token?grant_type=password','POST',{email,password});if(isTemp(s)){if(modal.open)modal.close();showSetPassword(s,'temp');return}await connect(CFG.url,CFG.key,null,null,s)}
 let pendingAuth=null
 function showSetPassword(s,mode){pendingAuth=s;document.body.classList.add('signedout');$('signcard').hidden=true;$('setpw').hidden=false;$('setmark').innerHTML=ic('pkey',20,1.8)
@@ -1560,7 +1576,7 @@ made=true;go.textContent='Signing in…';await signIn(email,pw);$('joincard').hi
 catch(x){if(made){$('joincard').hidden=true;$('signcard').hidden=false;$('em').value=email;$('signerr').className='ok';$('signerr').textContent='Your account is ready. Sign in with your email and password.'}else out.textContent=x.message}
 finally{go.disabled=false;go.textContent='Create account'}}
 return true}
-$('joinback').onclick=async()=>{$('joincard').hidden=true;$('signcard').hidden=false;if(!await resume())$('em').focus()}
+$('joinback').onclick=async()=>{$('joincard').hidden=true;$('signcard').hidden=false;greet();if(!await resume())focusSign()}
 
 /* code coloring: a small tokenizer per language, shared by the editor overlay and print */
 const HL_END='(?![\\s\\S])'
@@ -2970,7 +2986,7 @@ $('keysb').onclick=showKeys
 $('hometab').innerHTML=ic('home',15);$('nbtab').innerHTML=ic('book',15)+'<span>Notebook</span>';$('find').innerHTML=ic('search',15)+'<span>Search notebook</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K')+'</kbd>';$('create').innerHTML=ic('plus',15);$('practice').innerHTML=ic('cal',14)+'<span>New practice</span>';$('snap').innerHTML=ic('camera',15)+'<span>Add photo</span>';$('snap').onclick=()=>shootInto(null);$('pagesnap').innerHTML=ic('camera',15)+'<span>Photo</span>';$('pagesnap').onclick=()=>shootInto(cur);$('more').innerHTML=ic('more',16)
 cur=get(db.id)||db.pages.find(vis)||db.pages[0]
 async function boot(){if(demo){try{let d=await (await fetch('demo/ridge-demo.json',{cache:'no-store'})).json();let now=Date.now(),pages=d.pages.map(({updatedAgoMin:u,createdAgoDays:c,...p})=>({...p,html:clean(p.html),date:now-(c??30)*864e5,...(u!=null?{updated:now-u*6e4}:{})}));db={pages,id:pages.find(vis).id,who:d.who||'Archer'};who=db.who;cur=get(db.id);tabs=d.tabs||tabs;tabs.open=tabs.open.filter(id=>vis(get(id)));$('cloud').textContent='Demo';document.body.classList.remove('signedout');show(tabs.active||'home');save()}catch(e){$('signerr').textContent='Demo data could not load.'}return}
-loadTabs();signArt();if(await handleJoin())return;if(await handleAuthLink())return;if(await resume())return;$('em').focus()}
+loadTabs();signArt();greet();if(await handleJoin())return;if(await handleAuthLink())return;if(await resume())return;focusSign()}
 boot()
 setInterval(()=>{if(view==='page')edited();else if(view==='home'&&!document.activeElement?.matches('.addtodo'))renderHome()},60000)
 </script>

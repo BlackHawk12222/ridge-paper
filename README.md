@@ -14,6 +14,8 @@ Download from the [desktop release](https://github.com/BlackHawk12222/ridge-pape
 
 The builds are not signed with a paid developer certificate, so the first launch needs one extra step. Mac: open it, then System Settings → Privacy & Security → **Open Anyway**. Windows: **More info → Run anyway**.
 
+**Updates.** The notebook inside the app is the live website, so changes show up by themselves; an **Update** button appears when a new copy is ready (also under Settings → Check for updates). When the desktop app itself changes, Windows installs it from that button. Mac opens the new download, because an app without a paid Apple certificate cannot replace itself.
+
 The installers are built by `.github/workflows/desktop.yml` when anything in `desktop/` changes on `main`.
 
 ## Tidy pages from Notion (Archer)

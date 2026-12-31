@@ -131,8 +131,8 @@ console.log('Phase 4: stay signed in, offline cache, photo queue, team status, c
 const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
 // one New button and an account button replace the crowded top bar
 assert(/id=newbtn/.test(html)&&/id=me/.test(html)&&/function newMenu\(/.test(src)&&/function updateTop\(/.test(src))
-// R menu is grouped so people can find things
-for(const g of ["group:'Notebook'","group:'Team'","group:'You'"])assert(src.includes(g),g)
+// the logo menu is a short hub: big tiles first, small links after, one-off tools inside Settings
+assert(/function openHub\(\)/.test(html)&&/'htiles'/.test(html)&&/head\('From Notion'\)/.test(html))
 // Home: one main action, Mine/Team jobs switch, readiness card
 assert(/id=\\?["']?jobsbox|'jobsbox'|id=jobsbox/.test(src)&&/data-jt/.test(src)&&!/id=readybox|id=recentbox/.test(src)&&/function todayBox\(/.test(src))
 // pages: empty properties tuck away, quick Add section row
@@ -333,10 +333,17 @@ console.log('Tidy imported pages')}
 for(const i of m.icons)assert(fs.existsSync(i.src),i.src)
 assert(fs.existsSync('icons/logo.png')&&/function openInstall\(\)/.test(fs.readFileSync('index.html','utf8')))
 new Function(fs.readFileSync('desktop/main.js','utf8'))
-const d=JSON.parse(fs.readFileSync('desktop/package.json','utf8'));assert(d.main==='main.js'&&fs.existsSync('desktop/build/icon.png'))
+const d=JSON.parse(fs.readFileSync('desktop/package.json','utf8'));assert(d.main==='main.js'&&d.dependencies['electron-updater']&&fs.existsSync('desktop/build/icon.png'))
 console.log('Mac app and logo')}
 
 // Sign-in remembers who uses this device and can show the password
 {const html=require('node:fs').readFileSync('index.html','utf8')
 assert(/function greet\(\)/.test(html)&&/id=peek/.test(html)&&!/lastuser[^\n]{0,80}password/.test(html))
 console.log('Sign-in')}
+
+// Menu hub, event dashboard and updates
+{const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8')
+for(const f of ['openHub','readiness','propSummary','checkUpdate','applyUpdate'])assert(html.includes('function '+f+'('),f)
+new Function(fs.readFileSync('desktop/preload.js','utf8'))
+assert(JSON.parse(fs.readFileSync('desktop/package.json','utf8')).build.files.includes('preload.js'))
+console.log('Hub, event and updates')}

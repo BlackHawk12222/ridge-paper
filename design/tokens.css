@@ -33,6 +33,18 @@ body, .rp-light {
   --warning: #946200;
   --warning-soft: #fbf3db;
   --on-label: #ffffff;
+  --brand: #56679c;
+  --on-brand: #ffffff;
+  --brand-ink: #56679c;
+  --water: #8194c6;
+  --mtn: #6b7582;
+  --c-jobs: #eea050;
+  --c-msg: #e0709f;
+  --c-event: #c46c54;
+  --c-ok: #5cb28c;
+  --c-violet: #9a94ee;
+  --c-teal: #4fabb6;
+  --c-coral: #f26d6d;
   /* section labels (screen) */
   --s-problem: #d32f2f;
   --s-build: #0b6e99;
@@ -112,6 +124,7 @@ body, .rp-light {
   /* type */
   --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-heading: Sora, Inter, -apple-system, sans-serif;
   --t-xs: 12px;
   --t-sm: 13px;
   --t-base: 14px;
@@ -171,6 +184,18 @@ body.dark, .rp-dark {
   --warning: #f0c75e;
   --warning-soft: #3a2f12;
   --on-label: #191919;
+  --brand: #56679c;
+  --on-brand: #ffffff;
+  --brand-ink: #8194c6;
+  --water: #8194c6;
+  --mtn: #6b7582;
+  --c-jobs: #eea050;
+  --c-msg: #e0709f;
+  --c-event: #c46c54;
+  --c-ok: #5cb28c;
+  --c-violet: #9a94ee;
+  --c-teal: #4fabb6;
+  --c-coral: #f26d6d;
   /* section labels (screen) */
   --s-problem: #ff7369;
   --s-build: #529cca;

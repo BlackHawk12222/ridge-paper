@@ -28,3 +28,11 @@ What is inconsistent in today's app (from the brief and from `index.html`'s styl
 | 22 | Motion durations 0.1, 0.14, 0.15, 0.2, 0.22, 0.25, 0.28, 0.3, 0.35, 0.38, 0.4, 0.5, 0.8, 1s, 1.2s | All CSS | Three: 150, 200, 250ms (plus the 1.2s saving pulse), one easing. |
 | 23 | Labels for empty properties, "+ Add a property", and Add section use three different greys and sizes | Page | `rp-prop__add` and `rp-addsec__lbl`: `ink2`, `t-sm`. |
 | 24 | Toast uses its own colours (`#2f2f2d`, `#9cc9ff`), and a second toast style exists (`.toast`) | Toast | One `rp-toast` with `inverse-*` tokens. |
+
+## Since `main`'s notebook colours
+
+Found while bringing the system up to date. The system uses the fixed values; the app has not been changed.
+
+- **Selected bottom-bar tab in dark:** the app draws `#56679c` text on a near-black bar, about 3.2:1 (needs 4.5:1 for its 12px label). The system uses `brand-ink` (`#8194c6` in dark).
+- **Text mixed from a section colour** (section tag, avatar initial): the app mixes 70–75% of the colour into `ink`, which is faint for the lighter colours in light theme. The system mixes 45%.
+

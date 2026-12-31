@@ -4,7 +4,7 @@ Handoff for the coding agent. Files: `design/tokens.css` (tokens), `design/syste
 
 ## Summary
 
-**What changed and why.** The look is the black-and-white glass design, and every value comes from one token set: 7 radii instead of 11, 8 type sizes instead of 22, 3 motion durations instead of 15, and no raw colours outside `tokens.css`. Each job has one pattern (one back button, one row, one dialog/sheet, one primary button). Contrast now passes AA in both themes with the same label hues. Phones get 44px targets, an ink camera button in the bottom bar and sheets for every overlay.
+**What changed and why.** The look is main’s notebook design (black text on white, notebook colour, glass on what floats), and every value comes from one token set: 7 radii instead of 11, 8 type sizes instead of 22, 3 motion durations instead of 15, and no raw colours outside `tokens.css`. Each job has one pattern (one back button, one row, one dialog/sheet, one primary button). Contrast now passes AA in both themes with the same label hues. Phones get 44px targets, an ink camera button in the bottom bar and sheets for every overlay.
 
 **Top 10 changes by impact**
 
@@ -70,6 +70,14 @@ What is inconsistent in today's app (from the brief and from `index.html`'s styl
 | 22 | Motion durations 0.1, 0.14, 0.15, 0.2, 0.22, 0.25, 0.28, 0.3, 0.35, 0.38, 0.4, 0.5, 0.8, 1s, 1.2s | All CSS | Three: 150, 200, 250ms (plus the 1.2s saving pulse), one easing. |
 | 23 | Labels for empty properties, "+ Add a property", and Add section use three different greys and sizes | Page | `rp-prop__add` and `rp-addsec__lbl`: `ink2`, `t-sm`. |
 | 24 | Toast uses its own colours (`#2f2f2d`, `#9cc9ff`), and a second toast style exists (`.toast`) | Toast | One `rp-toast` with `inverse-*` tokens. |
+
+## Since `main`'s notebook colours
+
+Found while bringing the system up to date. The system uses the fixed values; the app has not been changed.
+
+- **Selected bottom-bar tab in dark:** the app draws `#56679c` text on a near-black bar, about 3.2:1 (needs 4.5:1 for its 12px label). The system uses `brand-ink` (`#8194c6` in dark).
+- **Text mixed from a section colour** (section tag, avatar initial): the app mixes 70–75% of the colour into `ink`, which is faint for the lighter colours in light theme. The system mixes 45%.
+
 
 ## Component specs
 
@@ -411,7 +419,7 @@ Home cards no longer stagger in. Nothing moves on its own except the saving dot.
 
 **Section labels.** `s-problem`, `s-build`, `s-brainstorm`, `s-solution`, `s-test`, `s-reflection`, `s-program`, `s-cad`, `s-research` are filled pills with `on-label` text; `s-prototyping`, `s-drive`, `s-strategy` are outlined. Print uses `p-<label>`, today's printout colours, on `p-paper`.
 
-**Type.** Inter (Google Fonts, 400/500/600/700), falling back to the system UI font. Eight sizes: `t-xs` 12 (meta), `t-sm` 13 (chips, descriptions), `t-base` 14 (UI default), `t-md` 16 (editor text, dialog titles, phone inputs), `t-lg` 20, `t-xl` 24, `t-2xl` 28, `t-3xl` 40 (page title, hero). Weights: 400 text, 500 controls and row titles, 600 titles and badges, 700 page titles. Styles: `page-title`, `hero-title`, `folder-title`, `editor-h2`, `editor-h3`, `dialog-title`, `card-title`, `editor-body`, `body`, `ui-strong`, `small`, `badge`, `meta`, `group-label`, `code`.
+**Type.** Sora (`--font-heading`, 600/700) for headings, dialog and card titles; Inter (400/500/600/700) for everything else. Both from Google Fonts, falling back to the system UI font. Eight sizes: `t-xs` 12 (meta), `t-sm` 13 (chips, descriptions), `t-base` 14 (UI default), `t-md` 16 (editor text, dialog titles, phone inputs), `t-lg` 20, `t-xl` 24, `t-2xl` 28, `t-3xl` 40 (page title, hero). Weights: 400 text, 500 controls and row titles, 600 titles and badges, 700 page titles. Styles: `page-title`, `hero-title`, `folder-title`, `editor-h2`, `editor-h3`, `dialog-title`, `card-title`, `editor-body`, `body`, `ui-strong`, `small`, `badge`, `meta`, `group-label`, `code`.
 
 **Spacing.** 4px steps: `sp-1` 4 · `sp-2` 8 · `sp-3` 12 · `sp-4` 16 · `sp-5` 20 · `sp-6` 24 · `sp-8` 32 · `sp-10` 40. Card and dialog padding `sp-4`/`sp-6`; gaps between cards `sp-4`; view padding `sp-10` on desktop, `sp-3` on phones.
 
@@ -419,7 +427,9 @@ Home cards no longer stagger in. Nothing moves on its own except the saving dot.
 
 **Controls.** Heights `c-sm` 28, `c-md` 32 (default), `c-lg` 40 (dialog footers, sign-in), `c-tap` 44 (minimum on touch).
 
-**Borders, shadows and glass.** Home cards are `soft` fills with no border. Rows divide with a 1px `line`. What floats (top bar, menus, dialogs, sheets, toast, bottom bar) is `glass` with `frost`, a `glass-line` edge and the `float` shadow; with reduced transparency it turns solid.
+**Notebook colour.** `brand` fills + New and the camera button (white text); `brand-ink` marks the selected bottom-bar tab. Each notebook section has a colour, set as `--c` on its card, tab, search icon box and page: Build `water`, Experts and unnamed sections `mtn`/`water`, Ideation `c-violet`, Innovate `c-jobs`, Intro `c-teal`, Overview `c-msg`, Program `c-ok`, Refinement `c-coral`, Tournaments `c-event`. A page is a sheet with a section tag (`rp-sectag`), a short coloured rule (`rp-rule`) and the water line at its foot (`rp-paper`). On a phone its properties fold into one row (`rp-psum`). The menu is a hub of tinted tiles (`rp-tile`); the event opens a dashboard (`rp-event`, `rp-stats`, `rp-hbar`).
+
+**Borders, shadows and glass.** Home cards are `soft` or notebook-tinted fills with no border. Rows divide with a 1px `line`. What floats (top bar, menus, dialogs, sheets, toast, bottom bar) is `glass` with `frost`, a `glass-line` edge and the `float` shadow; with reduced transparency it turns solid.
 
 **Focus.** Every focusable element shows a 2px solid `focus` ring with a 2px offset on `:focus-visible` (inset in menus). It passes 3:1 on `bg`, `soft` and `pop` in both themes.
 
@@ -459,6 +469,8 @@ Every text and mark pair the components use, measured with the WCAG 2 formula (s
 | Back button hover, selected chip | `accent` on `accent-soft` | 4.5:1 | 16.02 | 13.13 | pass |
 | Links in dialogs | `accent` on `pop` | 4.5:1 | 18.88 | 14.08 | pass |
 | Primary button | `on-accent` on `accent-bg` | 4.5:1 | 18.88 | 18.07 | pass |
+| + New and camera button | `on-brand` on `brand` | 4.5:1 | 5.50 | 5.50 | pass |
+| Selected bottom-bar tab | `brand-ink` on `bg` | 4.5:1 | 5.50 | 6.54 | pass |
 | Focus ring | `focus` on `bg` | 3:1 | 18.88 | 18.07 | pass |
 | Focus ring on soft | `focus` on `soft` | 3:1 | 17.34 | 16.12 | pass |
 | Focus ring in dialogs | `focus` on `pop` | 3:1 | 18.88 | 14.08 | pass |

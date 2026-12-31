@@ -7,7 +7,7 @@ Build every screen from the `rp-` components in this system and the tokens in `t
 1. **One clear main action per screen.** Exactly one `rp-btn--primary` (or `rp-btn--hero` on Home) per screen or dialog. Everything else is secondary, ghost, or in a menu.
 2. **One pattern per job.** Back is the one back button. Lists are `rp-row`. Choices are chips or a segmented control. Overlays are dialogs on desktop and sheets on phones. If two things look different, they must do different things.
 3. **Phone first for the builder.** Every tap target is at least `c-tap` 44px on a coarse pointer. The camera is one tap away on every phone screen. Nothing important hides behind hover.
-4. **Black and white, with glass.** White (near-black in dark), shades of black for text and quiet fills, and ink as the only accent. Colour carries meaning only in section labels and states. Glass is for what floats over the page.
+4. **A team notebook.** Black text on white (near-white on near-black in dark) with ink for primary actions, warmed by notebook colour: blue on + New and the camera, a colour for each section, tinted Home cards, a ridge line and a water line. Meaning never rests on colour alone. Glass is for what floats over the page.
 5. **Calm motion.** 150–250ms, purposeful, and fully off under reduced motion.
 
 ## Pattern rules
@@ -47,7 +47,7 @@ Use X for Y, never Z. These are the rules the app follows everywhere.
 
 **Section labels.** `s-problem`, `s-build`, `s-brainstorm`, `s-solution`, `s-test`, `s-reflection`, `s-program`, `s-cad`, `s-research` are filled pills with `on-label` text; `s-prototyping`, `s-drive`, `s-strategy` are outlined. Print uses `p-<label>`, today's printout colours, on `p-paper`.
 
-**Type.** Inter (Google Fonts, 400/500/600/700), falling back to the system UI font. Eight sizes: `t-xs` 12 (meta), `t-sm` 13 (chips, descriptions), `t-base` 14 (UI default), `t-md` 16 (editor text, dialog titles, phone inputs), `t-lg` 20, `t-xl` 24, `t-2xl` 28, `t-3xl` 40 (page title, hero). Weights: 400 text, 500 controls and row titles, 600 titles and badges, 700 page titles. Styles: `page-title`, `hero-title`, `folder-title`, `editor-h2`, `editor-h3`, `dialog-title`, `card-title`, `editor-body`, `body`, `ui-strong`, `small`, `badge`, `meta`, `group-label`, `code`.
+**Type.** Sora (`--font-heading`, 600/700) for headings, dialog and card titles; Inter (400/500/600/700) for everything else. Both from Google Fonts, falling back to the system UI font. Eight sizes: `t-xs` 12 (meta), `t-sm` 13 (chips, descriptions), `t-base` 14 (UI default), `t-md` 16 (editor text, dialog titles, phone inputs), `t-lg` 20, `t-xl` 24, `t-2xl` 28, `t-3xl` 40 (page title, hero). Weights: 400 text, 500 controls and row titles, 600 titles and badges, 700 page titles. Styles: `page-title`, `hero-title`, `folder-title`, `editor-h2`, `editor-h3`, `dialog-title`, `card-title`, `editor-body`, `body`, `ui-strong`, `small`, `badge`, `meta`, `group-label`, `code`.
 
 **Spacing.** 4px steps: `sp-1` 4 · `sp-2` 8 · `sp-3` 12 · `sp-4` 16 · `sp-5` 20 · `sp-6` 24 · `sp-8` 32 · `sp-10` 40. Card and dialog padding `sp-4`/`sp-6`; gaps between cards `sp-4`; view padding `sp-10` on desktop, `sp-3` on phones.
 
@@ -55,7 +55,9 @@ Use X for Y, never Z. These are the rules the app follows everywhere.
 
 **Controls.** Heights `c-sm` 28, `c-md` 32 (default), `c-lg` 40 (dialog footers, sign-in), `c-tap` 44 (minimum on touch).
 
-**Borders, shadows and glass.** Home cards are `soft` fills with no border. Rows divide with a 1px `line`. What floats (top bar, menus, dialogs, sheets, toast, bottom bar) is `glass` with `frost`, a `glass-line` edge and the `float` shadow; with reduced transparency it turns solid.
+**Notebook colour.** `brand` fills + New and the camera button (white text); `brand-ink` marks the selected bottom-bar tab. Each notebook section has a colour, set as `--c` on its card, tab, search icon box and page: Build `water`, Experts and unnamed sections `mtn`/`water`, Ideation `c-violet`, Innovate `c-jobs`, Intro `c-teal`, Overview `c-msg`, Program `c-ok`, Refinement `c-coral`, Tournaments `c-event`. A page is a sheet with a section tag (`rp-sectag`), a short coloured rule (`rp-rule`) and the water line at its foot (`rp-paper`). On a phone its properties fold into one row (`rp-psum`). The menu is a hub of tinted tiles (`rp-tile`); the event opens a dashboard (`rp-event`, `rp-stats`, `rp-hbar`).
+
+**Borders, shadows and glass.** Home cards are `soft` or notebook-tinted fills with no border. Rows divide with a 1px `line`. What floats (top bar, menus, dialogs, sheets, toast, bottom bar) is `glass` with `frost`, a `glass-line` edge and the `float` shadow; with reduced transparency it turns solid.
 
 **Focus.** Every focusable element shows a 2px solid `focus` ring with a 2px offset on `:focus-visible` (inset in menus). It passes 3:1 on `bg`, `soft` and `pop` in both themes.
 

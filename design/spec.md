@@ -73,11 +73,10 @@ What is inconsistent in today's app (from the brief and from `index.html`'s styl
 
 ## Since `main`'s notebook colours
 
-Found while bringing the system up to date. The system uses the fixed values; the app has not been changed.
+Found while bringing the system up to date, and fixed in the app.
 
-- **Selected bottom-bar tab in dark:** the app draws `#56679c` text on a near-black bar, about 3.2:1 (needs 4.5:1 for its 12px label). The system uses `brand-ink` (`#8194c6` in dark).
-- **Text mixed from a section colour** (section tag, avatar initial): the app mixes 70–75% of the colour into `ink`, which is faint for the lighter colours in light theme. The system mixes 45%.
-
+- **Selected bottom-bar tab in dark:** `#56679c` text on the near-black bar was about 3.2:1 (needs 4.5:1 for its 12px label). Now `brand-ink` (`#9aabd6` in dark).
+- **Text mixed from a section or person colour** (section tag, avatar initial): 70–75% of the colour mixed into `ink` was faint for the lighter colours in light theme. Now 45%.
 
 ## Component specs
 
@@ -470,7 +469,7 @@ Every text and mark pair the components use, measured with the WCAG 2 formula (s
 | Links in dialogs | `accent` on `pop` | 4.5:1 | 18.88 | 14.08 | pass |
 | Primary button | `on-accent` on `accent-bg` | 4.5:1 | 18.88 | 18.07 | pass |
 | + New and camera button | `on-brand` on `brand` | 4.5:1 | 5.50 | 5.50 | pass |
-| Selected bottom-bar tab | `brand-ink` on `bg` | 4.5:1 | 5.50 | 6.54 | pass |
+| Selected bottom-bar tab | `brand-ink` on `bg` | 4.5:1 | 5.50 | 8.59 | pass |
 | Focus ring | `focus` on `bg` | 3:1 | 18.88 | 18.07 | pass |
 | Focus ring on soft | `focus` on `soft` | 3:1 | 17.34 | 16.12 | pass |
 | Focus ring in dialogs | `focus` on `pop` | 3:1 | 18.88 | 14.08 | pass |

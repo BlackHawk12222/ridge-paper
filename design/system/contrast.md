@@ -21,7 +21,7 @@ Every text and mark pair the components use, measured with the WCAG 2 formula (s
 | Links in dialogs | `accent` on `pop` | 4.5:1 | 18.88 | 14.08 | pass |
 | Primary button | `on-accent` on `accent-bg` | 4.5:1 | 18.88 | 18.07 | pass |
 | + New and camera button | `on-brand` on `brand` | 4.5:1 | 5.50 | 5.50 | pass |
-| Selected bottom-bar tab | `brand-ink` on `bg` | 4.5:1 | 5.50 | 6.54 | pass |
+| Selected bottom-bar tab | `brand-ink` on `bg` | 4.5:1 | 5.50 | 8.59 | pass |
 | Focus ring | `focus` on `bg` | 3:1 | 18.88 | 18.07 | pass |
 | Focus ring on soft | `focus` on `soft` | 3:1 | 17.34 | 16.12 | pass |
 | Focus ring in dialogs | `focus` on `pop` | 3:1 | 18.88 | 14.08 | pass |

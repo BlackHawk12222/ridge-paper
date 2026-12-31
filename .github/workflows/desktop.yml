@@ -6,12 +6,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+# a newer push replaces a build that is still waiting
+concurrency:
+  group: desktop
+  cancel-in-progress: true
 jobs:
   build:
     strategy:
       matrix:
         include:
-          - { os: macos-15, flag: --mac, file: '*.dmg' }
+          - { os: macos-15-intel, flag: --mac, file: '*.dmg' }
           - { os: windows-latest, flag: --win, file: '*.exe' }
     runs-on: ${{ matrix.os }}
     steps:
@@ -20,10 +24,17 @@ jobs:
         with: { node-version: 22 }
       - run: npm install
         working-directory: desktop
+      - run: npm version 1.0.${{ github.run_number }} --no-git-tag-version
+        working-directory: desktop
       - run: npx electron-builder ${{ matrix.flag }} --publish never
         working-directory: desktop
       - uses: actions/upload-artifact@v4
-        with: { name: '${{ matrix.os }}', path: 'desktop/dist/${{ matrix.file }}' }
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            desktop/dist/${{ matrix.file }}
+            desktop/dist/latest*.yml
+            desktop/dist/*.blockmap
   release:
     needs: build
     runs-on: ubuntu-latest
@@ -33,4 +44,5 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
         run: |
           gh release view desktop >/dev/null 2>&1 || gh release create desktop --target "$GITHUB_SHA" --title "Ridge Paper for Mac and Windows" --notes "Download the file for your computer. See the README for how to open it the first time."
-          gh release upload desktop out/*.dmg out/*.exe --clobber
+          echo "1.0.$GITHUB_RUN_NUMBER" > out/version.txt
+          gh release upload desktop out/* --clobber

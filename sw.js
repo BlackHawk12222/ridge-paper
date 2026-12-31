@@ -2,7 +2,7 @@
 // The app's own files are fetched from the network first, so updates show up
 // right away, and the last good copy is used when there is no connection.
 // Supabase requests (notebook data, photos, sign-in) are never cached here.
-const VERSION = 'ridge-v5'
+const VERSION = 'ridge-v6'
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/logo.png', './icons/apple-touch-icon.png', './icons/favicon-32.png']
 const SHARED = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com']
 

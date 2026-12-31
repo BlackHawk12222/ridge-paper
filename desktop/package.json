@@ -7,11 +7,12 @@
   "private": true,
   "main": "main.js",
   "scripts": { "start": "electron ." },
+  "dependencies": { "electron-updater": "6.8.11" },
   "devDependencies": { "electron": "45.8.3", "electron-builder": "26.18.0" },
   "build": {
     "appId": "com.teamridge.paper",
-    "files": ["main.js"],
-    "publish": null,
+    "files": ["main.js", "preload.js"],
+    "publish": { "provider": "generic", "url": "https://github.com/BlackHawk12222/ridge-paper/releases/download/desktop/" },
     "mac": { "target": [{ "target": "dmg", "arch": "universal" }], "category": "public.app-category.productivity", "identity": "-", "hardenedRuntime": false, "artifactName": "Ridge-Paper-Mac.dmg" },
     "win": { "target": [{ "target": "nsis", "arch": "x64" }], "artifactName": "Ridge-Paper-Windows.exe" },
     "nsis": { "oneClick": true, "perMachine": false }

@@ -1,0 +1,33 @@
+<!-- @dsCard height=288 -->
+<div class="cv">
+<style>
+.cv{position:relative;width:960px;height:288px;background:var(--bg);overflow:hidden;font-family:var(--font-sans)}
+.cv svg{position:absolute;inset:0}
+.cv .deep{fill:var(--art-band-6)}.cv .mid{fill:var(--art-band-3)}.cv .acc{fill:var(--accent-bg)}.cv .tint{fill:var(--art-sky-2)}.cv .prob{fill:var(--s-problem)}
+.cv .lg{rx:var(--r-lg)}.cv .pill{rx:8px}
+.cv .br{fill:none;stroke-width:2.5px;stroke-linecap:round}.cv .br-t{stroke:var(--art-sun)}.cv .br-a{stroke:var(--accent)}
+.cv .pt{fill:var(--art-sun)}.cv .pa{fill:var(--accent-bg)}
+.cv .txt{position:absolute;left:40px;bottom:32px;max-width:440px}
+.cv h1{margin:0;font-size:96px;line-height:.95;font-weight:700;letter-spacing:-0.04em;color:var(--ink)}
+.cv p{margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--ink2)}
+</style>
+<!--
+blocks: art-band-6 slab 320x288 (bleeds top, right, bottom) · accent-bg 144x96 r-lg · art-band-3 96x128 bleeding off the bottom · art-sky-2 tint 224x96 · s-problem 48px disc
+arrangement: one tall slab with satellites stepping left, staggered on sp-6 / sp-8 steps
+pattern: the literal motif, three section brackets (2.5px L with an r-lg corner and a pill head), because the bracket-and-badge is how every notebook page is drawn
+scales: sp-6 24, sp-8 32, sp-10 40, sp-12 48 multiples; radii r-lg 12, pill = half of 16
+-->
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<rect class="deep" x="640" y="0" width="320" height="288"/>
+<rect class="acc lg" x="528" y="48" width="144" height="96"/>
+<rect class="mid" x="528" y="168" width="96" height="120"/>
+<rect class="tint" x="736" y="192" width="224" height="96"/>
+<rect class="prob" x="664" y="168" width="48" height="48" rx="24"/>
+<path class="br br-t" d="M760 40 v56 a12 12 0 0 0 12 12 h112"/>
+<rect class="pt pill" x="744" y="24" width="56" height="16"/>
+<path class="br br-a" d="M808 128 v28 a12 12 0 0 0 12 12 h96"/>
+<rect class="pa pill" x="792" y="112" width="48" height="16"/>
+<path class="br br-t" d="M552 72 v40 a12 12 0 0 0 12 12 h72"/>
+</svg>
+<div class="txt"><h1>Ridge<br>Paper</h1><p>Team Ridge’s engineering notebook. Quick, calm, obvious.</p></div>
+</div>

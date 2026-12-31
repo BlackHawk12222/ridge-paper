@@ -267,7 +267,7 @@ console.log('Sections: bullets stay inside')}
 
 // Goals, split view on tabs, photo viewer, previous/next, readable colors
 {const html=require('node:fs').readFileSync('index.html','utf8')
-assert(/function addGoal\(\)/.test(html)&&/function tickGoal\(/.test(html)&&/function renderSplit\(\)/.test(html)&&/function viewPhoto\(/.test(html)&&/function stepPage\(/.test(html)&&/--ink3:#767570/.test(html)&&/:is\(#edit,\.scontent\) \.bracket>\.badge/.test(html))
+assert(/function addGoal\(\)/.test(html)&&/function tickGoal\(/.test(html)&&/function renderSplit\(\)/.test(html)&&/function viewPhoto\(/.test(html)&&/function stepPage\(/.test(html)&&/--ink3: #74747a;/.test(html)&&/:is\(#edit,\.scontent\) \.bracket>\.badge/.test(html))
 console.log('Goals, split view, photo viewer')}
 
 // Moving blocks: pointer engine for mouse and touch, whole tasks, Move list, undo

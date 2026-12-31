@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - { os: macos-latest, flag: --mac, file: '*.dmg' }
+          - { os: macos-15, flag: --mac, file: '*.dmg' }
           - { os: windows-latest, flag: --win, file: '*.exe' }
     runs-on: ${{ matrix.os }}
     steps:
